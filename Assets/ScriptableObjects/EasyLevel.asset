@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b760ac49ef0a647b3d583db152c76d, type: 3}
+  m_Name: EasyLevel
+  m_EditorClassIdentifier: 
+  wordPairs:
+  - turkishWord: Elma
+    englishWord: Apple
+  - turkishWord: Kedi
+    englishWord: Cat
+  - turkishWord: Araba
+    englishWord: Car
+  - turkishWord: Mavi
+    englishWord: Blue
+  - turkishWord: Pembe
+    englishWord: Pink
+  - turkishWord: Kalem
+    englishWord: Pencil

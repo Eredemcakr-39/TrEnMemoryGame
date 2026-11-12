@@ -1,0 +1,12 @@
+{ "wordPairs": [
+    {"turkishWord": "Ekmek", "englishWord": "Bread"},
+    {"turkishWord": "Peynir", "englishWord": "Cheese"},
+    {"turkishWord": "Elma", "englishWord": "Apple"},
+    {"turkishWord": "Et", "englishWord": "Meat"},
+    {"turkishWord": "Süt", "englishWord": "Milk"},
+    {"turkishWord": "Yumurta", "englishWord": "Egg"},
+    {"turkishWord": "Tavuk", "englishWord": "Chicken"},
+    {"turkishWord": "Su", "englishWord": "Water"},
+    {"turkishWord": "Çorba", "englishWord": "Soup"},
+    {"turkishWord": "Balık", "englishWord": "Fish"}
+]}

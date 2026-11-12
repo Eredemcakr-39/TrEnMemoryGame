@@ -1,0 +1,12 @@
+{ "wordPairs": [
+    {"turkishWord": "Ağaç", "englishWord": "Tree"},
+    {"turkishWord": "Çiçek", "englishWord": "Flower"},
+    {"turkishWord": "Çimen", "englishWord": "Grass"},
+    {"turkishWord": "Gül", "englishWord": "Rose"},
+    {"turkishWord": "Papatya", "englishWord": "Daisy"},
+    {"turkishWord": "Yaprak", "englishWord": "Leaf"},
+    {"turkishWord": "Orman", "englishWord": "Forest"},
+    {"turkishWord": "Tohum", "englishWord": "Seed"},
+    {"turkishWord": "Meyve", "englishWord": "Fruit"},
+    {"turkishWord": "Sebze", "englishWord": "Vegetable"}
+]}

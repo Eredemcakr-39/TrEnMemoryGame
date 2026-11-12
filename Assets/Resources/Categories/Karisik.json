@@ -1,0 +1,12 @@
+{ "wordPairs": [
+    {"turkishWord": "Kedi", "englishWord": "Cat"},
+    {"turkishWord": "Ağaç", "englishWord": "Tree"},
+    {"turkishWord": "Ekmek", "englishWord": "Bread"},
+    {"turkishWord": "Araba", "englishWord": "Car"},
+    {"turkishWord": "Ev", "englishWord": "House"},
+    {"turkishWord": "Güneş", "englishWord": "Sun"},
+    {"turkishWord": "Ay", "englishWord": "Moon"},
+    {"turkishWord": "Yıldız", "englishWord": "Star"},
+    {"turkishWord": "Su", "englishWord": "Water"},
+    {"turkishWord": "Kitap", "englishWord": "Book"}
+]}

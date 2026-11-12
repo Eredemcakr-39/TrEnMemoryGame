@@ -1,0 +1,12 @@
+{ "wordPairs": [
+    {"turkishWord": "Kedi", "englishWord": "Cat"},
+    {"turkishWord": "Köpek", "englishWord": "Dog"},
+    {"turkishWord": "Kuş", "englishWord": "Bird"},
+    {"turkishWord": "Aslan", "englishWord": "Lion"},
+    {"turkishWord": "Kaplan", "englishWord": "Tiger"},
+    {"turkishWord": "Fil", "englishWord": "Elephant"},
+    {"turkishWord": "At", "englishWord": "Horse"},
+    {"turkishWord": "Fare", "englishWord": "Mouse"},
+    {"turkishWord": "Tavşan", "englishWord": "Rabbit"},
+    {"turkishWord": "Balık", "englishWord": "Fish"}
+]}
