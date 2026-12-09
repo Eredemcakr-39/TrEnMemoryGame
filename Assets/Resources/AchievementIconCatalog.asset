@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c4e02834f8a495abe87665b42453376, type: 3}
+  m_Name: AchievementIconCatalog
+  m_EditorClassIdentifier:
+  icons:
+  - {fileID: 72418938, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 217417485, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 74624747, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 30799683, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 47668314, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 92268894, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 1315392, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 9602070, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 254524667, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 232181527, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 219878565, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 192340140, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 86718812, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 139417994, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  - {fileID: 77419130, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  fallbackIcon: {fileID: 247732094, guid: 05612fc4bc30442e880b721ab58edb29, type: 3}
+  popupSprite: {fileID: 21300000, guid: 95cde41e38443764e9ae5a4803bf03f8, type: 3}
+  cardSprite: {fileID: 21300000, guid: 0006092c98ea9c14ca8f3b58ad6c7523, type: 3}
+  pillSprite: {fileID: 21300000, guid: 6f407081aa19c244396c2a6ed10b19c1, type: 3}

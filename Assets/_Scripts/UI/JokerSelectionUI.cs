@@ -24,7 +24,7 @@ namespace TrEnMemoryGame.UI
         public Button[] upButtons;           // 3 Yukari buton
         public Button[] downButtons;         // 3 Asagi buton
 
-        private int[] _slotSelections = new int[3];
+        private string _gameMode = "Classic";
         private int[] _selectedJokerIndices = new int[] { -1, -1, -1 };
 
         private void Start()
@@ -41,8 +41,18 @@ namespace TrEnMemoryGame.UI
 
         private void OnEnable()
         {
-            _slotSelections = new int[] { 0, 0, 0 };
-            _selectedJokerIndices = new int[] { -1, -1, -1 };
+            ResetSelections();
+        }
+
+        public void SetGameMode(string mode)
+        {
+            _gameMode = mode;
+            if (isActiveAndEnabled) ResetSelections();
+        }
+
+        private void ResetSelections()
+        {
+            for (int i = 0; i < _selectedJokerIndices.Length; i++) _selectedJokerIndices[i] = -1;
             RefreshAllSlots();
         }
 
@@ -51,14 +61,9 @@ namespace TrEnMemoryGame.UI
             List<int> available = GetAvailableJokersForSlot(slotIndex);
             if (available.Count == 0) return;
 
-            _slotSelections[slotIndex] += direction;
-
-            if (_slotSelections[slotIndex] < 0)
-                _slotSelections[slotIndex] = available.Count - 1;
-            if (_slotSelections[slotIndex] >= available.Count)
-                _slotSelections[slotIndex] = 0;
-
-            _selectedJokerIndices[slotIndex] = available[_slotSelections[slotIndex]];
+            int index = available.IndexOf(_selectedJokerIndices[slotIndex]);
+            int nextIndex = (index + direction + available.Count) % available.Count;
+            _selectedJokerIndices[slotIndex] = available[nextIndex];
             RefreshAllSlots();
         }
 
@@ -67,6 +72,8 @@ namespace TrEnMemoryGame.UI
             List<int> available = new List<int>();
             for (int i = 0; i < allJokers.Count; i++)
             {
+                if (!CanSelect(allJokers[i])) continue;
+
                 bool usedByOther = false;
                 for (int s = 0; s < 3; s++)
                 {
@@ -81,33 +88,44 @@ namespace TrEnMemoryGame.UI
             return available;
         }
 
+        private bool CanSelect(JokerData joker)
+        {
+            return GameManager.IsJokerAllowedInMode(joker.key, _gameMode) && GetStock(joker) > 0;
+        }
+
+        private static int GetStock(JokerData joker)
+        {
+            return PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(joker.key), 0);
+        }
+
         private void RefreshAllSlots()
         {
+            for (int s = 0; s < _selectedJokerIndices.Length; s++)
+            {
+                List<int> available = GetAvailableJokersForSlot(s);
+                if (!available.Contains(_selectedJokerIndices[s]))
+                    _selectedJokerIndices[s] = available.Count > 0 ? available[0] : -1;
+            }
+
             for (int s = 0; s < 3; s++)
             {
                 List<int> available = GetAvailableJokersForSlot(s);
+                if (upButtons != null && s < upButtons.Length && upButtons[s] != null)
+                    upButtons[s].interactable = available.Count > 1;
+                if (downButtons != null && s < downButtons.Length && downButtons[s] != null)
+                    downButtons[s].interactable = available.Count > 1;
+
                 if (available.Count == 0)
                 {
                     if (slotImages != null && s < slotImages.Length && slotImages[s] != null)
                         slotImages[s].enabled = false;
                     if (slotLabels != null && s < slotLabels.Length && slotLabels[s] != null)
-                        slotLabels[s].text = "-";
+                        slotLabels[s].text = "Joker yok";
                     if (slotImages != null && s < slotImages.Length && slotImages[s] != null) {
                         Transform hideBadgeTrans = slotImages[s].transform.Find("Badge");
                         if (hideBadgeTrans != null) hideBadgeTrans.gameObject.SetActive(false);
                     }
-                    _selectedJokerIndices[s] = -1;
                     continue;
-                }
-
-                if (_selectedJokerIndices[s] >= 0 && available.Contains(_selectedJokerIndices[s]))
-                {
-                    _slotSelections[s] = available.IndexOf(_selectedJokerIndices[s]);
-                }
-                else
-                {
-                    _slotSelections[s] = Mathf.Clamp(_slotSelections[s], 0, available.Count - 1);
-                    _selectedJokerIndices[s] = available[_slotSelections[s]];
                 }
 
                 int realIdx = _selectedJokerIndices[s];
@@ -124,7 +142,9 @@ namespace TrEnMemoryGame.UI
                     slotLabels[s].text = jd.label;
                 }
                 
-                int count = PlayerPrefs.GetInt(jd.key, 0);
+                if (slotImages == null || s >= slotImages.Length || slotImages[s] == null) continue;
+
+                int count = GetStock(jd);
                 Transform badgeTrans = slotImages[s].transform.Find("Badge");
                 if (badgeTrans == null) {
                     GameObject badgeObj = new GameObject("Badge", typeof(RectTransform), typeof(UnityEngine.UI.Image));
@@ -162,8 +182,9 @@ namespace TrEnMemoryGame.UI
             string[] keys = new string[3];
             for (int i = 0; i < 3; i++)
             {
-                if (_selectedJokerIndices[i] >= 0 && _selectedJokerIndices[i] < allJokers.Count)
-                    keys[i] = allJokers[_selectedJokerIndices[i]].key;
+                int index = _selectedJokerIndices[i];
+                if (index >= 0 && index < allJokers.Count && CanSelect(allJokers[index]))
+                    keys[i] = allJokers[index].key;
                 else
                     keys[i] = "";
             }

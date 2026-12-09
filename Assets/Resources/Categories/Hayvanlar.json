@@ -1,12 +1,329 @@
-{ "wordPairs": [
-    {"turkishWord": "Kedi", "englishWord": "Cat"},
-    {"turkishWord": "Köpek", "englishWord": "Dog"},
-    {"turkishWord": "Kuş", "englishWord": "Bird"},
-    {"turkishWord": "Aslan", "englishWord": "Lion"},
-    {"turkishWord": "Kaplan", "englishWord": "Tiger"},
-    {"turkishWord": "Fil", "englishWord": "Elephant"},
-    {"turkishWord": "At", "englishWord": "Horse"},
-    {"turkishWord": "Fare", "englishWord": "Mouse"},
-    {"turkishWord": "Tavşan", "englishWord": "Rabbit"},
-    {"turkishWord": "Balık", "englishWord": "Fish"}
-]}
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Kedi",
+      "englishWord": "Cat",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Köpek",
+      "englishWord": "Dog",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kuş",
+      "englishWord": "Bird",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Aslan",
+      "englishWord": "Lion",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kaplan",
+      "englishWord": "Tiger",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Fil",
+      "englishWord": "Elephant",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "At",
+      "englishWord": "Horse",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Fare",
+      "englishWord": "Mouse",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Tavşan",
+      "englishWord": "Rabbit",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Balık",
+      "englishWord": "Fish",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ördek",
+      "englishWord": "Duck",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Tavuk",
+      "englishWord": "Hen",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Keçi",
+      "englishWord": "Goat",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Koyun",
+      "englishWord": "Sheep",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Sincap",
+      "englishWord": "Squirrel",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Yunus",
+      "englishWord": "Dolphin",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kelebek",
+      "englishWord": "Butterfly",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kurbağa",
+      "englishWord": "Frog",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kaplumbağa",
+      "englishWord": "Turtle",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Arı",
+      "englishWord": "Bee",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Baykuş",
+      "englishWord": "Owl",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Yarasa",
+      "englishWord": "Bat",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Timsah",
+      "englishWord": "Crocodile",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Penguen",
+      "englishWord": "Penguin",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kirpi",
+      "englishWord": "Hedgehog",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Fok",
+      "englishWord": "Seal",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Geyik",
+      "englishWord": "Deer",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Karga",
+      "englishWord": "Crow",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Karınca",
+      "englishWord": "Ant",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Denizanası",
+      "englishWord": "Jellyfish",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kartal",
+      "englishWord": "Eagle",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Akbaba",
+      "englishWord": "Vulture",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Su samuru",
+      "englishWord": "Otter",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yaban domuzu",
+      "englishWord": "Wild boar",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Vaşak",
+      "englishWord": "Lynx",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Sansar",
+      "englishWord": "Marten",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Bukalemun",
+      "englishWord": "Chameleon",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Denizatı",
+      "englishWord": "Seahorse",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yalıçapkını",
+      "englishWord": "Kingfisher",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Istakoz",
+      "englishWord": "Lobster",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Keseli sıçan",
+      "englishWord": "Opossum",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Karıncayiyen",
+      "englishWord": "Anteater",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Pullu karıncayiyen",
+      "englishWord": "Pangolin",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Denizgergedanı",
+      "englishWord": "Narwhal",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Boynuzlu engerek",
+      "englishWord": "Horned viper",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Uçan sincap",
+      "englishWord": "Flying squirrel",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Su aygırı",
+      "englishWord": "Hippopotamus",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Ornitorenk",
+      "englishWord": "Platypus",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Kakım",
+      "englishWord": "Stoat",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Denizineği",
+      "englishWord": "Manatee",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Maymun",
+      "englishWord": "Monkey",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ayı",
+      "englishWord": "Bear",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kurt",
+      "englishWord": "Wolf",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kaz",
+      "englishWord": "Goose",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Hindi",
+      "englishWord": "Turkey",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Tavus kuşu",
+      "englishWord": "Peacock",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kunduz",
+      "englishWord": "Beaver",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Köpekbalığı",
+      "englishWord": "Shark",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Yusufçuk",
+      "englishWord": "Dragonfly",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kızılgerdan",
+      "englishWord": "Robin",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Ağaçkakan",
+      "englishWord": "Woodpecker",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Tembel hayvan",
+      "englishWord": "Sloth",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Kerkenez",
+      "englishWord": "Kestrel",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Misk kedisi",
+      "englishWord": "Civet",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Kelaynak",
+      "englishWord": "Bald ibis",
+      "level": "C1"
+    }
+  ]
+}

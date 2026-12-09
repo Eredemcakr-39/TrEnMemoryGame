@@ -1,12 +1,329 @@
-{ "wordPairs": [
-    {"turkishWord": "Ekmek", "englishWord": "Bread"},
-    {"turkishWord": "Peynir", "englishWord": "Cheese"},
-    {"turkishWord": "Elma", "englishWord": "Apple"},
-    {"turkishWord": "Et", "englishWord": "Meat"},
-    {"turkishWord": "Süt", "englishWord": "Milk"},
-    {"turkishWord": "Yumurta", "englishWord": "Egg"},
-    {"turkishWord": "Tavuk", "englishWord": "Chicken"},
-    {"turkishWord": "Su", "englishWord": "Water"},
-    {"turkishWord": "Çorba", "englishWord": "Soup"},
-    {"turkishWord": "Balık", "englishWord": "Fish"}
-]}
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Ekmek",
+      "englishWord": "Bread",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Peynir",
+      "englishWord": "Cheese",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Elma",
+      "englishWord": "Apple",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Et",
+      "englishWord": "Meat",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Süt",
+      "englishWord": "Milk",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Yumurta",
+      "englishWord": "Egg",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Tavuk",
+      "englishWord": "Chicken",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Su",
+      "englishWord": "Water",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çorba",
+      "englishWord": "Soup",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Balık",
+      "englishWord": "Fish",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Pirinç",
+      "englishWord": "Rice",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Makarna",
+      "englishWord": "Pasta",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Havuç",
+      "englishWord": "Carrot",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Soğan",
+      "englishWord": "Onion",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Fasulye",
+      "englishWord": "Bean",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Patates",
+      "englishWord": "Potato",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Yoğurt",
+      "englishWord": "Yogurt",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Tereyağı",
+      "englishWord": "Butter",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Bal",
+      "englishWord": "Honey",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Üzüm",
+      "englishWord": "Grape",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Mercimek",
+      "englishWord": "Lentil",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Nohut",
+      "englishWord": "Chickpea",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Rezene",
+      "englishWord": "Fennel",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Yulaf",
+      "englishWord": "Oats",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Maydanoz",
+      "englishWord": "Parsley",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Sirke",
+      "englishWord": "Vinegar",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Hamur",
+      "englishWord": "Dough",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Reçel",
+      "englishWord": "Jam",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Turşu",
+      "englishWord": "Pickle",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kıyma",
+      "englishWord": "Minced meat",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kimyon",
+      "englishWord": "Cumin",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Safran",
+      "englishWord": "Saffron",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Kapari",
+      "englishWord": "Caper",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Peynir altı suyu",
+      "englishWord": "Whey",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Füme somon",
+      "englishWord": "Smoked salmon",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Mayalı ekmek",
+      "englishWord": "Leavened bread",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yenibahar",
+      "englishWord": "Allspice",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Pancar",
+      "englishWord": "Beetroot",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Et suyu",
+      "englishWord": "Stock",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Arpacık soğanı",
+      "englishWord": "Shallot",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Ekmek mayası",
+      "englishWord": "Baker’s yeast",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Hamur işi yağı",
+      "englishWord": "Shortening",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Sıvı hamur",
+      "englishWord": "Batter",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Maya başlangıcı",
+      "englishWord": "Sourdough starter",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Sade yağ",
+      "englishWord": "Clarified butter",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Mayalanma",
+      "englishWord": "Fermentation",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Şekerleme meyve kabuğu",
+      "englishWord": "Candied peel",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Dana incik",
+      "englishWord": "Veal shank",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Melas",
+      "englishWord": "Molasses",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Kurutulmuş et",
+      "englishWord": "Jerky",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Muz",
+      "englishWord": "Banana",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Limon",
+      "englishWord": "Lemon",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Domates",
+      "englishWord": "Tomato",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Mısır",
+      "englishWord": "Corn",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Mantar",
+      "englishWord": "Mushroom",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Çilek",
+      "englishWord": "Strawberry",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kereviz",
+      "englishWord": "Celery",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kabak",
+      "englishWord": "Squash",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Zencefil",
+      "englishWord": "Ginger",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Hindistan cevizi sütü",
+      "englishWord": "Coconut milk",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Kepek",
+      "englishWord": "Bran",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Galeta unu",
+      "englishWord": "Breadcrumbs",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Keraviye",
+      "englishWord": "Caraway",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Badem ezmesi",
+      "englishWord": "Marzipan",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Dilimlenmiş şarküteri",
+      "englishWord": "Cold cuts",
+      "level": "C1"
+    }
+  ]
+}

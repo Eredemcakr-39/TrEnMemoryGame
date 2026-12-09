@@ -9,6 +9,7 @@ public class LevelData : ScriptableObject
     {
         public string turkishWord;
         public string englishWord;
+        public string level;
     }
 
     // Kelime listemiz burada tutulacak

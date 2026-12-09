@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -52,8 +52,6 @@ public class Card : MonoBehaviour
     {
         if ((!cardBack.activeSelf && !isHalfOpen) || _isMatched) return;
 
-        if (isHalfOpen) isHalfOpen = false;
-
         _gameManager.CardClicked(this);
     }
 
@@ -61,9 +59,9 @@ public class Card : MonoBehaviour
     {
         if (cardBack.activeSelf)
         {
-            transform.DORotate(new Vector3(0, 90, 0), 0.15f).OnComplete(() => {
+            transform.DORotate(new Vector3(0, 90, 0), 0.15f).SetLink(gameObject).OnComplete(() => {
                 cardBack.SetActive(false);
-                transform.DORotate(new Vector3(0, 0, 0), 0.15f);
+                transform.DORotate(new Vector3(0, 0, 0), 0.15f).SetLink(gameObject);
             });
         }
     }
@@ -72,9 +70,9 @@ public class Card : MonoBehaviour
     {
         if (!cardBack.activeSelf)
         {
-            transform.DORotate(new Vector3(0, 90, 0), 0.15f).OnComplete(() => {
+            transform.DORotate(new Vector3(0, 90, 0), 0.15f).SetLink(gameObject).OnComplete(() => {
                 cardBack.SetActive(true);
-                transform.DORotate(new Vector3(0, 0, 0), 0.15f);
+                transform.DORotate(new Vector3(0, 0, 0), 0.15f).SetLink(gameObject);
             });
         }
     }
@@ -118,6 +116,7 @@ public class Card : MonoBehaviour
 
         Image myImg = GetComponent<Image>();
         Image ghostImg = ghostObj.GetComponent<Image>();
+        ghostImg.raycastTarget = false;
         if (myImg != null)
         {
             ghostImg.sprite = myImg.sprite;
@@ -137,6 +136,7 @@ public class Card : MonoBehaviour
             txtRect.sizeDelta = myTxtRect.sizeDelta;
 
             TextMeshProUGUI ghostTxt = txtObj.GetComponent<TextMeshProUGUI>();
+            ghostTxt.raycastTarget = false;
             ghostTxt.text = wordText.text;
             ghostTxt.font = wordText.font;
             ghostTxt.fontSize = wordText.fontSize;
@@ -147,7 +147,7 @@ public class Card : MonoBehaviour
 
         Vector3 centerPos = new Vector3(Screen.width / 2f, Screen.height / 2f, 0f);
         
-        Sequence seq = DOTween.Sequence();
+        Sequence seq = DOTween.Sequence().SetLink(ghostObj);
         seq.Append(ghostObj.transform.DOMove(centerPos, 0.6f).SetEase(Ease.InOutQuad));
         seq.Join(ghostObj.transform.DORotate(new Vector3(0, 0, 360), 0.6f, RotateMode.FastBeyond360).SetEase(Ease.InOutQuad));
         seq.Append(ghostObj.transform.DOScale(Vector3.one * 1.2f, 0.2f).SetEase(Ease.OutBack));

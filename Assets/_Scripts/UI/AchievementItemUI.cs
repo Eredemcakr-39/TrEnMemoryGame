@@ -1,6 +1,6 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace TrEnMemoryGame.UI
 {
@@ -11,104 +11,108 @@ namespace TrEnMemoryGame.UI
         public TextMeshProUGUI descriptionText;
         public TextMeshProUGUI progressText;
         public Slider progressBar;
-        
         public TextMeshProUGUI rewardText;
         public Button claimButton;
         public TextMeshProUGUI claimButtonText;
 
-        private AchievementData currentData;
-        private AchievementManager manager;
+        [SerializeField] private string achievementId;
+        internal string AchievementId => achievementId;
 
-        public void Setup(AchievementData data, AchievementManager mgr)
+        [Header("Status Colors")]
+        [SerializeField] private Color availableCardColor = new Color32(19, 110, 116, 248);
+        [SerializeField] private Sprite readyButtonSprite;
+        [SerializeField] private Color readyButtonColor = new Color32(255, 211, 124, 255);
+        [SerializeField] private Color readyLabelColor = new Color32(15, 53, 72, 255);
+        [SerializeField] private Color claimedLabelColor = new Color32(137, 243, 218, 255);
+
+        [SerializeField] internal Image cardBackground;
+        [SerializeField] internal Image accent;
+        [SerializeField] internal Image claimBackground;
+        [SerializeField] internal RectTransform progressFill;
+        [SerializeField] internal TextMeshProUGUI categoryText;
+        internal AchievementData Data { get; private set; }
+
+        private AchievementManager manager;
+        private Color baseCardColor;
+        private Color baseButtonColor;
+        private Sprite baseButtonSprite;
+        private Color baseLabelColor;
+
+        public void Setup(AchievementData data, AchievementManager owner)
         {
-            currentData = data;
-            manager = mgr;
-            
+            Data = data;
+            manager = owner;
+            if (cardBackground != null) baseCardColor = cardBackground.color;
+            if (claimBackground != null)
+            {
+                baseButtonColor = claimBackground.color;
+                baseButtonSprite = claimBackground.sprite;
+            }
+            if (claimButtonText != null) baseLabelColor = claimButtonText.color;
+
             if (titleText != null) titleText.text = data.title;
             if (descriptionText != null) descriptionText.text = data.description;
-            if (rewardText != null) rewardText.text = data.rewardGold.ToString();
-            
-            // Icon assignment with fallback random icons for testing
+            if (rewardText != null) rewardText.text = data.rewardGold.ToString("N0", AchievementPanelView.Turkish) + " altın";
+            if (categoryText != null) categoryText.text = AchievementPanelView.CategoryName(data.category);
             if (iconImage != null)
             {
-                if (data.icon != null)
-                {
-                    iconImage.sprite = data.icon;
-                }
-                else
-                {
-                    string[] testIcons = {
-                        "Assets/Sprites/icons/BaÅŸarÄ±mlarButon.png",
-                        "Assets/Sprites/icons/AnaMenÃ¼Buton.png",
-                        "Assets/Sprites/icons/LiderlikTablosuButon.png",
-                        "Assets/Sprites/icons/MaÄŸazaButon.png",
-                        "Assets/Sprites/icons/AyarlarButon.png"
-                    };
-                    int idx = Mathf.Abs(data.id.GetHashCode()) % testIcons.Length;
-                    Sprite sp = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(testIcons[idx]);
-                    if (sp != null)
-                    {
-                        iconImage.sprite = sp;
-                        iconImage.preserveAspect = true;
-                    }
-                }
+                var sprite = data.icon != null ? data.icon : iconImage.sprite;
+                if (sprite == null) sprite = manager.GetIcon(data);
+                if (sprite != null) iconImage.sprite = sprite;
+                iconImage.preserveAspect = true;
             }
-
             if (claimButton != null)
             {
-                claimButton.onClick.RemoveAllListeners();
+                claimButton.onClick.RemoveListener(OnClaimClicked);
                 claimButton.onClick.AddListener(OnClaimClicked);
             }
-            
+
             UpdateUI();
         }
 
         public void UpdateUI()
         {
-            if (currentData == null) return;
+            if (Data == null) return;
 
-            string accountKey = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(currentData.prefsKey);
-            string claimedKey = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(currentData.prefsKey + "_Claimed");
-            int currentVal = PlayerPrefs.GetInt(accountKey, 0);
-            int targetVal = currentData.targetValue;
-            bool isClaimed = PlayerPrefs.GetInt(claimedKey, 0) == 1;
+            int progress = AchievementManager.GetProgress(Data);
+            bool claimed = AchievementManager.IsClaimed(Data);
+            bool ready = !claimed && progress >= Data.targetValue;
+            if (claimed) progress = Data.targetValue;
+            float fraction = (float)progress / Mathf.Max(Data.targetValue, 1);
 
-            if (currentVal > targetVal) currentVal = targetVal;
-
-            if (progressText != null) progressText.text = $"{currentVal} / {targetVal}";
+            if (progressText != null)
+                progressText.text = progress.ToString("N0", AchievementPanelView.Turkish) + " / " +
+                    Data.targetValue.ToString("N0", AchievementPanelView.Turkish);
             if (progressBar != null)
             {
                 progressBar.interactable = false;
-                progressBar.value = targetVal > 0 ? ((float)currentVal / targetVal) : 0f;
+                progressBar.value = fraction;
             }
+            if (progressFill != null) progressFill.anchorMax = new Vector2(fraction, 1f);
 
-            if (claimButton != null)
+            var stateColor = ready ? readyButtonColor : claimed ? claimedLabelColor : baseLabelColor;
+            if (cardBackground != null) cardBackground.color = ready ? availableCardColor : baseCardColor;
+            if (accent != null) accent.color = stateColor;
+            if (claimBackground != null)
             {
-                if (isClaimed)
-                {
-                    claimButton.interactable = false;
-                    if (claimButtonText != null) claimButtonText.text = "ALINDI";
-                }
-                else if (currentVal >= targetVal)
-                {
-                    claimButton.interactable = true;
-                    if (claimButtonText != null) claimButtonText.text = "Ã–DÃœLÃœ AL\n<size=75%>" + currentData.rewardGold + " AltÄ±n</size>";
-                }
-                else
-                {
-                    claimButton.interactable = false;
-                    if (claimButtonText != null) claimButtonText.text = "SÃœRÃœYOR\n<size=75%>" + currentData.rewardGold + " AltÄ±n</size>";
-                }
+                claimBackground.color = ready ? readyButtonColor : baseButtonColor;
+                claimBackground.sprite = ready && readyButtonSprite != null ? readyButtonSprite : baseButtonSprite;
+            }
+            if (claimButton != null) claimButton.interactable = ready;
+            if (claimButtonText != null)
+            {
+                claimButtonText.color = ready && claimBackground != null ? readyLabelColor : stateColor;
+                claimButtonText.text = claimed ? "ALINDI" : ready ? "ÖDÜLÜ AL" : "DEVAM EDİYOR";
             }
         }
 
         private void OnClaimClicked()
         {
-            if (currentData != null && manager != null)
-            {
-                manager.ClaimReward(currentData);
-                UpdateUI(); // Refresh state to ALINDI
-            }
+            if (Data == null || manager == null) return;
+
+            manager.ClaimReward(Data);
+            UpdateUI();
         }
     }
 }
+

@@ -1,12 +1,329 @@
-{ "wordPairs": [
-    {"turkishWord": "Ağaç", "englishWord": "Tree"},
-    {"turkishWord": "Çiçek", "englishWord": "Flower"},
-    {"turkishWord": "Çimen", "englishWord": "Grass"},
-    {"turkishWord": "Gül", "englishWord": "Rose"},
-    {"turkishWord": "Papatya", "englishWord": "Daisy"},
-    {"turkishWord": "Yaprak", "englishWord": "Leaf"},
-    {"turkishWord": "Orman", "englishWord": "Forest"},
-    {"turkishWord": "Tohum", "englishWord": "Seed"},
-    {"turkishWord": "Meyve", "englishWord": "Fruit"},
-    {"turkishWord": "Sebze", "englishWord": "Vegetable"}
-]}
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Ağaç",
+      "englishWord": "Tree",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çiçek",
+      "englishWord": "Flower",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çimen",
+      "englishWord": "Grass",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Gül",
+      "englishWord": "Rose",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Papatya",
+      "englishWord": "Daisy",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Yaprak",
+      "englishWord": "Leaf",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Orman",
+      "englishWord": "Forest",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Tohum",
+      "englishWord": "Seed",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Meyve",
+      "englishWord": "Fruit",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Sebze",
+      "englishWord": "Vegetable",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çam",
+      "englishWord": "Pine",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Meşe",
+      "englishWord": "Oak",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Lale",
+      "englishWord": "Tulip",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Nane",
+      "englishWord": "Mint",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kaktüs",
+      "englishWord": "Cactus",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kök",
+      "englishWord": "Root",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Dal",
+      "englishWord": "Branch",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Yosun",
+      "englishWord": "Moss",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Buğday",
+      "englishWord": "Wheat",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Ayçiçeği",
+      "englishWord": "Sunflower",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Tomurcuk",
+      "englishWord": "Bud",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Polen",
+      "englishWord": "Pollen",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Sarmaşık",
+      "englishWord": "Ivy",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Eğrelti otu",
+      "englishWord": "Fern",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Lavanta",
+      "englishWord": "Lavender",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Karanfil",
+      "englishWord": "Carnation",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Çalı",
+      "englishWord": "Shrub",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Taç yaprak",
+      "englishWord": "Petal",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Saksı",
+      "englishWord": "Flowerpot",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Orkide",
+      "englishWord": "Orchid",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Fidan",
+      "englishWord": "Sapling",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yaprak döken",
+      "englishWord": "Deciduous",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Herdem yeşil",
+      "englishWord": "Evergreen",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Devedikeni",
+      "englishWord": "Thistle",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Isırgan otu",
+      "englishWord": "Nettle",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Mürdümük",
+      "englishWord": "Vetch",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Çiçek salkımı",
+      "englishWord": "Flower cluster",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Soğanlı bitki",
+      "englishWord": "Bulbous plant",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Kozalak",
+      "englishWord": "Cone",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Bitki özsuyu",
+      "englishWord": "Sap",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Çimlenme",
+      "englishWord": "Germination",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Tozlaşma",
+      "englishWord": "Pollination",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Liken",
+      "englishWord": "Lichen",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Köksap",
+      "englishWord": "Rhizome",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Çanak yaprak",
+      "englishWord": "Sepal",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Nektar bezi",
+      "englishWord": "Nectary",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "İğne yapraklı",
+      "englishWord": "Conifer",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Ebegümeci",
+      "englishWord": "Mallow",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Dikenli çalı",
+      "englishWord": "Bramble",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Bitki örtüsü",
+      "englishWord": "Vegetation",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Menekşe",
+      "englishWord": "Violet",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Palmiye",
+      "englishWord": "Palm tree",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Zeytin ağacı",
+      "englishWord": "Olive tree",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kestane ağacı",
+      "englishWord": "Chestnut tree",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Söğüt",
+      "englishWord": "Willow",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Böğürtlen",
+      "englishWord": "Blackberry",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Sedir",
+      "englishWord": "Cedar",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Akasya",
+      "englishWord": "Acacia",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Leylak",
+      "englishWord": "Lilac",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Dış kabuk",
+      "englishWord": "Husk",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Çiçek sapı",
+      "englishWord": "Flower stalk",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yer örtücü bitki",
+      "englishWord": "Groundcover",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Kütikula",
+      "englishWord": "Cuticle",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Yumru",
+      "englishWord": "Tuber",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Yumurtalık",
+      "englishWord": "Ovary",
+      "level": "C1"
+    }
+  ]
+}

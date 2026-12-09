@@ -88,17 +88,23 @@ public class MenuManager : MonoBehaviour
 
     private void BuyJoker(string jokerKey, int price, string jokerName)
     {
-        if (_currentGold >= price)
+        string goldKey = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold");
+        int currentGold = PlayerPrefs.GetInt(goldKey, 100);
+
+        if (currentGold >= price)
         {
-            _currentGold -= price;
-            PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold"), _currentGold);
+            _currentGold = currentGold - price;
+            PlayerPrefs.SetInt(goldKey, _currentGold);
 
-            int currentJokerCount = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(jokerKey), 0);
-            PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(jokerKey), currentJokerCount + 1);
+            string inventoryKey = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(jokerKey);
+            int currentJokerCount = PlayerPrefs.GetInt(inventoryKey, 0);
+            PlayerPrefs.SetInt(inventoryKey, currentJokerCount + 1);
 
-            PlayerPrefs.Save(); // EKS�K OLAN S�H�RL� SATIR BU! (Veriyi an�nda diske kaz�r)
+            TrEnMemoryGame.UI.AchievementManager.AddProgress("Ach_JokerBuys");
 
             UpdateGoldUI();
+            var uiManager = FindObjectOfType<TrEnMemoryGame.UI.MainMenuUIManager>();
+            if (uiManager != null) uiManager.ShowPurchaseFeedback();
             Debug.Log("Sat�n Al�nd�: " + jokerName + " | Kalan Alt�n: " + _currentGold + " | Envanterdeki " + jokerName + " Say�s�: " + (currentJokerCount + 1));
         }
         else

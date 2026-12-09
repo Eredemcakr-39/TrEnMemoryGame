@@ -1,12 +1,54 @@
-{ "wordPairs": [
-    {"turkishWord": "Kedi", "englishWord": "Cat"},
-    {"turkishWord": "Ağaç", "englishWord": "Tree"},
-    {"turkishWord": "Ekmek", "englishWord": "Bread"},
-    {"turkishWord": "Araba", "englishWord": "Car"},
-    {"turkishWord": "Ev", "englishWord": "House"},
-    {"turkishWord": "Güneş", "englishWord": "Sun"},
-    {"turkishWord": "Ay", "englishWord": "Moon"},
-    {"turkishWord": "Yıldız", "englishWord": "Star"},
-    {"turkishWord": "Su", "englishWord": "Water"},
-    {"turkishWord": "Kitap", "englishWord": "Book"}
-]}
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Kedi",
+      "englishWord": "Cat",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ağaç",
+      "englishWord": "Tree",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ekmek",
+      "englishWord": "Bread",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Araba",
+      "englishWord": "Car",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ev",
+      "englishWord": "House",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Güneş",
+      "englishWord": "Sun",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Ay",
+      "englishWord": "Moon",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Yıldız",
+      "englishWord": "Star",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Su",
+      "englishWord": "Water",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kitap",
+      "englishWord": "Book",
+      "level": "A1"
+    }
+  ]
+}

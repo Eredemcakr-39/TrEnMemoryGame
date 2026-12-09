@@ -103,12 +103,18 @@ namespace TrEnMemoryGame.UI
         {
             if (tab.containerToAnimate != null)
             {
-                tab.containerToAnimate.DOAnchorPosY(targetY, animationDuration).SetEase(Ease.OutBack);
-                tab.containerToAnimate.DOScale(Vector3.one * targetScale, animationDuration).SetEase(Ease.OutBack);
+                tab.containerToAnimate.DOKill();
+                tab.containerToAnimate.DOAnchorPosY(targetY, animationDuration).SetEase(Ease.OutBack)
+                    .SetLink(tab.containerToAnimate.gameObject);
+                tab.containerToAnimate.DOScale(Vector3.one * targetScale, animationDuration).SetEase(Ease.OutBack)
+                    .SetLink(tab.containerToAnimate.gameObject);
             }
 
-            if (tab.icon != null) 
-                tab.icon.DOColor(targetColor, animationDuration);
+            if (tab.icon != null)
+            {
+                tab.icon.DOKill();
+                tab.icon.DOColor(targetColor, animationDuration).SetLink(tab.icon.gameObject);
+            }
         }
 
         private void ResetAllTabsInstant()

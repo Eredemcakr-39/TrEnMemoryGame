@@ -1,149 +1,199 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
+using TrEnMemoryGame.Auth;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TrEnMemoryGame.UI
 {
-    [System.Serializable]
+    public enum AchievementCategory { Play, Mastery, Collection }
+
+    [Serializable]
     public class AchievementData
     {
-        public string id; // Unique ID (e.g. Ach_FirstStep)
+        public string id;
         public string title;
         public string description;
         public int targetValue;
         public int rewardGold;
-        public string prefsKey; // PlayerPrefs key to track progress
+        public string prefsKey;
         public Sprite icon;
+        public AchievementCategory category;
+        public string iconId;
     }
 
     public class AchievementManager : MonoBehaviour
     {
         public List<AchievementData> achievements = new List<AchievementData>();
-        
-        [Header("UI References")]
-        public Transform contentTransform; // Where to spawn items
-        public GameObject achievementItemPrefab; // The row prefab
-        
-        private List<AchievementItemUI> spawnedItems = new List<AchievementItemUI>();
+        public Transform contentTransform;
+        [SerializeField] private AchievementPanelView view;
 
-        private void Awake()
+        private readonly List<AchievementItemUI> items = new List<AchievementItemUI>();
+        private AchievementIconCatalog iconCatalog;
+        private int currentFilter;
+        private bool bound;
+
+        private void OnEnable() => RefreshUI();
+
+        internal Sprite GetIcon(AchievementData data)
         {
-            // Initialize basic achievements if the list is empty
-            if (achievements.Count == 0)
-            {
-                InitializeDefaultAchievements();
-            }
+            if (data.icon != null) return data.icon;
+            LoadIconCatalog();
+            return iconCatalog != null ? iconCatalog.GetIcon(string.IsNullOrEmpty(data.iconId) ? data.id : data.iconId) : null;
         }
 
-        private void OnEnable()
+        private void LoadIconCatalog()
         {
-            RefreshUI();
+            if (iconCatalog == null) iconCatalog = Resources.Load<AchievementIconCatalog>("AchievementIconCatalog");
         }
 
-        public void InitializeDefaultAchievements()
+        private void ClosePanel()
         {
-            achievements.Clear();
-            
-            var list = new (string id, string title, string desc, int target, int gold, string key)[] {
-                ("Ach_1", "Ä°lk AdÄ±m", "Ä°lk oyununu tamamla.", 1, 50, "Ach_GamesPlayed"),
-                ("Ach_2", "HafÄ±za UstasÄ±", "Toplam 10 oyun oyna.", 10, 500, "Ach_GamesPlayed"),
-                ("Ach_3", "Zamanla YarÄ±ÅŸ", "Zamana KarÅŸÄ± modunda 5 oyun kazan.", 5, 300, "Ach_TimeAttackWins"),
-                ("Ach_4", "RekabetÃ§i Ruh", "RekabetÃ§i modda 3 galibiyet al.", 3, 400, "Ach_CompetitiveWins"),
-                ("Ach_5", "Kusursuz Beyin", "HiÃ§ hata yapmadan seviye tamamla.", 1, 250, "Ach_FlawlessWins"),
-                ("Ach_6", "Kombo CanavarÄ±", "PeÅŸ peÅŸe 5 doÄŸru eÅŸleÅŸtirme yap.", 5, 200, "Ach_x5Combos"),
-                ("Ach_7", "HÄ±zlÄ± DÃ¼ÅŸÃ¼nÃ¼r", "30 saniye altÄ±nda seviye bitir.", 1, 150, "Ach_FastThinker"),
-                ("Ach_8", "Zengin Korsan", "Toplam 1000 AltÄ±n biriktir.", 1000, 300, "TotalGold"),
-                ("Ach_9", "Joker BaÄŸÄ±mlÄ±sÄ±", "MaÄŸazadan 5 joker satÄ±n al.", 5, 200, "Ach_JokerBuys"),
-                ("Ach_10", "TasarrufÃ§u", "Joker kullanmadan oyun kazan.", 1, 100, "Ach_NoJokerWin"),
-                ("Ach_11", "Kart AvcÄ±sÄ±", "30 Ã§ift kart eÅŸleÅŸtir.", 30, 150, "Ach_CardMatches"),
-                ("Ach_12", "Kategori Gezgini", "3 farklÄ± kategoride oyna.", 3, 180, "Ach_CategoryExplorer"),
-                ("Ach_13", "Usta Koleksiyoncu", "100 kart eÅŸleÅŸtirmesine ulaÅŸ.", 100, 600, "Ach_CardMatches"),
-                ("Ach_14", "GÃ¼nlÃ¼k Oyuncu", "Oyun oturumu gerÃ§ekleÅŸtir.", 1, 100, "Ach_GamesPlayed"),
-                ("Ach_15", "Efsanevi Bellek", "Toplam 2000 skora ulaÅŸ.", 2000, 1000, "Ach_HighScores")
-            };
-
-            foreach (var item in list)
-            {
-                var ach = new AchievementData();
-                ach.id = item.id;
-                ach.title = item.title;
-                ach.description = item.desc;
-                ach.targetValue = item.target;
-                ach.rewardGold = item.gold;
-                ach.prefsKey = item.key;
-                achievements.Add(ach);
-            }
+            var menu = GetComponentInParent<MainMenuUIManager>();
+            if (menu != null) menu.CloseAchievements();
+            else gameObject.SetActive(false);
         }
 
         public void RefreshUI()
         {
-            InitializeDefaultAchievements();
-
-            if (contentTransform == null || achievementItemPrefab == null) return;
-
-            // Clear old items (except the prefab!)
-            List<GameObject> toDestroy = new List<GameObject>();
-            foreach (Transform child in contentTransform)
+            if (view == null || contentTransform == null) return;
+            if (!bound)
             {
-                if (child.gameObject != achievementItemPrefab)
+                view.Bind(SelectFilter, ClosePanel);
+                foreach (var row in contentTransform.GetComponentsInChildren<AchievementItemUI>(true))
                 {
-                    toDestroy.Add(child.gameObject);
-                }
-            }
-            foreach (var go in toDestroy)
-            {
-                if (!Application.isPlaying) DestroyImmediate(go);
-                else Destroy(go);
-            }
-            spawnedItems.Clear();
+                    var definition = achievements.Find(entry => entry != null && entry.id == row.AchievementId);
+                    if (definition == null)
+                    {
+                        row.gameObject.SetActive(false);
+                        continue;
+                    }
 
-            // Spawn new ones
-            foreach (var ach in achievements)
-            {
-                GameObject go = Instantiate(achievementItemPrefab, contentTransform);
-                go.SetActive(true); // <--- Make sure the instance is visible!
-                
-                AchievementItemUI uiItem = go.GetComponent<AchievementItemUI>();
-                if (uiItem != null)
-                {
-                    uiItem.Setup(ach, this);
-                    spawnedItems.Add(uiItem);
+                    row.Setup(definition, this);
+                    items.Add(row);
                 }
+                bound = true;
             }
+
+            UpdateVisibleItems();
+        }
+
+        private void SelectFilter(int filter)
+        {
+            currentFilter = filter;
+            UpdateVisibleItems();
+            view.ScrollToTop();
+        }
+
+        private void UpdateVisibleItems()
+        {
+            int completed = 0;
+            int visible = 0;
+            foreach (var item in items)
+            {
+                bool claimed = IsClaimed(item.Data);
+                bool complete = claimed || GetProgress(item.Data) >= item.Data.targetValue;
+                if (complete) completed++;
+
+                item.UpdateUI();
+                bool show = currentFilter == 0 || currentFilter == (int)item.Data.category + 1;
+                item.gameObject.SetActive(show);
+                if (show) visible++;
+            }
+
+            view.UpdateSummary(completed, items.Count, currentFilter, visible > 0);
+        }
+
+        internal static int GetProgress(AchievementData data)
+        {
+            int progress = PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey(data.prefsKey), data.prefsKey == "TotalGold" ? 100 : 0);
+            if (data.id == "Ach_15")
+                progress = Mathf.Max(progress, PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey("Ach_HighScores"), 0));
+            return Mathf.Clamp(progress, 0, data.targetValue);
+        }
+
+        internal static bool IsClaimed(AchievementData data)
+        {
+            if (PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey(data.id + "_Claimed"), 0) == 1) return true;
+
+            // Old shared flags cannot identify which tier was collected. Reserve each flag for the earliest tier.
+            string legacyKey = data.prefsKey;
+            switch (data.id)
+            {
+                case "Ach_15": legacyKey = "Ach_HighScores"; break;
+                case "Ach_2": case "Ach_13": case "Ach_14":
+                case "Ach_16": case "Ach_17": case "Ach_18": case "Ach_19": case "Ach_20":
+                    return false;
+            }
+
+            return PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey(legacyKey + "_Claimed"), 0) == 1;
         }
 
         public void ClaimReward(AchievementData data)
         {
-            bool isClaimed = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(data.prefsKey + "_Claimed"), 0) == 1;
-            int currentVal = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(data.prefsKey), 0);
+            if (data == null || IsClaimed(data) || GetProgress(data) < data.targetValue) return;
 
-            if (!isClaimed && currentVal >= data.targetValue)
-            {
-                // Mark as claimed
-                PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(data.prefsKey + "_Claimed"), 1);
-                
-                // Give reward
-                int totalGold = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold"), 100);
-                PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold"), totalGold + data.rewardGold);
-                PlayerPrefs.Save();
+            PlayerPrefs.SetInt(AuthManager.GetAccountPrefKey(data.id + "_Claimed"), 1);
+            string goldKey = AuthManager.GetAccountPrefKey("TotalGold");
+            PlayerPrefs.SetInt(goldKey, PlayerPrefs.GetInt(goldKey, 100) + data.rewardGold);
+            PlayerPrefs.Save();
 
-                // Update Top User Bar
-                MainMenuUIManager uiMgr = FindObjectOfType<MainMenuUIManager>();
-                if (uiMgr != null)
-                {
-                    uiMgr.UpdateUserBar();
-                }
-
-                Debug.Log($"Achievement Claimed: {data.title}! Reward: {data.rewardGold} Gold.");
-            }
+            var menu = GetComponentInParent<MainMenuUIManager>();
+            if (menu != null) menu.ShowAchievementRewardFeedback();
+            if (view != null) UpdateVisibleItems();
         }
 
-        // Global static methods to easily increment progress from anywhere in the game
         public static void AddProgress(string prefsKey, int amount = 1)
         {
-            string key = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(prefsKey);
-            int current = PlayerPrefs.GetInt(key, 0);
-            PlayerPrefs.SetInt(key, current + amount);
+            Increment(prefsKey, amount);
+            PlayerPrefs.Save();
+        }
+
+        private static void Increment(string prefsKey, int amount = 1)
+        {
+            string key = AuthManager.GetAccountPrefKey(prefsKey);
+            PlayerPrefs.SetInt(key, PlayerPrefs.GetInt(key, 0) + amount);
+        }
+
+        internal static void RecordCompletedGame(string mode, string category, bool won, bool usedJoker, int mistakes)
+        {
+            Increment("Ach_GamesPlayed");
+            if (won)
+            {
+                if (mistakes == 0) Increment("Ach_FlawlessWins");
+                if (!usedJoker) Increment("Ach_NoJokerWin");
+                if (mode == "TimeAttack") Increment("Ach_TimeAttackWins");
+                if (mode == "Classic") Increment("Ach_ClassicWins");
+            }
+
+            if (category == "Hayvanlar" || category == "Bitkiler" || category == "Yiyecekler" || category == "Karisik")
+            {
+                string categoryKey = AuthManager.GetAccountPrefKey("Ach_PlayedCategory_" + category);
+                if (!PlayerPrefs.HasKey(categoryKey))
+                {
+                    PlayerPrefs.SetInt(categoryKey, 1);
+                    Increment("Ach_CategoryExplorer");
+                }
+            }
+
+            string lastDayKey = AuthManager.GetAccountPrefKey("Ach_LastPlayDay");
+            int today = (int)(DateTime.Today.Ticks / TimeSpan.TicksPerDay);
+            if (today > PlayerPrefs.GetInt(lastDayKey, 0))
+            {
+                PlayerPrefs.SetInt(lastDayKey, today);
+                Increment("Ach_DaysPlayed");
+            }
+
+            PlayerPrefs.Save();
+        }
+
+        internal static void RecordCompletedBoard(string mode, int cards, float seconds)
+        {
+            if (mode == "Competitive") Increment("Ach_CompetitiveWins");
+            if (cards == 20) Increment("Ach_FullBoardWins");
+            if (seconds >= 0f && seconds < 30f) Increment("Ach_FastThinker");
             PlayerPrefs.Save();
         }
     }
 }
+

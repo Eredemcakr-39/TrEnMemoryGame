@@ -1,0 +1,297 @@
+using System.Collections.Generic;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace TrEnMemoryGame.UI
+{
+    public sealed class ChestShopView : MonoBehaviour
+    {
+        private sealed class Offer
+        {
+            public ChestCatalog.Definition chest;
+            public Sprite closed;
+            public Sprite opened;
+        }
+
+        private readonly Dictionary<string, Offer> offers = new Dictionary<string, Offer>();
+        private MainMenuUIManager menu;
+        private Offer selected;
+        private GameObject popup;
+        private GameObject odds;
+        private GameObject result;
+        private RectTransform hero;
+        private Image closedChest;
+        private Image openedChest;
+        private Image glow;
+        private Image[] sparks;
+        private TextMeshProUGUI title;
+        private TextMeshProUGUI subtitle;
+        private TextMeshProUGUI status;
+        private TextMeshProUGUI actionLabel;
+        private TextMeshProUGUI rarityLabel;
+        private TextMeshProUGUI[] probabilityLabels;
+        private TextMeshProUGUI[] bundleLabels;
+        private TextMeshProUGUI[] wonLabels;
+        private Button action;
+        private Button close;
+        private Button last;
+        private Sequence opening;
+
+        internal void Initialize(MainMenuUIManager owner)
+        {
+            if (menu != null) return;
+            menu = owner;
+            var grid = transform.Find("ChestsGrid");
+            if (grid == null || transform.Find("Chest Details") == null) return;
+
+            BindPopup();
+            foreach (var chest in ChestCatalog.All)
+            {
+                var tile = grid.Find(chest.Id)?.GetComponent<ChestStoreItem>();
+                if (tile == null || tile.ChestId != chest.Id) continue;
+
+                var art = tile.transform.Find("Icon").GetComponent<Button>();
+                var price = tile.transform.Find("Price").GetComponent<Button>();
+                var offer = new Offer { chest = chest, closed = art.image.sprite, opened = tile.OpenedArtwork };
+                offers.Add(chest.Id, offer);
+                var nameLabel = tile.transform.Find("Name")?.GetComponent<TextMeshProUGUI>();
+                if (nameLabel != null) nameLabel.text = chest.Name;
+                price.GetComponentInChildren<TextMeshProUGUI>(true).text = $"{chest.Price} ALTIN";
+                art.onClick.AddListener(() => ShowDetails(offer));
+                price.onClick.AddListener(() => ShowDetails(offer));
+            }
+            SetLastAvailable();
+        }
+
+        private void BindPopup()
+        {
+            popup = transform.Find("Chest Details").gameObject;
+            Transform paper = popup.transform.Find("Frame/Paper");
+            title = Label(paper, "Title");
+            subtitle = Label(paper, "Subtitle");
+            status = Label(paper, "Status");
+            hero = (RectTransform)paper.Find("Artwork");
+            closedChest = hero.Find("Closed").GetComponent<Image>();
+            openedChest = hero.Find("Open").GetComponent<Image>();
+            glow = paper.Find("Glow").GetComponent<Image>();
+            Transform sparkRoot = paper.Find("Sparks");
+            sparks = new Image[sparkRoot.childCount];
+            for (int i = 0; i < sparks.Length; i++) sparks[i] = sparkRoot.GetChild(i).GetComponent<Image>();
+
+            odds = paper.Find("Odds").gameObject;
+            result = paper.Find("Receipt").gameObject;
+            rarityLabel = Label(result.transform, "Rarity");
+            probabilityLabels = new TextMeshProUGUI[4];
+            bundleLabels = new TextMeshProUGUI[4];
+            wonLabels = new TextMeshProUGUI[4];
+            for (int i = 0; i < wonLabels.Length; i++)
+            {
+                Transform row = odds.transform.Find("Row " + i);
+                probabilityLabels[i] = Label(row, "Chance");
+                bundleLabels[i] = Label(row, "Bundle");
+                wonLabels[i] = Label(result.transform, $"Reward {i}/Text");
+            }
+
+            close = paper.Find("Close").GetComponent<Button>();
+            action = paper.Find("Action").GetComponent<Button>();
+            actionLabel = action.GetComponentInChildren<TextMeshProUGUI>(true);
+            last = transform.Find("Last Reward").GetComponent<Button>();
+            action.onClick.AddListener(Confirm);
+            close.onClick.AddListener(Close);
+            last.onClick.AddListener(ShowLast);
+            popup.SetActive(false);
+        }
+
+        private static TextMeshProUGUI Label(Transform root, string path) =>
+            root.Find(path).GetComponent<TextMeshProUGUI>();
+
+        private void OnEnable()
+        {
+            if (last != null) SetLastAvailable();
+        }
+
+        private void OnDisable()
+        {
+            if (popup != null) Close();
+        }
+
+        private void SetLastAvailable() => last.gameObject.SetActive(ChestInventory.ReadLastReceipt() != null);
+
+        private void ShowDetails(Offer offer)
+        {
+            if (opening != null) return;
+            selected = offer;
+            SetArtwork(offer);
+            title.text = offer.chest.Name;
+            subtitle.text = offer.chest.Theme;
+            actionLabel.text = $"{offer.chest.Price} ALTINLA AÇ";
+            status.text = "Her açılışta dört paketten biri çıkar.";
+            close.interactable = true;
+            action.interactable = true;
+            popup.SetActive(true);
+            odds.SetActive(true);
+            result.SetActive(false);
+            for (int i = 0; i < offer.chest.Outcomes.Count; i++)
+            {
+                var bundle = offer.chest.Outcomes[i];
+                probabilityLabels[i].color = RarityTextColor(i);
+                probabilityLabels[i].text = $"{ChestCatalog.RarityNames[i]}  %{bundle.Probability}";
+                string[] rewards = bundle.Describe();
+                bundleLabels[i].text = rewards.Length <= 3
+                    ? string.Join("  ·  ", rewards)
+                    : string.Join("  ·  ", rewards, 0, 2) + "\n" + string.Join("  ·  ", rewards, 2, rewards.Length - 2);
+            }
+        }
+
+        private void Confirm()
+        {
+            if (opening != null) return;
+            if (result.activeSelf)
+            {
+                Close();
+                return;
+            }
+            if (selected == null) return;
+
+            if (!ChestInventory.TryOpen(selected.chest, out var receipt, out int afterCharge))
+            {
+                status.text = $"{selected.chest.Price - ChestInventory.Balance} altın daha gerekli.";
+                GameFeedback.Play(GameFeedback.Sound.Denied);
+                return;
+            }
+
+            close.interactable = false;
+            action.interactable = false;
+            odds.SetActive(false);
+            status.text = "";
+            subtitle.text = "Sandık açılıyor…";
+            actionLabel.text = "AÇILIYOR";
+            menu.ShowChestCharge(afterCharge);
+            GameFeedback.Play(GameFeedback.Sound.Purchase);
+            AnimateOpening(selected, receipt);
+        }
+
+        private void SetArtwork(Offer offer)
+        {
+            hero.localScale = Vector3.one;
+            hero.localRotation = Quaternion.identity;
+            hero.anchoredPosition = Vector2.zero;
+            openedChest.sprite = offer.opened;
+            openedChest.color = new Color(1, 1, 1, 0);
+            closedChest.sprite = offer.closed;
+            closedChest.color = Color.white;
+            glow.color = WithAlpha(offer.chest.Color, .47f);
+            glow.rectTransform.localScale = Vector3.one;
+            foreach (var spark in sparks) spark.gameObject.SetActive(false);
+        }
+
+        private void AnimateOpening(Offer offer, ChestInventory.Receipt receipt)
+        {
+            var chest = offer.chest;
+            Vector3 tilt = new Vector3(0, 0, chest.Rock);
+            opening = DOTween.Sequence().SetUpdate(true).SetLink(popup);
+            opening.Append(hero.DOScale(.90f, .18f).SetEase(Ease.InSine));
+            opening.Join(hero.DOLocalRotate(tilt, .18f));
+            opening.Join(glow.DOFade(.67f, .18f));
+            opening.Append(hero.DOLocalRotate(-tilt, .14f));
+            opening.Join(hero.DOScale(1.05f, .14f));
+            opening.Append(hero.DOLocalRotate(Vector3.zero, .12f));
+
+            opening.AppendCallback(() =>
+            {
+                GameFeedback.Play(GameFeedback.Sound.ChestLatch, volumeScale: .88f);
+                glow.color = WithAlpha(chest.Color, .93f);
+            });
+            opening.Append(hero.DOAnchorPosY(chest.Lift, .24f).SetEase(Ease.OutBack));
+            opening.Join(hero.DOScale(1.16f, .24f).SetEase(Ease.OutBack));
+            opening.Join(glow.rectTransform.DOScale(1.43f, .27f));
+            opening.Join(glow.DOFade(.72f, .26f));
+            opening.Join(openedChest.DOFade(1f, .15f));
+            opening.Join(closedChest.DOFade(0f, .15f));
+            AddSparks(opening, chest, receipt.rarity);
+            opening.Append(hero.DOAnchorPosY(0f, .29f).SetEase(Ease.OutCubic));
+            opening.Join(hero.DOScale(1.09f, .29f));
+            opening.Join(glow.DOFade(.52f, .29f));
+            opening.OnComplete(() =>
+            {
+                opening = null;
+                menu.ShowChestReward();
+                GameFeedback.Play(receipt.rarity == 3 ? GameFeedback.Sound.Win : GameFeedback.Sound.GoldReward, vibrate: true);
+                PresentReceipt(receipt);
+            });
+        }
+
+        private void AddSparks(Sequence sequence, ChestCatalog.Definition chest, int rarity)
+        {
+            float start = .44f;
+            int amount = Mathf.Min(sparks.Length, 7 + rarity * 2);
+            for (int i = 0; i < amount; i++)
+            {
+                Image spark = sparks[i];
+                float angle = (24f + 136f * i / Mathf.Max(1, amount - 1) + chest.Rock) * Mathf.Deg2Rad;
+                float reach = (i % 2 == 0 ? 178f : 112f) + chest.Lift * 1.4f + rarity * 13f;
+                Vector2 target = new Vector2(Mathf.Cos(angle) * reach, Mathf.Sin(angle) * reach * .70f);
+                var rect = spark.rectTransform;
+                rect.anchoredPosition = Vector2.zero;
+                rect.localScale = Vector3.one * (i % 3 == 0 ? .89f : .58f);
+                rect.localRotation = Quaternion.Euler(0, 0, i * 23f);
+                spark.color = WithAlpha(i % 3 == 0 ? ChestCatalog.RarityColors[rarity] : chest.Color, 0f);
+                float delay = start + .024f * (i % 4);
+                sequence.InsertCallback(delay, () => spark.gameObject.SetActive(true));
+                sequence.Insert(delay, rect.DOAnchorPos(target, .48f).SetEase(Ease.OutQuart));
+                sequence.Insert(delay, spark.DOFade(.94f, .10f));
+                sequence.Insert(delay + .18f, spark.DOFade(0f, .31f));
+            }
+        }
+
+        private static Color WithAlpha(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
+
+        private static Color RarityTextColor(int rarity) =>
+            Color.Lerp(ChestCatalog.RarityColors[rarity], new Color32(4, 42, 70, 255), .73f);
+
+        private void PresentReceipt(ChestInventory.Receipt receipt)
+        {
+            subtitle.text = "Açılış ödülleri";
+            status.text = "Ödüller hesabına eklendi.";
+            actionLabel.text = "TAMAM";
+            close.interactable = true;
+            action.interactable = true;
+            rarityLabel.text = $"{ChestCatalog.RarityNames[receipt.rarity]} PAKET  ·  %{receipt.chance}";
+            rarityLabel.color = RarityTextColor(receipt.rarity);
+            odds.SetActive(false);
+            result.SetActive(true);
+            foreach (var spark in sparks) spark.gameObject.SetActive(false);
+            for (int i = 0; i < wonLabels.Length; i++)
+            {
+                bool hasReward = i < receipt.rewards.Length;
+                wonLabels[i].transform.parent.gameObject.SetActive(hasReward);
+                if (hasReward) wonLabels[i].text = receipt.rewards[i];
+            }
+            SetLastAvailable();
+        }
+
+        private void ShowLast()
+        {
+            var receipt = ChestInventory.ReadLastReceipt();
+            if (opening != null || receipt == null || !offers.TryGetValue(receipt.chest, out var offer)) return;
+            ShowDetails(offer);
+            openedChest.color = Color.white;
+            closedChest.color = Color.clear;
+            PresentReceipt(receipt);
+        }
+
+        private void Close()
+        {
+            if (opening != null)
+            {
+                opening.Kill();
+                opening = null;
+                if (menu != null) menu.ShowChestReward();
+            }
+            selected = null;
+            popup.SetActive(false);
+        }
+    }
+}

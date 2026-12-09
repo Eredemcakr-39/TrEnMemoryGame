@@ -38,6 +38,13 @@ namespace TrEnMemoryGame.Auth
 
         // ---- Unity Yasam Dongusu ----
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Initialize()
+        {
+            if (Instance != null) return;
+            new GameObject(nameof(AuthManager)).AddComponent<AuthManager>();
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -50,8 +57,6 @@ namespace TrEnMemoryGame.Auth
             DontDestroyOnLoad(gameObject);
 
             _usersFilePath = Path.Combine(Application.persistentDataPath, "users.json");
-            EnsureDatabaseExists();
-
             TryRestoreSession();
         }
 
@@ -166,17 +171,20 @@ namespace TrEnMemoryGame.Auth
 
         // ---- Yardimci Private Metodlar ----
 
-        private void EnsureDatabaseExists()
+        internal IEnumerable<string> ReadLocalAccounts()
         {
-            if (!File.Exists(_usersFilePath))
+            var accounts = LoadDatabase().users;
+            if (accounts == null) yield break;
+            foreach (var account in accounts)
             {
-                SaveDatabase(new UserDatabase());
-                Debug.Log($"[AuthManager] Yeni users.json olusturuldu: {_usersFilePath}");
+                if (account != null && !string.IsNullOrWhiteSpace(account.email)) yield return account.email;
             }
         }
 
         private UserDatabase LoadDatabase()
         {
+            if (!File.Exists(_usersFilePath)) return new UserDatabase();
+
             try
             {
                 string json = File.ReadAllText(_usersFilePath);

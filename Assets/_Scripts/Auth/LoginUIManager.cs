@@ -59,7 +59,7 @@ namespace TrEnMemoryGame.UI
             // Giris paneli butonlari
             if (loginButton != null) loginButton.onClick.AddListener(OnLoginClicked);
             if (loginGoogleButton != null) loginGoogleButton.onClick.AddListener(OnGoogleClicked);
-            if (loginToRegisterBtn != null) loginToRegisterBtn.onClick.AddListener(ShowRegisterPanel);
+            if (loginToRegisterBtn != null) loginToRegisterBtn.gameObject.SetActive(false);
             if (loginForgotPasswordBtn != null) loginForgotPasswordBtn.onClick.AddListener(OnForgotPasswordClicked);
             if (loginGuestBtn != null) loginGuestBtn.onClick.AddListener(OnGuestClicked);
             if (loginPasswordToggleBtn != null) loginPasswordToggleBtn.onClick.AddListener(ToggleLoginPasswordVisibility);
@@ -77,9 +77,9 @@ namespace TrEnMemoryGame.UI
 
         private void Start()
         {
-            if (AuthManager.Instance != null && AuthManager.Instance.TryRestoreSession())
+            var auth = AuthManager.Instance;
+            if (auth != null && auth.TryRestoreSession())
             {
-                Debug.Log($"[LoginUIManager] Oturum geri yuklendi: {AuthManager.Instance.LoggedInEmail}");
                 MainMenuUIManager.RequestLoadingScreen();
                 LoadNextScene();
             }
