@@ -21,6 +21,7 @@ namespace TrEnMemoryGame.UI
         [Header("Slot Referanslari")]
         public Image[] slotImages;           // 3 Image
         public TextMeshProUGUI[] slotLabels; // 3 Text
+        [SerializeField] private TextMeshProUGUI[] slotStockLabels;
         public Button[] upButtons;           // 3 Yukari buton
         public Button[] downButtons;         // 3 Asagi buton
 
@@ -115,65 +116,26 @@ namespace TrEnMemoryGame.UI
                 if (downButtons != null && s < downButtons.Length && downButtons[s] != null)
                     downButtons[s].interactable = available.Count > 1;
 
-                if (available.Count == 0)
+                var image = slotImages != null && s < slotImages.Length ? slotImages[s] : null;
+                var nameLabel = slotLabels != null && s < slotLabels.Length ? slotLabels[s] : null;
+                var stockLabel = slotStockLabels != null && s < slotStockLabels.Length ? slotStockLabels[s] : null;
+                bool hasJoker = available.Count > 0;
+                if (image != null) image.enabled = hasJoker;
+                if (stockLabel != null) stockLabel.gameObject.SetActive(hasJoker);
+                if (!hasJoker)
                 {
-                    if (slotImages != null && s < slotImages.Length && slotImages[s] != null)
-                        slotImages[s].enabled = false;
-                    if (slotLabels != null && s < slotLabels.Length && slotLabels[s] != null)
-                        slotLabels[s].text = "Joker yok";
-                    if (slotImages != null && s < slotImages.Length && slotImages[s] != null) {
-                        Transform hideBadgeTrans = slotImages[s].transform.Find("Badge");
-                        if (hideBadgeTrans != null) hideBadgeTrans.gameObject.SetActive(false);
-                    }
+                    if (nameLabel != null) nameLabel.text = "Joker yok";
                     continue;
                 }
 
-                int realIdx = _selectedJokerIndices[s];
-                JokerData jd = allJokers[realIdx];
-
-                if (slotImages != null && s < slotImages.Length && slotImages[s] != null)
+                JokerData joker = allJokers[_selectedJokerIndices[s]];
+                if (image != null)
                 {
-                    slotImages[s].enabled = true;
-                    slotImages[s].sprite = jd.icon;
-                    slotImages[s].preserveAspect = true;
+                    image.sprite = joker.icon;
+                    image.preserveAspect = true;
                 }
-                if (slotLabels != null && s < slotLabels.Length && slotLabels[s] != null)
-                {
-                    slotLabels[s].text = jd.label;
-                }
-                
-                if (slotImages == null || s >= slotImages.Length || slotImages[s] == null) continue;
-
-                int count = GetStock(jd);
-                Transform badgeTrans = slotImages[s].transform.Find("Badge");
-                if (badgeTrans == null) {
-                    GameObject badgeObj = new GameObject("Badge", typeof(RectTransform), typeof(UnityEngine.UI.Image));
-                    badgeObj.transform.SetParent(slotImages[s].transform, false);
-                    var badgeRt = badgeObj.GetComponent<RectTransform>();
-                    badgeRt.anchorMin = new Vector2(0.65f, 0f);
-                    badgeRt.anchorMax = new Vector2(1f, 0.35f);
-                    badgeRt.offsetMin = Vector2.zero;
-                    badgeRt.offsetMax = Vector2.zero;
-                    var badgeImg = badgeObj.GetComponent<UnityEngine.UI.Image>();
-                    badgeImg.color = new Color(0.9f, 0.15f, 0.15f, 1f);
-
-                    GameObject badgeTxtObj = new GameObject("BadgeText", typeof(RectTransform));
-                    badgeTxtObj.transform.SetParent(badgeObj.transform, false);
-                    var badgeTxtRt = badgeTxtObj.GetComponent<RectTransform>();
-                    badgeTxtRt.anchorMin = Vector2.zero;
-                    badgeTxtRt.anchorMax = Vector2.one;
-                    badgeTxtRt.offsetMin = Vector2.zero;
-                    badgeTxtRt.offsetMax = Vector2.zero;
-                    var badgeTxt = badgeTxtObj.AddComponent<TextMeshProUGUI>();
-                    badgeTxt.fontSize = 20;
-                    badgeTxt.fontStyle = FontStyles.Bold;
-                    badgeTxt.alignment = TextAlignmentOptions.Center;
-                    badgeTxt.color = Color.white;
-                    badgeTrans = badgeObj.transform;
-                }
-                badgeTrans.gameObject.SetActive(true);
-                var textComp = badgeTrans.GetChild(0).GetComponent<TextMeshProUGUI>();
-                textComp.text = count.ToString();
+                if (nameLabel != null) nameLabel.text = joker.label;
+                if (stockLabel != null) stockLabel.text = StoreProductInfo.FormatQuantity(GetStock(joker));
             }
         }
 

@@ -10,8 +10,8 @@ namespace TrEnMemoryGame.UI
         private sealed class WordRow
         {
             public RectTransform root;
-            public TextMeshProUGUI turkish;
-            public TextMeshProUGUI english;
+            public TextMeshProUGUI first;
+            public TextMeshProUGUI second;
         }
 
         private readonly List<WordRow> wordRows = new List<WordRow>();
@@ -22,6 +22,8 @@ namespace TrEnMemoryGame.UI
         private TextMeshProUGUI goldLabel;
         private TextMeshProUGUI scoreValue;
         private TextMeshProUGUI reviewTitle;
+        private TextMeshProUGUI firstHeading;
+        private TextMeshProUGUI secondHeading;
         private GameObject scoreBar;
         private GameObject emptyReview;
         private RectTransform wordsPanel;
@@ -41,34 +43,53 @@ namespace TrEnMemoryGame.UI
             scoreValue = Label(scoreBar.transform, "Value");
             wordsPanel = (RectTransform)transform.Find("Words");
             reviewTitle = Label(wordsPanel, "Heading");
+            firstHeading = Label(wordsPanel, "Column Headings/Turkish");
+            secondHeading = Label(wordsPanel, "Column Headings/English");
             emptyReview = transform.Find("Words/Empty").gameObject;
             review = transform.Find("Words/Scroll").GetComponent<ScrollRect>();
             wordTemplate = (RectTransform)review.content.Find("Word Row Template");
         }
 
         public void Show(int matches, int experience, int gold, int? score, IReadOnlyList<LevelData.WordPair> playedPairs,
-            bool doubledExperience = false, bool doubledGold = false, bool masteryBonus = false, bool bonusGold = false)
+            bool doubledExperience = false, bool doubledGold = false, bool masteryBonus = false, bool bonusGold = false,
+            bool comboExperience = false, bool comboGold = false)
+        {
+            var languages = new WordLanguagePair(WordLanguage.Turkish, WordLanguage.English);
+            Show(matches, experience, gold, score, playedPairs, languages, null, doubledExperience, doubledGold,
+                masteryBonus, bonusGold, comboExperience, comboGold);
+        }
+
+        internal void Show(int matches, int experience, int gold, int? score, IReadOnlyList<LevelData.WordPair> playedPairs,
+            WordLanguagePair languages, TMP_FontAsset wordFont, bool doubledExperience = false, bool doubledGold = false, bool masteryBonus = false, bool bonusGold = false,
+            bool comboExperience = false, bool comboGold = false)
         {
             Bind();
             pairCount.text = matches.ToString();
             experienceValue.text = $"+{experience}";
-            experienceLabel.text = RewardLabel("XP", doubledExperience, masteryBonus);
+            experienceLabel.text = RewardLabel("XP", doubledExperience, masteryBonus, comboExperience);
             goldValue.text = $"+{gold}";
-            goldLabel.text = RewardLabel("ALTIN", doubledGold, bonusGold);
+            goldLabel.text = RewardLabel("ALTIN", doubledGold, bonusGold, comboGold);
             scoreBar.SetActive(score.HasValue);
             wordsPanel.anchorMax = new Vector2(1f, score.HasValue ? .661f : .749f);
             if (score.HasValue) scoreValue.text = score.Value.ToString();
 
             int count = playedPairs?.Count ?? 0;
             reviewTitle.text = $"OYUNDAKİ KELİMELER  ·  {count}";
+            firstHeading.text = GamePreferences.Name(languages.First);
+            secondHeading.text = GamePreferences.Name(languages.Second);
             emptyReview.SetActive(count == 0);
             for (int index = 0; index < count; index++)
             {
                 if (index == wordRows.Count) wordRows.Add(CreateRow(index));
 
                 var row = wordRows[index];
-                row.turkish.text = playedPairs[index].turkishWord;
-                row.english.text = playedPairs[index].englishWord;
+                row.first.text = WordDeckCatalog.Translate(playedPairs[index], languages.First);
+                row.second.text = WordDeckCatalog.Translate(playedPairs[index], languages.Second);
+                if (wordFont != null)
+                {
+                    row.first.font = wordFont;
+                    row.second.font = wordFont;
+                }
                 row.root.gameObject.SetActive(true);
             }
 
@@ -86,12 +107,13 @@ namespace TrEnMemoryGame.UI
             var rect = Instantiate(wordTemplate, review.content, false);
             rect.name = $"Word Pair {index + 1}";
             if (index % 2 == 1) rect.GetComponent<Image>().color = new Color32(235, 252, 253, 242);
-            return new WordRow { root = rect, turkish = Label(rect, "Turkish"), english = Label(rect, "English") };
+            return new WordRow { root = rect, first = Label(rect, "Turkish"), second = Label(rect, "English") };
         }
 
-        private static string RewardLabel(string name, bool doubled, bool bonus)
+        private static string RewardLabel(string name, bool doubled, bool bonus, bool combo)
         {
             if (doubled) return name + " · 2x";
+            if (combo) return name + " · KOMBO";
             return bonus ? name + " · BONUS" : name;
         }
 

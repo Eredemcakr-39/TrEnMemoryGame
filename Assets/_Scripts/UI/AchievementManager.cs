@@ -91,17 +91,17 @@ namespace TrEnMemoryGame.UI
             int visible = 0;
             foreach (var item in items)
             {
-                bool claimed = IsClaimed(item.Data);
-                bool complete = claimed || GetProgress(item.Data) >= item.Data.targetValue;
-                if (complete) completed++;
-
                 item.UpdateUI();
                 bool show = currentFilter == 0 || currentFilter == (int)item.Data.category + 1;
                 item.gameObject.SetActive(show);
-                if (show) visible++;
+                if (!show) continue;
+
+                visible++;
+                if (IsClaimed(item.Data) || GetProgress(item.Data) >= item.Data.targetValue)
+                    completed++;
             }
 
-            view.UpdateSummary(completed, items.Count, currentFilter, visible > 0);
+            view.UpdateSummary(completed, visible, currentFilter);
         }
 
         internal static int GetProgress(AchievementData data)
@@ -166,7 +166,7 @@ namespace TrEnMemoryGame.UI
                 if (mode == "Classic") Increment("Ach_ClassicWins");
             }
 
-            if (category == "Hayvanlar" || category == "Bitkiler" || category == "Yiyecekler" || category == "Karisik")
+            if (WordDeckCatalog.CategoryIndex(category) >= 0)
             {
                 string categoryKey = AuthManager.GetAccountPrefKey("Ach_PlayedCategory_" + category);
                 if (!PlayerPrefs.HasKey(categoryKey))

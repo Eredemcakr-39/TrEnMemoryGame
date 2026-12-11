@@ -1,0 +1,404 @@
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Masa",
+      "englishWord": "table",
+      "level": "A1",
+      "frenchWord": "table",
+      "germanWord": "Tisch",
+      "spanishWord": "mesa"
+    },
+    {
+      "turkishWord": "Sandalye",
+      "englishWord": "chair",
+      "level": "A1",
+      "frenchWord": "chaise",
+      "germanWord": "Stuhl",
+      "spanishWord": "silla"
+    },
+    {
+      "turkishWord": "Yatak",
+      "englishWord": "bed",
+      "level": "A1",
+      "frenchWord": "lit",
+      "germanWord": "Bett",
+      "spanishWord": "cama"
+    },
+    {
+      "turkishWord": "Kapı",
+      "englishWord": "door",
+      "level": "A1",
+      "frenchWord": "porte",
+      "germanWord": "Tür",
+      "spanishWord": "puerta"
+    },
+    {
+      "turkishWord": "Pencere",
+      "englishWord": "window",
+      "level": "A1",
+      "frenchWord": "fenêtre",
+      "germanWord": "Fenster",
+      "spanishWord": "ventana"
+    },
+    {
+      "turkishWord": "Kanepe",
+      "englishWord": "sofa",
+      "level": "A1",
+      "frenchWord": "canapé",
+      "germanWord": "Sofa",
+      "spanishWord": "sofá"
+    },
+    {
+      "turkishWord": "Lamba",
+      "englishWord": "lamp",
+      "level": "A1",
+      "frenchWord": "lampe",
+      "germanWord": "Lampe",
+      "spanishWord": "lámpara"
+    },
+    {
+      "turkishWord": "Fincan",
+      "englishWord": "cup",
+      "level": "A1",
+      "frenchWord": "tasse",
+      "germanWord": "Tasse",
+      "spanishWord": "taza"
+    },
+    {
+      "turkishWord": "Ayna",
+      "englishWord": "mirror",
+      "level": "A1",
+      "frenchWord": "miroir",
+      "germanWord": "Spiegel",
+      "spanishWord": "espejo"
+    },
+    {
+      "turkishWord": "Halı",
+      "englishWord": "carpet",
+      "level": "A1",
+      "frenchWord": "tapis",
+      "germanWord": "Teppich",
+      "spanishWord": "alfombra"
+    },
+    {
+      "turkishWord": "Battaniye",
+      "englishWord": "blanket",
+      "level": "A2",
+      "frenchWord": "couverture",
+      "germanWord": "Wolldecke",
+      "spanishWord": "manta"
+    },
+    {
+      "turkishWord": "Yastık",
+      "englishWord": "pillow",
+      "level": "A2",
+      "frenchWord": "oreiller",
+      "germanWord": "Kissen",
+      "spanishWord": "almohada"
+    },
+    {
+      "turkishWord": "Perde",
+      "englishWord": "curtain",
+      "level": "A2",
+      "frenchWord": "rideau",
+      "germanWord": "Vorhang",
+      "spanishWord": "cortina"
+    },
+    {
+      "turkishWord": "Gardırop",
+      "englishWord": "wardrobe",
+      "level": "A2",
+      "frenchWord": "armoire",
+      "germanWord": "Kleiderschrank",
+      "spanishWord": "armario"
+    },
+    {
+      "turkishWord": "Havlu",
+      "englishWord": "towel",
+      "level": "A2",
+      "frenchWord": "serviette",
+      "germanWord": "Handtuch",
+      "spanishWord": "toalla"
+    },
+    {
+      "turkishWord": "Kitaplık",
+      "englishWord": "bookcase",
+      "level": "A2",
+      "frenchWord": "bibliothèque",
+      "germanWord": "Bücherregal",
+      "spanishWord": "estantería"
+    },
+    {
+      "turkishWord": "Süpürge",
+      "englishWord": "broom",
+      "level": "A2",
+      "frenchWord": "balai",
+      "germanWord": "Besen",
+      "spanishWord": "escoba"
+    },
+    {
+      "turkishWord": "Su ısıtıcısı",
+      "englishWord": "kettle",
+      "level": "A2",
+      "frenchWord": "bouilloire",
+      "germanWord": "Wasserkocher",
+      "spanishWord": "hervidor"
+    },
+    {
+      "turkishWord": "Fırın",
+      "englishWord": "oven",
+      "level": "A2",
+      "frenchWord": "four",
+      "germanWord": "Backofen",
+      "spanishWord": "horno"
+    },
+    {
+      "turkishWord": "Anahtar",
+      "englishWord": "key",
+      "level": "A2",
+      "frenchWord": "clé",
+      "germanWord": "Schlüssel",
+      "spanishWord": "llave"
+    },
+    {
+      "turkishWord": "Çamaşır makinesi",
+      "englishWord": "washing machine",
+      "level": "B1",
+      "frenchWord": "lave-linge",
+      "germanWord": "Waschmaschine",
+      "spanishWord": "lavadora"
+    },
+    {
+      "turkishWord": "Bulaşık makinesi",
+      "englishWord": "dishwasher",
+      "level": "B1",
+      "frenchWord": "lave-vaisselle",
+      "germanWord": "Geschirrspüler",
+      "spanishWord": "lavavajillas"
+    },
+    {
+      "turkishWord": "Elektrikli süpürge",
+      "englishWord": "vacuum cleaner",
+      "level": "B1",
+      "frenchWord": "aspirateur",
+      "germanWord": "Staubsauger",
+      "spanishWord": "aspiradora"
+    },
+    {
+      "turkishWord": "Yorgan",
+      "englishWord": "duvet",
+      "level": "B1",
+      "frenchWord": "couette",
+      "germanWord": "Bettdecke",
+      "spanishWord": "edredón"
+    },
+    {
+      "turkishWord": "Kilit",
+      "englishWord": "lock",
+      "level": "B1",
+      "frenchWord": "serrure",
+      "germanWord": "Schloss",
+      "spanishWord": "cerradura"
+    },
+    {
+      "turkishWord": "Ütü",
+      "englishWord": "iron",
+      "level": "B1",
+      "frenchWord": "fer à repasser",
+      "germanWord": "Bügeleisen",
+      "spanishWord": "plancha"
+    },
+    {
+      "turkishWord": "Vazo",
+      "englishWord": "vase",
+      "level": "B1",
+      "frenchWord": "vase",
+      "germanWord": "Vase",
+      "spanishWord": "jarrón"
+    },
+    {
+      "turkishWord": "Raf",
+      "englishWord": "shelf",
+      "level": "B1",
+      "frenchWord": "étagère",
+      "germanWord": "Regalbrett",
+      "spanishWord": "estante"
+    },
+    {
+      "turkishWord": "Tepsi",
+      "englishWord": "tray",
+      "level": "B1",
+      "frenchWord": "plateau",
+      "germanWord": "Tablett",
+      "spanishWord": "bandeja"
+    },
+    {
+      "turkishWord": "Konserve açacağı",
+      "englishWord": "can opener",
+      "level": "B1",
+      "frenchWord": "ouvre-boîte",
+      "germanWord": "Dosenöffner",
+      "spanishWord": "abrelatas"
+    },
+    {
+      "turkishWord": "Isı yalıtımı",
+      "englishWord": "thermal insulation",
+      "level": "B2",
+      "frenchWord": "isolation thermique",
+      "germanWord": "Wärmedämmung",
+      "spanishWord": "aislamiento térmico"
+    },
+    {
+      "turkishWord": "Ayarlanabilir raf",
+      "englishWord": "adjustable shelf",
+      "level": "B2",
+      "frenchWord": "étagère réglable",
+      "germanWord": "verstellbarer Regalboden",
+      "spanishWord": "estante regulable"
+    },
+    {
+      "turkishWord": "Döşeme kumaşı",
+      "englishWord": "upholstery fabric",
+      "level": "B2",
+      "frenchWord": "tissu d’ameublement",
+      "germanWord": "Polsterstoff",
+      "spanishWord": "tela de tapicería"
+    },
+    {
+      "turkishWord": "Işık ayarı",
+      "englishWord": "dimmer",
+      "level": "B2",
+      "frenchWord": "variateur de lumière",
+      "germanWord": "Dimmer",
+      "spanishWord": "regulador de luz"
+    },
+    {
+      "turkishWord": "Nem alıcı",
+      "englishWord": "moisture absorber",
+      "level": "B2",
+      "frenchWord": "absorbeur d’humidité",
+      "germanWord": "Feuchtigkeitsabsorber",
+      "spanishWord": "absorbedor de humedad"
+    },
+    {
+      "turkishWord": "Hareket sensörü",
+      "englishWord": "motion sensor",
+      "level": "B2",
+      "frenchWord": "détecteur de mouvement",
+      "germanWord": "Bewegungsmelder",
+      "spanishWord": "sensor de movimiento"
+    },
+    {
+      "turkishWord": "Uzatma kablosu",
+      "englishWord": "extension cord",
+      "level": "B2",
+      "frenchWord": "rallonge électrique",
+      "germanWord": "Verlängerungskabel",
+      "spanishWord": "cable alargador"
+    },
+    {
+      "turkishWord": "Yedek sigorta",
+      "englishWord": "spare fuse",
+      "level": "B2",
+      "frenchWord": "fusible de rechange",
+      "germanWord": "Ersatzsicherung",
+      "spanishWord": "fusible de repuesto"
+    },
+    {
+      "turkishWord": "Kapı zili",
+      "englishWord": "doorbell",
+      "level": "B2",
+      "frenchWord": "sonnette",
+      "germanWord": "Türklingel",
+      "spanishWord": "timbre"
+    },
+    {
+      "turkishWord": "Priz",
+      "englishWord": "power socket",
+      "level": "B2",
+      "frenchWord": "prise électrique",
+      "germanWord": "Steckdose",
+      "spanishWord": "enchufe"
+    },
+    {
+      "turkishWord": "Havalandırma fanı",
+      "englishWord": "extractor fan",
+      "level": "C1",
+      "frenchWord": "ventilateur d’extraction",
+      "germanWord": "Abluftventilator",
+      "spanishWord": "extractor de aire"
+    },
+    {
+      "turkishWord": "Gömme dolap",
+      "englishWord": "built-in cupboard",
+      "level": "C1",
+      "frenchWord": "placard encastré",
+      "germanWord": "Einbauschrank",
+      "spanishWord": "armario empotrado"
+    },
+    {
+      "turkishWord": "Termostatik vana",
+      "englishWord": "thermostatic valve",
+      "level": "C1",
+      "frenchWord": "vanne thermostatique",
+      "germanWord": "Thermostatventil",
+      "spanishWord": "válvula termostática"
+    },
+    {
+      "turkishWord": "Kaçak akım rölesi",
+      "englishWord": "residual-current device",
+      "level": "C1",
+      "frenchWord": "interrupteur différentiel",
+      "germanWord": "FI-Schalter",
+      "spanishWord": "interruptor diferencial"
+    },
+    {
+      "turkishWord": "Isı pompası",
+      "englishWord": "heat pump",
+      "level": "C1",
+      "frenchWord": "pompe à chaleur",
+      "germanWord": "Wärmepumpe",
+      "spanishWord": "bomba de calor"
+    },
+    {
+      "turkishWord": "Pencere contası",
+      "englishWord": "window seal",
+      "level": "C1",
+      "frenchWord": "joint de fenêtre",
+      "germanWord": "Fensterdichtung",
+      "spanishWord": "junta de ventana"
+    },
+    {
+      "turkishWord": "Su yalıtımı",
+      "englishWord": "waterproofing",
+      "level": "C1",
+      "frenchWord": "étanchéité à l’eau",
+      "germanWord": "Abdichtung",
+      "spanishWord": "impermeabilización"
+    },
+    {
+      "turkishWord": "Menteşe",
+      "englishWord": "hinge",
+      "level": "C1",
+      "frenchWord": "charnière",
+      "germanWord": "Scharnier",
+      "spanishWord": "bisagra"
+    },
+    {
+      "turkishWord": "Akustik panel",
+      "englishWord": "acoustic panel",
+      "level": "C1",
+      "frenchWord": "panneau acoustique",
+      "germanWord": "Akustikplatte",
+      "spanishWord": "panel acústico"
+    },
+    {
+      "turkishWord": "Devre kesici",
+      "englishWord": "circuit breaker",
+      "level": "C1",
+      "frenchWord": "disjoncteur",
+      "germanWord": "LS-Schalter",
+      "spanishWord": "interruptor automático"
+    }
+  ]
+}

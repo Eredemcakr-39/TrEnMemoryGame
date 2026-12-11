@@ -9,9 +9,16 @@ namespace TrEnMemoryGame.UI
     public class MainMenuUIManager : MonoBehaviour
     {
         private static bool _showLoadingScreen = true;
+        private static bool _openPearlStore;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetLoadingScreen() => _showLoadingScreen = true;
+        private static void ResetLoadingScreen()
+        {
+            _showLoadingScreen = true;
+            _openPearlStore = false;
+        }
+
+        internal static void RequestPearlStore() => _openPearlStore = true;
 
         public static void RequestLoadingScreen()
         {
@@ -50,14 +57,14 @@ namespace TrEnMemoryGame.UI
         
         [Header("Game Setup - Language")]
         public Button[] languageButtons; // A1, A2, B1, B2, C1
-        private string[] _languages = { "A1", "A2", "B1", "B2", "C1" };
+
         private int _selectedLanguageIndex = 0;
 
         [Header("Game Setup - Category")]
         public TMPro.TextMeshProUGUI setupCategoryText;
         public Button setupCategoryLeftButton;
         public Button setupCategoryRightButton;
-        private string[] _categories = { "Hayvanlar", "Bitkiler", "Yiyecekler", "Karisik" };
+
         private int _selectedCategoryIndex = 0;
 
         [Header("Game Setup - Card Count")]
@@ -68,7 +75,12 @@ namespace TrEnMemoryGame.UI
         [Header("Game Setup - Start")]
         public Button startGameButton;
         [SerializeField] private TMPro.TextMeshProUGUI preparedBoosterLabel;
+        [SerializeField] private TMPro.TextMeshProUGUI competitiveEntryHint;
+        [SerializeField] private TMPro.TextMeshProUGUI setupLanguagePair;
+        [SerializeField] private GamePreferencesView gamePreferences;
+        private TMPro.TextMeshProUGUI startGameLabel;
         private string _selectedModeToStart = "Classic";
+        private bool loadingGame;
 
         [Header("Category Selection (Old)")]
         public Button categoryButton;
@@ -82,6 +94,7 @@ namespace TrEnMemoryGame.UI
         [Header("User Bar & Gold")]
         public GameObject userBar;
         public TMPro.TextMeshProUGUI goldText;
+        [SerializeField] private TMPro.TextMeshProUGUI pearlText;
         public TMPro.TextMeshProUGUI levelText;
         public TMPro.TextMeshProUGUI expText;
         [SerializeField] private PlayerProfileView profileView;
@@ -95,6 +108,9 @@ namespace TrEnMemoryGame.UI
         private Tween storePurchaseMessageTimeout;
         private Tween goldCountdown;
         private int displayedGold;
+        private int displayedPearls;
+        private Tween pearlCountdown;
+        private PearlShopView pearlShop;
 
         [Header("Leaderboard (1-10)")]
         public TMPro.TextMeshProUGUI[] leaderboardNames; // size 10
@@ -104,7 +120,7 @@ namespace TrEnMemoryGame.UI
         public GameObject youPanelContainer;
         public TMPro.TextMeshProUGUI youRankText;
         public TMPro.TextMeshProUGUI youScoreText;
-        [SerializeField] private Button[] leaderboardCardCountButtons;
+        [SerializeField] private LeaderboardFilterBar leaderboardFilter;
         [SerializeField] private TMPro.TextMeshProUGUI legacyScoreText;
         private int leaderboardCardCount = 12;
 
@@ -150,7 +166,11 @@ namespace TrEnMemoryGame.UI
                 closeGameSetupPopupButton.onClick.AddListener(CloseGameSetupPopup);
                 
             if (startGameButton != null)
+            {
+                startGameLabel = startGameButton.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+                if (startGameLabel != null) startGameLabel.enableWordWrapping = false;
                 startGameButton.onClick.AddListener(StartGameFromSetup);
+            }
 
             if (setupCategoryLeftButton != null)
                 setupCategoryLeftButton.onClick.AddListener(() => ChangeCategory(-1));
@@ -183,16 +203,14 @@ namespace TrEnMemoryGame.UI
             if (categoryPopupOverlay != null) categoryPopupOverlay.SetActive(false);
             if (gameSetupPopupOverlay != null) gameSetupPopupOverlay.SetActive(false);
             
-            // Load selected category on start
-            if (categoryButtonText != null)
-                categoryButtonText.text = PlayerPrefs.GetString("SelectedCategory", "Karisik");
-            
-            _selectedCategoryIndex = System.Array.IndexOf(_categories, PlayerPrefs.GetString("SelectedCategory", "Karisik"));
-            if (_selectedCategoryIndex < 0) _selectedCategoryIndex = 3; // Default to Karisik
+            _selectedCategoryIndex = Mathf.Max(0, WordDeckCatalog.CategoryIndex(PlayerPrefs.GetString("SelectedCategory")));
+            _selectedLanguageIndex = Mathf.Max(0, System.Array.IndexOf(WordDeckCatalog.Levels, PlayerPrefs.GetString("SelectedLanguage")));
+            if (categoryButtonText != null) categoryButtonText.text = WordDeckCatalog.Categories[_selectedCategoryIndex].Name;
             UpdateSetupUI();
 
             BoosterInventory.RefundRetiredRadar();
             UpdateUserBar();
+            if (!showLoading) OpenRequestedPearlStore();
             if (goldText != null && GameGoldReward.TakeAnimationStart(out int previousGold))
             {
                 SetDisplayedGold(previousGold);
@@ -222,7 +240,9 @@ namespace TrEnMemoryGame.UI
                 .SetEase(Ease.InOutSine).SetUpdate(true).SetLink(loadingProgressBar.gameObject).OnComplete(() =>
                 {
                     loadingScreenPanel.SetActive(false);
-                    if (!RedirectToIntro()) ShowPanel(mainMenuPanel);
+                    if (RedirectToIntro()) return;
+                    ShowPanel(mainMenuPanel);
+                    OpenRequestedPearlStore();
                 });
         }
 
@@ -259,8 +279,13 @@ namespace TrEnMemoryGame.UI
             Transform cPanel = market.Find("storeChestPanel");
             if (cPanel != null) storeChestPanel = cPanel.gameObject;
 
-            Transform gPanel = market.Find("storeGoldPanel");
-            if (gPanel != null) storeGoldPanel = gPanel.gameObject;
+            Transform pearlPanel = market.Find("storePearlPanel");
+            if (pearlPanel != null)
+            {
+                storePearlPanel = pearlPanel.gameObject;
+                pearlShop = pearlPanel.GetComponent<PearlShopView>();
+                pearlShop?.Initialize(this);
+            }
 
             var productInfo = market.Find("Store Product Details");
             if (productInfo != null) storeProductInfo = new StoreProductInfo(productInfo);
@@ -410,9 +435,24 @@ namespace TrEnMemoryGame.UI
             if (goldText != null) goldText.text = value.ToString();
         }
 
+        internal void ShowPearlPurchase()
+        {
+            AnimateGoldBalance(increasing: false);
+            pearlCountdown?.Kill();
+            pearlCountdown = DOTween.To(() => displayedPearls, SetDisplayedPearls, PearlWallet.Balance, .52f)
+                .SetEase(Ease.OutQuad).SetUpdate(true).OnKill(() => pearlCountdown = null);
+        }
+
+        private void SetDisplayedPearls(int value)
+        {
+            displayedPearls = value;
+            if (pearlText != null) pearlText.text = value.ToString();
+        }
+
         private void OnDestroy()
         {
             goldCountdown?.Kill();
+            pearlCountdown?.Kill();
         }
 
         public void UpdateUserBar()
@@ -423,6 +463,9 @@ namespace TrEnMemoryGame.UI
                 goldCountdown?.Kill();
                 SetDisplayedGold(currentGold);
             }
+
+            pearlCountdown?.Kill();
+            SetDisplayedPearls(PearlWallet.Balance);
 
             if (levelText != null || expText != null)
             {
@@ -436,7 +479,12 @@ namespace TrEnMemoryGame.UI
 
         public void SetLeaderboardCardCount(int cardCount)
         {
-            leaderboardCardCount = CompetitiveScores.NormalizeCardCount(cardCount);
+            int next = CompetitiveScores.NormalizeCardCount(cardCount);
+            if (leaderboardCardCount != next)
+            {
+                leaderboardCardCount = next;
+                leaderboardFilter?.Select(next, animate: true);
+            }
             UpdateLeaderboard();
         }
 
@@ -483,18 +531,6 @@ namespace TrEnMemoryGame.UI
 
             entries.Sort((a, b) => b.score.CompareTo(a.score));
             int playerRank = playerScore > 0 ? entries.FindIndex(entry => entry.score == playerScore) + 1 : 0;
-
-            if (leaderboardCardCountButtons != null)
-            {
-                for (int i = 0; i < leaderboardCardCountButtons.Length; i++)
-                {
-                    Button filter = leaderboardCardCountButtons[i];
-                    if (filter == null) continue;
-                    filter.targetGraphic.color = leaderboardCardCount == 12 + 4 * i
-                        ? new Color32(33, 122, 140, 255)
-                        : new Color32(9, 49, 69, 255);
-                }
-            }
 
             if (legacyScoreText != null)
             {
@@ -589,10 +625,11 @@ namespace TrEnMemoryGame.UI
         {
             if (categoryScroller != null)
             {
-                string selected = categoryScroller.GetSelectedCategory();
+                string selected = WordDeckCatalog.NormalizeCategory(categoryScroller.GetSelectedCategory());
+                _selectedCategoryIndex = WordDeckCatalog.CategoryIndex(selected);
                 PlayerPrefs.SetString("SelectedCategory", selected);
                 PlayerPrefs.Save();
-                if (categoryButtonText != null) categoryButtonText.text = selected;
+                if (categoryButtonText != null) categoryButtonText.text = WordDeckCatalog.Categories[_selectedCategoryIndex].Name;
             }
             CloseCategoryPopup();
         }
@@ -611,6 +648,8 @@ namespace TrEnMemoryGame.UI
                 var jokerSelection = gameSetupPopupContainer.GetComponentInChildren<JokerSelectionUI>(true);
                 if (jokerSelection != null) jokerSelection.SetGameMode(_selectedModeToStart);
                 UpdatePreparedBooster();
+                UpdateCompetitiveEntry();
+                if (setupLanguagePair != null) setupLanguagePair.text = GamePreferences.LanguagePair.Caption;
 
                 gameSetupPopupOverlay.SetActive(true);
                 gameSetupPopupContainer.DOKill();
@@ -619,6 +658,23 @@ namespace TrEnMemoryGame.UI
                     .SetLink(gameSetupPopupContainer.gameObject);
                 UpdateSetupUI();
             }
+        }
+
+        private void UpdateCompetitiveEntry()
+        {
+            bool competitive = _selectedModeToStart == "Competitive";
+            bool canEnter = PearlWallet.CanEnterCompetitive;
+            if (competitiveEntryHint != null)
+            {
+                competitiveEntryHint.transform.parent.gameObject.SetActive(competitive);
+                competitiveEntryHint.text = canEnter
+                    ? $"Giriş {PearlWallet.CompetitiveEntryCost} inci  ·  Bakiye {PearlWallet.Balance}"
+                    : $"Rekabetçi maç için {PearlWallet.CompetitiveEntryCost} inci gerekli.";
+            }
+
+            if (startGameLabel != null)
+                startGameLabel.text = !competitive ? "BAŞLA"
+                    : canEnter ? $"{PearlWallet.CompetitiveEntryCost} İNCİ İLE BAŞLA" : "İNCİ AL";
         }
 
         private void UpdatePreparedBooster()
@@ -654,9 +710,8 @@ namespace TrEnMemoryGame.UI
 
         private void ChangeCategory(int direction)
         {
-            _selectedCategoryIndex += direction;
-            if (_selectedCategoryIndex < 0) _selectedCategoryIndex = _categories.Length - 1;
-            if (_selectedCategoryIndex >= _categories.Length) _selectedCategoryIndex = 0;
+            int count = WordDeckCatalog.Categories.Length;
+            _selectedCategoryIndex = (_selectedCategoryIndex + direction + count) % count;
             UpdateSetupUI();
         }
 
@@ -669,7 +724,7 @@ namespace TrEnMemoryGame.UI
         private void UpdateSetupUI()
         {
             if (setupCategoryText != null)
-                setupCategoryText.text = _categories[_selectedCategoryIndex];
+                setupCategoryText.text = WordDeckCatalog.Categories[_selectedCategoryIndex].Name;
 
             if (languageButtons != null)
             {
@@ -700,9 +755,17 @@ namespace TrEnMemoryGame.UI
 
         private void StartGameFromSetup()
         {
+            if (loadingGame) return;
+            if (_selectedModeToStart == "Competitive" && !PearlWallet.CanEnterCompetitive)
+            {
+                ShowStorePearlTab();
+                return;
+            }
+
+            loadingGame = true;
             PlayerPrefs.SetString("GameMode", _selectedModeToStart);
-            PlayerPrefs.SetString("SelectedCategory", _categories[_selectedCategoryIndex]);
-            PlayerPrefs.SetString("SelectedLanguage", _languages[_selectedLanguageIndex]);
+            PlayerPrefs.SetString("SelectedCategory", WordDeckCatalog.Categories[_selectedCategoryIndex].Id);
+            PlayerPrefs.SetString("SelectedLanguage", WordDeckCatalog.Levels[_selectedLanguageIndex]);
             PlayerPrefs.SetInt("SelectedCardCount", _cardCounts[_selectedCardCountIndex]);
             PlayerPrefs.Save();
             
@@ -747,10 +810,17 @@ namespace TrEnMemoryGame.UI
                 }
             }
         }
-        public void ShowStoreGoldTab()
+        private void OpenRequestedPearlStore()
+        {
+            if (!_openPearlStore) return;
+            _openPearlStore = false;
+            ShowStorePearlTab();
+        }
+
+        public void ShowStorePearlTab()
         {
             ShowPanel(storePanel);
-            SelectStoreTab(3); // 3 is Gold Tab
+            SelectStoreTab(3);
             
             // ArayÃ¼zdeki ikonun da seÃ§ili duruma geÃ§mesi iÃ§in BottomNavigationBar'Ä± tetikle
             Transform navBar = transform.Find("BottomNavBar");
@@ -785,6 +855,8 @@ namespace TrEnMemoryGame.UI
             var navigation = transform.Find("BottomNavBar");
             if (navigation != null) navigation.GetComponent<BottomNavigationBar>()?.OnTabClicked(0);
         }
+        public void ReplayIntroDemo() => IntroTutorialView.RequestReplay();
+
         public void ShowSettings()
         {
             ShowPanel(settingsPanel);
@@ -793,7 +865,8 @@ namespace TrEnMemoryGame.UI
             {
                 var authMgr = TrEnMemoryGame.Auth.AuthManager.Instance;
                 string email = authMgr != null ? authMgr.LoggedInEmail : PlayerPrefs.GetString("LoggedInEmail", "");
-                accountInfoText.text = string.IsNullOrEmpty(email) ? "Bagli hesap yok" : "Hesap: " + email;
+                if (string.IsNullOrEmpty(email)) accountInfoText.text = "Bağlı hesap yok";
+                else accountInfoText.text = email == "Misafir" ? "Misafir hesabı" : email;
             }
         }
 
@@ -803,7 +876,7 @@ namespace TrEnMemoryGame.UI
         public GameObject storeJokerImages;
         public GameObject storeBoosterPanel;
         public GameObject storeChestPanel;
-        public GameObject storeGoldPanel;
+        public GameObject storePearlPanel;
 
         public void SelectStoreTab(int tabIndex)
         {
@@ -815,7 +888,7 @@ namespace TrEnMemoryGame.UI
             if (storeJokerImages != null) storeJokerImages.SetActive(isJokerTab);
             if (storeBoosterPanel != null) storeBoosterPanel.SetActive(tabIndex == 1);
             if (storeChestPanel != null) storeChestPanel.SetActive(tabIndex == 2);
-            if (storeGoldPanel != null) storeGoldPanel.SetActive(tabIndex == 3);
+            if (storePearlPanel != null) storePearlPanel.SetActive(tabIndex == 3);
             if (isJokerTab) RefreshStoreJokerCounts();
 
             if (storeNavBar != null)
@@ -830,20 +903,12 @@ namespace TrEnMemoryGame.UI
             }
         }
 
-        public void GrantGoldPack(int amount)
-        {
-            int currentGold = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold"), 100);
-            currentGold += amount;
-            PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("TotalGold"), currentGold);
-            PlayerPrefs.Save();
-            UpdateUserBar();
-            Debug.Log("AltÄ±n paketi eklendi! Yeni AltÄ±n: " + currentGold);
-        }
-
         private void ShowPanel(GameObject panelToShow)
         {
+            gamePreferences?.Close();
             currentPanel = panelToShow;
             bool showProfile = profileView != null && panelToShow == profileView.Page;
+            bool showSettings = panelToShow == settingsPanel;
             if (mainMenuPanel != null) mainMenuPanel.SetActive(mainMenuPanel == panelToShow);
             if (storePanel != null) storePanel.SetActive(storePanel == panelToShow);
             if (leaderboardPanel != null) leaderboardPanel.SetActive(leaderboardPanel == panelToShow);
@@ -860,23 +925,24 @@ namespace TrEnMemoryGame.UI
             // Toggle User Bar and Gold Panel (Liderlikte gÃ¶zÃ¼kmeyecek)
             if (userBar != null)
             {
-                userBar.SetActive(panelToShow != leaderboardPanel && !showProfile);
+                userBar.SetActive(panelToShow != leaderboardPanel && !showProfile && !showSettings);
             }
             Transform goldPanel = transform.Find("Panels/GoldPanel");
             if (goldPanel != null)
             {
-                goldPanel.gameObject.SetActive(panelToShow != leaderboardPanel && !showProfile);
+                goldPanel.gameObject.SetActive(panelToShow != leaderboardPanel && !showProfile && !showSettings);
             }
             Transform avatarPanel = transform.Find("Panels/AvatarPanel");
             if (avatarPanel != null)
             {
                 avatarPanel.gameObject.SetActive(panelToShow != leaderboardPanel && panelToShow != storePanel &&
-                    panelToShow != achievementsPanel && !showProfile);
+                    panelToShow != achievementsPanel && !showProfile && !showSettings);
             }
 
             // If loading leaderboard, refresh the data
             if (panelToShow == leaderboardPanel)
             {
+                leaderboardFilter?.Select(leaderboardCardCount, animate: false);
                 UpdateLeaderboard();
             }
 

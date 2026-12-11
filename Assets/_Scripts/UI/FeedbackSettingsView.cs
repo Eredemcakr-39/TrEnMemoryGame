@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TrEnMemoryGame.UI
 {
@@ -9,18 +10,16 @@ namespace TrEnMemoryGame.UI
         public TextMeshProUGUI vibrationLabel;
         public TextMeshProUGUI soundPreviewLabel;
         public TextMeshProUGUI musicLabel;
+        [SerializeField] private Image soundFace;
+        [SerializeField] private Image vibrationFace;
+        [SerializeField] private Image musicFace;
 
-        private void OnEnable()
-        {
-            if (soundLabel == null) soundLabel = FindLabel("Sound Effects");
-            if (vibrationLabel == null) vibrationLabel = FindLabel("Vibration");
-            if (soundPreviewLabel == null) soundPreviewLabel = FindLabel("Sound Preview");
-            if (musicLabel == null) musicLabel = FindLabel("Background Music");
-            Refresh();
-        }
+        private static readonly Color EnabledFace = new Color32(149, 255, 244, 255);
+        private static readonly Color DisabledFace = new Color32(125, 148, 173, 255);
+        private static readonly Color EnabledLabel = new Color32(185, 255, 236, 255);
+        private static readonly Color DisabledLabel = new Color32(215, 227, 239, 255);
 
-        private TextMeshProUGUI FindLabel(string buttonName) =>
-            transform.Find(buttonName)?.GetComponentInChildren<TextMeshProUGUI>(true);
+        private void OnEnable() => Refresh();
 
         public void ToggleSound()
         {
@@ -51,14 +50,19 @@ namespace TrEnMemoryGame.UI
         private void Refresh()
         {
             bool soundEnabled = GameFeedback.SoundEnabled;
-            if (soundLabel != null)
-                soundLabel.text = soundEnabled ? "EFEKTLER  AÇIK" : "EFEKTLER  KAPALI";
-            if (musicLabel != null)
-                musicLabel.text = GameFeedback.MusicEnabled ? "MÜZİK  AÇIK" : "MÜZİK  KAPALI";
-            if (vibrationLabel != null)
-                vibrationLabel.text = GameFeedback.VibrationEnabled ? "TİTREŞİM  AÇIK" : "TİTREŞİM  KAPALI";
-            if (soundPreviewLabel != null)
-                soundPreviewLabel.text = soundEnabled ? "SESİ DENE" : "SESİ AÇ VE DENE";
+            RefreshToggle(soundFace, soundLabel, soundEnabled);
+            RefreshToggle(musicFace, musicLabel, GameFeedback.MusicEnabled);
+            RefreshToggle(vibrationFace, vibrationLabel, GameFeedback.VibrationEnabled);
+            if (soundPreviewLabel != null) soundPreviewLabel.text = soundEnabled ? "" : "SESİ AÇAR";
+        }
+
+        private static void RefreshToggle(Image face, TextMeshProUGUI label, bool enabled)
+        {
+            if (face != null) face.color = enabled ? EnabledFace : DisabledFace;
+            if (label == null) return;
+            label.text = enabled ? "AÇIK" : "KAPALI";
+            label.color = enabled ? EnabledLabel : DisabledLabel;
         }
     }
 }
+

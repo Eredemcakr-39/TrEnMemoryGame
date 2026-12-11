@@ -1,0 +1,404 @@
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Futbol",
+      "englishWord": "football",
+      "level": "A1",
+      "frenchWord": "football",
+      "germanWord": "Fußball",
+      "spanishWord": "fútbol"
+    },
+    {
+      "turkishWord": "Basketbol",
+      "englishWord": "basketball",
+      "level": "A1",
+      "frenchWord": "basket-ball",
+      "germanWord": "Basketball",
+      "spanishWord": "baloncesto"
+    },
+    {
+      "turkishWord": "Voleybol",
+      "englishWord": "volleyball",
+      "level": "A1",
+      "frenchWord": "volley-ball",
+      "germanWord": "Volleyball",
+      "spanishWord": "voleibol"
+    },
+    {
+      "turkishWord": "Tenis",
+      "englishWord": "tennis",
+      "level": "A1",
+      "frenchWord": "tennis",
+      "germanWord": "Tennis",
+      "spanishWord": "tenis"
+    },
+    {
+      "turkishWord": "Yüzme",
+      "englishWord": "swimming",
+      "level": "A1",
+      "frenchWord": "natation",
+      "germanWord": "Schwimmen",
+      "spanishWord": "natación"
+    },
+    {
+      "turkishWord": "Top",
+      "englishWord": "ball",
+      "level": "A1",
+      "frenchWord": "ballon",
+      "germanWord": "Ball",
+      "spanishWord": "pelota"
+    },
+    {
+      "turkishWord": "Takım",
+      "englishWord": "team",
+      "level": "A1",
+      "frenchWord": "équipe",
+      "germanWord": "Mannschaft",
+      "spanishWord": "equipo"
+    },
+    {
+      "turkishWord": "Maç",
+      "englishWord": "match",
+      "level": "A1",
+      "frenchWord": "match",
+      "germanWord": "Spiel",
+      "spanishWord": "partido"
+    },
+    {
+      "turkishWord": "Gol",
+      "englishWord": "goal",
+      "level": "A1",
+      "frenchWord": "but",
+      "germanWord": "Tor",
+      "spanishWord": "gol"
+    },
+    {
+      "turkishWord": "Koşu",
+      "englishWord": "running",
+      "level": "A1",
+      "frenchWord": "course à pied",
+      "germanWord": "Laufen",
+      "spanishWord": "carrera"
+    },
+    {
+      "turkishWord": "Madalya",
+      "englishWord": "medal",
+      "level": "A2",
+      "frenchWord": "médaille",
+      "germanWord": "Medaille",
+      "spanishWord": "medalla"
+    },
+    {
+      "turkishWord": "Stadyum",
+      "englishWord": "stadium",
+      "level": "A2",
+      "frenchWord": "stade",
+      "germanWord": "Stadion",
+      "spanishWord": "estadio"
+    },
+    {
+      "turkishWord": "Yarış",
+      "englishWord": "race",
+      "level": "A2",
+      "frenchWord": "course",
+      "germanWord": "Rennen",
+      "spanishWord": "competición"
+    },
+    {
+      "turkishWord": "Kaleci",
+      "englishWord": "goalkeeper",
+      "level": "A2",
+      "frenchWord": "gardien de but",
+      "germanWord": "Torwart",
+      "spanishWord": "portero"
+    },
+    {
+      "turkishWord": "Hakem",
+      "englishWord": "referee",
+      "level": "A2",
+      "frenchWord": "arbitre",
+      "germanWord": "Schiedsrichter",
+      "spanishWord": "árbitro"
+    },
+    {
+      "turkishWord": "Kask",
+      "englishWord": "helmet",
+      "level": "A2",
+      "frenchWord": "casque",
+      "germanWord": "Helm",
+      "spanishWord": "casco"
+    },
+    {
+      "turkishWord": "Raket",
+      "englishWord": "racket",
+      "level": "A2",
+      "frenchWord": "raquette",
+      "germanWord": "Schläger",
+      "spanishWord": "raqueta"
+    },
+    {
+      "turkishWord": "Kupa",
+      "englishWord": "trophy",
+      "level": "A2",
+      "frenchWord": "trophée",
+      "germanWord": "Pokal",
+      "spanishWord": "trofeo"
+    },
+    {
+      "turkishWord": "Forma",
+      "englishWord": "jersey",
+      "level": "A2",
+      "frenchWord": "maillot",
+      "germanWord": "Trikot",
+      "spanishWord": "camiseta"
+    },
+    {
+      "turkishWord": "Isınma",
+      "englishWord": "warm-up",
+      "level": "A2",
+      "frenchWord": "échauffement",
+      "germanWord": "Aufwärmen",
+      "spanishWord": "calentamiento"
+    },
+    {
+      "turkishWord": "Turnuva",
+      "englishWord": "tournament",
+      "level": "B1",
+      "frenchWord": "tournoi",
+      "germanWord": "Turnier",
+      "spanishWord": "torneo"
+    },
+    {
+      "turkishWord": "Beraberlik",
+      "englishWord": "draw",
+      "level": "B1",
+      "frenchWord": "match nul",
+      "germanWord": "Unentschieden",
+      "spanishWord": "empate"
+    },
+    {
+      "turkishWord": "Faul",
+      "englishWord": "foul",
+      "level": "B1",
+      "frenchWord": "faute",
+      "germanWord": "Foul",
+      "spanishWord": "falta"
+    },
+    {
+      "turkishWord": "Dayanıklılık",
+      "englishWord": "endurance",
+      "level": "B1",
+      "frenchWord": "endurance",
+      "germanWord": "Ausdauer",
+      "spanishWord": "resistencia"
+    },
+    {
+      "turkishWord": "Antrenman",
+      "englishWord": "training",
+      "level": "B1",
+      "frenchWord": "entraînement",
+      "germanWord": "Training",
+      "spanishWord": "entrenamiento"
+    },
+    {
+      "turkishWord": "Yedek oyuncu",
+      "englishWord": "substitute player",
+      "level": "B1",
+      "frenchWord": "remplaçant",
+      "germanWord": "Ersatzspieler",
+      "spanishWord": "suplente"
+    },
+    {
+      "turkishWord": "Sakatlık",
+      "englishWord": "injury",
+      "level": "B1",
+      "frenchWord": "blessure",
+      "germanWord": "Verletzung",
+      "spanishWord": "lesión"
+    },
+    {
+      "turkishWord": "Puan durumu",
+      "englishWord": "standings",
+      "level": "B1",
+      "frenchWord": "classement",
+      "germanWord": "Tabelle",
+      "spanishWord": "clasificación"
+    },
+    {
+      "turkishWord": "Seyirci",
+      "englishWord": "spectator",
+      "level": "B1",
+      "frenchWord": "spectateur",
+      "germanWord": "Zuschauer",
+      "spanishWord": "espectador"
+    },
+    {
+      "turkishWord": "Deplasman",
+      "englishWord": "away match",
+      "level": "B1",
+      "frenchWord": "match à l’extérieur",
+      "germanWord": "Auswärtsspiel",
+      "spanishWord": "partido fuera de casa"
+    },
+    {
+      "turkishWord": "Ofsayt",
+      "englishWord": "offside",
+      "level": "B2",
+      "frenchWord": "hors-jeu",
+      "germanWord": "Abseits",
+      "spanishWord": "fuera de juego"
+    },
+    {
+      "turkishWord": "Bayrak yarışı",
+      "englishWord": "relay race",
+      "level": "B2",
+      "frenchWord": "course de relais",
+      "germanWord": "Staffellauf",
+      "spanishWord": "carrera de relevos"
+    },
+    {
+      "turkishWord": "Engelli koşu",
+      "englishWord": "hurdle race",
+      "level": "B2",
+      "frenchWord": "course de haies",
+      "germanWord": "Hürdenlauf",
+      "spanishWord": "carrera de vallas"
+    },
+    {
+      "turkishWord": "Eleme turu",
+      "englishWord": "qualifying round",
+      "level": "B2",
+      "frenchWord": "tour de qualification",
+      "germanWord": "Qualifikationsrunde",
+      "spanishWord": "ronda clasificatoria"
+    },
+    {
+      "turkishWord": "Uzatma",
+      "englishWord": "extra time",
+      "level": "B2",
+      "frenchWord": "prolongation",
+      "germanWord": "Verlängerung",
+      "spanishWord": "prórroga"
+    },
+    {
+      "turkishWord": "Ağırlık sınıfı",
+      "englishWord": "weight class",
+      "level": "B2",
+      "frenchWord": "catégorie de poids",
+      "germanWord": "Gewichtsklasse",
+      "spanishWord": "categoría de peso"
+    },
+    {
+      "turkishWord": "Kişisel rekor",
+      "englishWord": "personal best",
+      "level": "B2",
+      "frenchWord": "record personnel",
+      "germanWord": "persönliche Bestleistung",
+      "spanishWord": "marca personal"
+    },
+    {
+      "turkishWord": "Mola",
+      "englishWord": "time-out",
+      "level": "B2",
+      "frenchWord": "temps mort",
+      "germanWord": "Auszeit",
+      "spanishWord": "tiempo muerto"
+    },
+    {
+      "turkishWord": "Topa sahip olma",
+      "englishWord": "possession",
+      "level": "B2",
+      "frenchWord": "possession du ballon",
+      "germanWord": "Ballbesitz",
+      "spanishWord": "posesión del balón"
+    },
+    {
+      "turkishWord": "Jimnastik minderi",
+      "englishWord": "gym mat",
+      "level": "B2",
+      "frenchWord": "tapis de gymnastique",
+      "germanWord": "Turnmatte",
+      "spanishWord": "colchoneta de gimnasia"
+    },
+    {
+      "turkishWord": "Sportmenlik",
+      "englishWord": "sportsmanship",
+      "level": "C1",
+      "frenchWord": "esprit sportif",
+      "germanWord": "Sportsgeist",
+      "spanishWord": "deportividad"
+    },
+    {
+      "turkishWord": "Diskalifiye",
+      "englishWord": "disqualification",
+      "level": "C1",
+      "frenchWord": "disqualification",
+      "germanWord": "Disqualifikation",
+      "spanishWord": "descalificación"
+    },
+    {
+      "turkishWord": "Doping kontrolü",
+      "englishWord": "doping test",
+      "level": "C1",
+      "frenchWord": "contrôle antidopage",
+      "germanWord": "Dopingkontrolle",
+      "spanishWord": "control antidopaje"
+    },
+    {
+      "turkishWord": "Anaerobik eşik",
+      "englishWord": "anaerobic threshold",
+      "level": "C1",
+      "frenchWord": "seuil anaérobie",
+      "germanWord": "anaerobe Schwelle",
+      "spanishWord": "umbral anaeróbico"
+    },
+    {
+      "turkishWord": "Kademeli yüklenme",
+      "englishWord": "progressive overload",
+      "level": "C1",
+      "frenchWord": "surcharge progressive",
+      "germanWord": "progressive Überlastung",
+      "spanishWord": "sobrecarga progresiva"
+    },
+    {
+      "turkishWord": "Isı uyumu",
+      "englishWord": "heat acclimation",
+      "level": "C1",
+      "frenchWord": "acclimatation à la chaleur",
+      "germanWord": "Hitzeakklimatisierung",
+      "spanishWord": "aclimatación al calor"
+    },
+    {
+      "turkishWord": "Maç yoğunluğu",
+      "englishWord": "fixture congestion",
+      "level": "C1",
+      "frenchWord": "calendrier surchargé",
+      "germanWord": "Spielplanverdichtung",
+      "spanishWord": "calendario saturado"
+    },
+    {
+      "turkishWord": "Video yardımcı hakem",
+      "englishWord": "video assistant referee",
+      "level": "C1",
+      "frenchWord": "arbitre assistant vidéo",
+      "germanWord": "Videoassistent",
+      "spanishWord": "árbitro asistente de vídeo"
+    },
+    {
+      "turkishWord": "İtiraz süresi",
+      "englishWord": "appeal deadline",
+      "level": "C1",
+      "frenchWord": "délai de recours",
+      "germanWord": "Einspruchsfrist",
+      "spanishWord": "plazo de apelación"
+    },
+    {
+      "turkishWord": "Puan eşitliği kuralı",
+      "englishWord": "tiebreak rule",
+      "level": "C1",
+      "frenchWord": "règle de départage",
+      "germanWord": "Entscheidungsregel",
+      "spanishWord": "criterio de desempate"
+    }
+  ]
+}

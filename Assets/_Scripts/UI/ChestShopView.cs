@@ -15,6 +15,9 @@ namespace TrEnMemoryGame.UI
             public Sprite opened;
         }
 
+        private static readonly Color DeepWater = new Color32(8, 36, 51, 255);
+        private static readonly Color SeaGlass = new Color32(221, 248, 249, 255);
+
         private readonly Dictionary<string, Offer> offers = new Dictionary<string, Offer>();
         private MainMenuUIManager menu;
         private Offer selected;
@@ -31,13 +34,19 @@ namespace TrEnMemoryGame.UI
         private TextMeshProUGUI status;
         private TextMeshProUGUI actionLabel;
         private TextMeshProUGUI rarityLabel;
+        private Image rarityGlass;
+        private Image[] oddsRows;
+        private Image[] rarityChips;
         private TextMeshProUGUI[] probabilityLabels;
         private TextMeshProUGUI[] bundleLabels;
+        private Image[] rewardRows;
+        private Image[] rewardSparks;
         private TextMeshProUGUI[] wonLabels;
         private Button action;
         private Button close;
         private Button last;
         private Sequence opening;
+        private Sequence reveal;
 
         internal void Initialize(MainMenuUIManager owner)
         {
@@ -83,15 +92,34 @@ namespace TrEnMemoryGame.UI
             odds = paper.Find("Odds").gameObject;
             result = paper.Find("Receipt").gameObject;
             rarityLabel = Label(result.transform, "Rarity");
-            probabilityLabels = new TextMeshProUGUI[4];
-            bundleLabels = new TextMeshProUGUI[4];
-            wonLabels = new TextMeshProUGUI[4];
-            for (int i = 0; i < wonLabels.Length; i++)
+            rarityGlass = result.transform.Find("Rarity Glass").GetComponent<Image>();
+            int tierCount = ChestCatalog.RarityNames.Length;
+            oddsRows = new Image[tierCount];
+            rarityChips = new Image[tierCount];
+            probabilityLabels = new TextMeshProUGUI[tierCount];
+            bundleLabels = new TextMeshProUGUI[tierCount];
+            for (int i = 0; i < tierCount; i++)
             {
                 Transform row = odds.transform.Find("Row " + i);
+                oddsRows[i] = row.GetComponent<Image>();
+                rarityChips[i] = row.Find("Rarity Chip").GetComponent<Image>();
+                rarityChips[i].enabled = true;
+                rarityChips[i].rectTransform.anchorMax = new Vector2(.31f, .90f);
                 probabilityLabels[i] = Label(row, "Chance");
+                probabilityLabels[i].rectTransform.anchorMax = new Vector2(.29f, .89f);
+                probabilityLabels[i].alignment = TextAlignmentOptions.Center;
                 bundleLabels[i] = Label(row, "Bundle");
-                wonLabels[i] = Label(result.transform, $"Reward {i}/Text");
+            }
+
+            rewardRows = new Image[4];
+            rewardSparks = new Image[rewardRows.Length];
+            wonLabels = new TextMeshProUGUI[rewardRows.Length];
+            for (int i = 0; i < rewardRows.Length; i++)
+            {
+                Transform row = result.transform.Find("Reward " + i);
+                rewardRows[i] = row.GetComponent<Image>();
+                rewardSparks[i] = row.Find("Reward Spark").GetComponent<Image>();
+                wonLabels[i] = Label(row, "Text");
             }
 
             close = paper.Find("Close").GetComponent<Button>();
@@ -136,12 +164,19 @@ namespace TrEnMemoryGame.UI
             for (int i = 0; i < offer.chest.Outcomes.Count; i++)
             {
                 var bundle = offer.chest.Outcomes[i];
-                probabilityLabels[i].color = RarityTextColor(i);
-                probabilityLabels[i].text = $"{ChestCatalog.RarityNames[i]}  %{bundle.Probability}";
+                Color accent = ChestCatalog.RarityColors[i];
+                oddsRows[i].color = RaritySurface(accent);
+                rarityChips[i].color = Color.Lerp(DeepWater, accent, .24f);
+                probabilityLabels[i].color = accent;
+                probabilityLabels[i].text = $"{ChestCatalog.RarityNames[i]}\n%{bundle.Probability}";
+                bundleLabels[i].color = DeepWater;
                 string[] rewards = bundle.Describe();
-                bundleLabels[i].text = rewards.Length <= 3
+                rewards[0] = $"<b>{rewards[0]}</b>";
+                int firstLineCount = rewards.Length == 3 ? 1 : 2;
+                bundleLabels[i].text = rewards.Length <= 2
                     ? string.Join("  ·  ", rewards)
-                    : string.Join("  ·  ", rewards, 0, 2) + "\n" + string.Join("  ·  ", rewards, 2, rewards.Length - 2);
+                    : string.Join("  ·  ", rewards, 0, firstLineCount) + "\n" +
+                        string.Join("  ·  ", rewards, firstLineCount, rewards.Length - firstLineCount);
             }
         }
 
@@ -190,6 +225,7 @@ namespace TrEnMemoryGame.UI
         private void AnimateOpening(Offer offer, ChestInventory.Receipt receipt)
         {
             var chest = offer.chest;
+            Color accent = ChestCatalog.RarityColors[receipt.rarity];
             Vector3 tilt = new Vector3(0, 0, chest.Rock);
             opening = DOTween.Sequence().SetUpdate(true).SetLink(popup);
             opening.Append(hero.DOScale(.90f, .18f).SetEase(Ease.InSine));
@@ -202,11 +238,11 @@ namespace TrEnMemoryGame.UI
             opening.AppendCallback(() =>
             {
                 GameFeedback.Play(GameFeedback.Sound.ChestLatch, volumeScale: .88f);
-                glow.color = WithAlpha(chest.Color, .93f);
+                glow.color = WithAlpha(accent, .93f);
             });
             opening.Append(hero.DOAnchorPosY(chest.Lift, .24f).SetEase(Ease.OutBack));
             opening.Join(hero.DOScale(1.16f, .24f).SetEase(Ease.OutBack));
-            opening.Join(glow.rectTransform.DOScale(1.43f, .27f));
+            opening.Join(glow.rectTransform.DOScale(1.36f + receipt.rarity * .13f, .27f));
             opening.Join(glow.DOFade(.72f, .26f));
             opening.Join(openedChest.DOFade(1f, .15f));
             opening.Join(closedChest.DOFade(0f, .15f));
@@ -219,7 +255,7 @@ namespace TrEnMemoryGame.UI
                 opening = null;
                 menu.ShowChestReward();
                 GameFeedback.Play(receipt.rarity == 3 ? GameFeedback.Sound.Win : GameFeedback.Sound.GoldReward, vibrate: true);
-                PresentReceipt(receipt);
+                PresentReceipt(receipt, animate: true);
             });
         }
 
@@ -237,7 +273,7 @@ namespace TrEnMemoryGame.UI
                 rect.anchoredPosition = Vector2.zero;
                 rect.localScale = Vector3.one * (i % 3 == 0 ? .89f : .58f);
                 rect.localRotation = Quaternion.Euler(0, 0, i * 23f);
-                spark.color = WithAlpha(i % 3 == 0 ? ChestCatalog.RarityColors[rarity] : chest.Color, 0f);
+                spark.color = WithAlpha(i % 3 == 0 ? Color.white : ChestCatalog.RarityColors[rarity], 0f);
                 float delay = start + .024f * (i % 4);
                 sequence.InsertCallback(delay, () => spark.gameObject.SetActive(true));
                 sequence.Insert(delay, rect.DOAnchorPos(target, .48f).SetEase(Ease.OutQuart));
@@ -248,26 +284,51 @@ namespace TrEnMemoryGame.UI
 
         private static Color WithAlpha(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
 
-        private static Color RarityTextColor(int rarity) =>
-            Color.Lerp(ChestCatalog.RarityColors[rarity], new Color32(4, 42, 70, 255), .73f);
+        private static Color RaritySurface(Color accent) => Color.Lerp(SeaGlass, accent, .64f);
 
-        private void PresentReceipt(ChestInventory.Receipt receipt)
+        private void PresentReceipt(ChestInventory.Receipt receipt, bool animate = false)
         {
+            Color accent = ChestCatalog.RarityColors[receipt.rarity];
+            Color surface = RaritySurface(accent);
+            Color sparkColor = Color.Lerp(DeepWater, accent, .40f);
+            glow.color = WithAlpha(accent, .52f);
+            glow.rectTransform.localScale = Vector3.one * (1.36f + receipt.rarity * .13f);
             subtitle.text = "Açılış ödülleri";
             status.text = "Ödüller hesabına eklendi.";
             actionLabel.text = "TAMAM";
             close.interactable = true;
             action.interactable = true;
             rarityLabel.text = $"{ChestCatalog.RarityNames[receipt.rarity]} PAKET  ·  %{receipt.chance}";
-            rarityLabel.color = RarityTextColor(receipt.rarity);
+            rarityGlass.color = accent;
+            rarityLabel.color = DeepWater;
             odds.SetActive(false);
             result.SetActive(true);
             foreach (var spark in sparks) spark.gameObject.SetActive(false);
+            if (animate)
+            {
+                reveal = DOTween.Sequence().SetUpdate(true).SetLink(popup).OnKill(() => reveal = null);
+                result.transform.localScale = Vector3.one * .95f;
+                reveal.Insert(0f, result.transform.DOScale(1f, .28f).SetEase(Ease.OutBack));
+            }
+
             for (int i = 0; i < wonLabels.Length; i++)
             {
+                var row = rewardRows[i];
                 bool hasReward = i < receipt.rewards.Length;
-                wonLabels[i].transform.parent.gameObject.SetActive(hasReward);
-                if (hasReward) wonLabels[i].text = receipt.rewards[i];
+                row.gameObject.SetActive(hasReward);
+                row.rectTransform.localScale = Vector3.one;
+                if (!hasReward) continue;
+
+                row.color = surface;
+                rewardSparks[i].color = sparkColor;
+                wonLabels[i].color = DeepWater;
+                wonLabels[i].text = receipt.rewards[i];
+
+                if (animate)
+                {
+                    row.rectTransform.localScale = Vector3.one * .92f;
+                    reveal.Insert(.05f * (i + 1), row.rectTransform.DOScale(1f, .23f).SetEase(Ease.OutBack));
+                }
             }
             SetLastAvailable();
         }
@@ -290,6 +351,8 @@ namespace TrEnMemoryGame.UI
                 opening = null;
                 if (menu != null) menu.ShowChestReward();
             }
+            reveal?.Kill();
+            result.transform.localScale = Vector3.one;
             selected = null;
             popup.SetActive(false);
         }

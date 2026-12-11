@@ -9,8 +9,10 @@ namespace TrEnMemoryGame.UI
 {
     public sealed class IntroTutorialView : MonoBehaviour
     {
-        internal enum Entry { NormalGame, Demo, AccountChoice }
+        internal enum Entry { NormalGame, Demo, AccountChoice, DemoReplay }
+        private enum Step { Dealing, FirstPair, Collecting, AiJoker, MemoryJoker, OpeningCards, ExaminingCards, ClosingCards, FreePlay, Finished }
 
+        internal const int PairCount = 6;
         private const string CompletedKey = "IntroDemoCompleted";
         private const string LegacyStateKey = "IntroDemoState";
         private const int LegacyCompleted = 2;
@@ -19,17 +21,22 @@ namespace TrEnMemoryGame.UI
 
         public GameObject instructions;
         public TextMeshProUGUI instructionsText;
-        public Button hintButton;
+        [SerializeField] private Button resumeButton;
         public GameObject accountOffer;
         [SerializeField] private TextMeshProUGUI accountOfferTitle;
+        [SerializeField] private TextMeshProUGUI accountOfferMessage;
+        [SerializeField] private GameObject googleButton;
+        [SerializeField] private GameObject googleAvailability;
         public Button continueButton;
         public GameObject exitButton;
 
-        private List<Card> _cards;
-        private int _matches;
-        private bool _hintUsed;
+        private Button _aiButton;
+        private Button _memoryButton;
+        private Step _step;
+        private bool _replay;
 
         private static bool HasCompletedDemo => PlayerPrefs.GetInt(CompletedKey) == 1;
+        internal bool IsExaminingCards => _step == Step.ExaminingCards;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetEntry() => _requestedEntry = Entry.NormalGame;
@@ -52,14 +59,18 @@ namespace TrEnMemoryGame.UI
         private void Awake()
         {
             instructions.SetActive(false);
+            resumeButton.gameObject.SetActive(false);
             accountOffer.SetActive(false);
-            hintButton.onClick.AddListener(RevealLastPair);
+            resumeButton.onClick.AddListener(AcknowledgePreview);
             continueButton.onClick.AddListener(ContinueToMenu);
         }
 
-        internal static void RequestAccountOffer()
+        internal static void RequestAccountOffer() => LoadIntro(HasCompletedDemo ? Entry.AccountChoice : Entry.Demo);
+        internal static void RequestReplay() => LoadIntro(Entry.DemoReplay);
+
+        private static void LoadIntro(Entry entry)
         {
-            _requestedEntry = HasCompletedDemo ? Entry.AccountChoice : Entry.Demo;
+            _requestedEntry = entry;
             SceneManager.LoadScene("GameScene");
         }
 
@@ -76,77 +87,114 @@ namespace TrEnMemoryGame.UI
             PlayerPrefs.Save();
         }
 
-        public void Begin()
+        internal void Begin(bool replay, Button aiButton, Button memoryButton)
         {
+            _replay = replay;
+            _aiButton = aiButton;
+            _memoryButton = memoryButton;
             exitButton.SetActive(false);
             instructions.SetActive(true);
-            hintButton.gameObject.SetActive(false);
-            instructionsText.text = "Kartlar dağıtılıyor…";
+            ShowStep(Step.Dealing, "<b>DENİZDE İLK OYUN</b>\nAhtapot 12 kartı dağıtıyor…");
         }
 
-        public void UpdateStep(int matches, List<Card> cards)
+        internal void BoardReady(List<Card> cards)
         {
-            _cards = cards;
-            _matches = matches;
-            foreach (Card card in _cards)
+            foreach (Card card in cards)
             {
-                bool highlighted = matches == 0 && card.GetID() == 0;
-                card.transform.localScale = highlighted ? Vector3.one * 1.13f : Vector3.one;
+                if (card.GetID() == 0) card.transform.localScale *= 1.13f;
             }
 
-            hintButton.gameObject.SetActive(matches == 2);
-            switch (matches)
-            {
-                case 0:
-                    instructionsText.text = "1 / 3\nİlk çifti bulmak için büyüyen iki karta dokun.";
-                    break;
-                case 1:
-                    instructionsText.text = "2 / 3\nŞimdi bir Türkçe kelimeyi İngilizce karşılığıyla eşleştir.";
-                    break;
-                case 2:
-                    instructionsText.text = "3 / 3\nSon çift için ücretsiz ipucunu kullan.";
-                    break;
-            }
+            ShowStep(Step.FirstPair, "<b>İLK ÇİFTİ BUL</b>\nBüyüyen iki karta dokun. Türkçe kelimeyi İngilizce karşılığıyla eşleştir.");
         }
 
-        public bool CanSelect(Card card)
+        internal bool CanSelect(Card card) => _step == Step.FreePlay || (_step == Step.FirstPair && card.GetID() == 0);
+
+        internal void PairMatched(int matches)
         {
-            if (_matches == 0) return card.GetID() == 0;
-            return _matches < 2 || _hintUsed;
+            if (matches == 1)
+                ShowStep(Step.Collecting, "<b>1 / 6 ÇİFT</b>\nAhtapot eşleşen kartları alıyor.");
+            else if (_step == Step.FreePlay)
+                ShowFreePlay(matches);
         }
 
-        private void RevealLastPair()
+        internal void PairCollected(int matches)
         {
-            if (_cards == null || _matches != 2 || _hintUsed) return;
-            _hintUsed = true;
-            foreach (Card card in _cards)
-            {
-                if (card.cardButton.interactable) card.transform.localScale = Vector3.one * 1.13f;
-            }
-            hintButton.gameObject.SetActive(false);
-            instructionsText.text = "3 / 3\nİpucuyla işaretlenen iki karta dokun.";
+            if (matches == 1)
+                ShowStep(Step.AiJoker, "<b>YAPAY ZEKÂ EŞLEŞMESİ</b>\nAlttaki jokere dokun. Senin için bir çift bulacak.");
+            else if (matches == 2)
+                ShowStep(Step.MemoryJoker, "<b>TÜMÜNÜ AÇ</b>\nAlttaki jokere dokun ve kalan kartların yerini gör.");
         }
 
-        public void FinishDemo()
+        internal bool TryUseAiJoker()
         {
-            SaveCompletion();
+            if (_step != Step.AiJoker) return false;
+            ShowStep(Step.Collecting, "<b>2 / 6 ÇİFT</b>\nYapay zekâ bir çift buldu!");
+            return true;
+        }
+
+        internal bool TryUseMemoryJoker()
+        {
+            if (_step != Step.MemoryJoker) return false;
+            ShowStep(Step.OpeningCards, "<b>TÜMÜNÜ AÇ</b>\nKalan kartlar açılıyor…");
+            return true;
+        }
+
+        internal void ExplainPreview()
+        {
+            ShowStep(Step.ExaminingCards, "<b>TÜMÜNÜ AÇ</b>\nKalan kartların yerini ezberle. Hazır olduğunda Devam’a dokun.");
+        }
+
+        private void AcknowledgePreview()
+        {
+            if (!IsExaminingCards) return;
+            ShowStep(Step.ClosingCards, "<b>TÜMÜNÜ AÇ</b>\nKartlar kapanıyor…");
+        }
+
+        internal void ShowFreePlay(int matches)
+        {
+            ShowStep(Step.FreePlay, $"<b>{matches} / {PairCount} ÇİFT</b>\nKalan çiftleri kendin eşleştir.");
+        }
+
+        private void ShowStep(Step step, string message)
+        {
+            _step = step;
+            instructionsText.text = message;
+            _aiButton.gameObject.SetActive(step == Step.AiJoker);
+            _memoryButton.gameObject.SetActive(step == Step.MemoryJoker);
+            resumeButton.gameObject.SetActive(step == Step.ExaminingCards);
+        }
+
+        internal void FinishDemo()
+        {
+            _step = Step.Finished;
+            if (!_replay) SaveCompletion();
             ShowAccountOffer(demoJustFinished: true);
         }
 
-        public void ShowAccountOffer(bool demoJustFinished = false)
+        internal void ShowAccountOffer(bool demoJustFinished = false)
         {
             exitButton.SetActive(false);
             instructions.SetActive(false);
+            resumeButton.gameObject.SetActive(false);
             accountOfferTitle.text = demoJustFinished ? "DEMO TAMAMLANDI" : "HESAP SEÇİMİ";
+            if (_replay)
+            {
+                accountOfferMessage.text = "Altı çifti tamamladın!";
+                continueButton.GetComponentInChildren<TextMeshProUGUI>(true).text = "ANA MENÜYE DÖN";
+                googleButton.SetActive(false);
+                googleAvailability.SetActive(false);
+            }
             accountOffer.SetActive(true);
             accountOffer.transform.SetAsLastSibling();
         }
 
         private void ContinueToMenu()
         {
-            if (string.IsNullOrEmpty(AuthManager.Instance.LoggedInEmail))
+            if (!_replay && string.IsNullOrEmpty(AuthManager.Instance.LoggedInEmail))
                 AuthManager.Instance.LoginAsGuest();
+            continueButton.interactable = false;
             SceneManager.LoadScene("MenuScene");
         }
     }
 }
+

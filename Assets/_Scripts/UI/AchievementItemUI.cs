@@ -16,43 +16,28 @@ namespace TrEnMemoryGame.UI
         public TextMeshProUGUI claimButtonText;
 
         [SerializeField] private string achievementId;
+        [SerializeField] private RectTransform progressFill;
+        [SerializeField] private TextMeshProUGUI categoryText;
+        [SerializeField] private TextMeshProUGUI claimAmountText;
+        [SerializeField] private GameObject pendingReward;
+        [SerializeField] private GameObject claimedStamp;
+        [SerializeField] private GameObject readyOutline;
+
         internal string AchievementId => achievementId;
-
-        [Header("Status Colors")]
-        [SerializeField] private Color availableCardColor = new Color32(19, 110, 116, 248);
-        [SerializeField] private Sprite readyButtonSprite;
-        [SerializeField] private Color readyButtonColor = new Color32(255, 211, 124, 255);
-        [SerializeField] private Color readyLabelColor = new Color32(15, 53, 72, 255);
-        [SerializeField] private Color claimedLabelColor = new Color32(137, 243, 218, 255);
-
-        [SerializeField] internal Image cardBackground;
-        [SerializeField] internal Image accent;
-        [SerializeField] internal Image claimBackground;
-        [SerializeField] internal RectTransform progressFill;
-        [SerializeField] internal TextMeshProUGUI categoryText;
         internal AchievementData Data { get; private set; }
 
         private AchievementManager manager;
-        private Color baseCardColor;
-        private Color baseButtonColor;
-        private Sprite baseButtonSprite;
-        private Color baseLabelColor;
+        private string rewardAmount;
 
         public void Setup(AchievementData data, AchievementManager owner)
         {
             Data = data;
             manager = owner;
-            if (cardBackground != null) baseCardColor = cardBackground.color;
-            if (claimBackground != null)
-            {
-                baseButtonColor = claimBackground.color;
-                baseButtonSprite = claimBackground.sprite;
-            }
-            if (claimButtonText != null) baseLabelColor = claimButtonText.color;
+            RestoreRewardReferences();
+            rewardAmount = AchievementPanelView.GoldAmount(data.rewardGold);
 
             if (titleText != null) titleText.text = data.title;
             if (descriptionText != null) descriptionText.text = data.description;
-            if (rewardText != null) rewardText.text = data.rewardGold.ToString("N0", AchievementPanelView.Turkish) + " altın";
             if (categoryText != null) categoryText.text = AchievementPanelView.CategoryName(data.category);
             if (iconImage != null)
             {
@@ -61,6 +46,10 @@ namespace TrEnMemoryGame.UI
                 if (sprite != null) iconImage.sprite = sprite;
                 iconImage.preserveAspect = true;
             }
+
+            if (claimAmountText != null) claimAmountText.text = rewardAmount;
+            else if (claimButtonText != null) claimButtonText.text = "ÖDÜLÜ AL\n" + rewardAmount;
+
             if (claimButton != null)
             {
                 claimButton.onClick.RemoveListener(OnClaimClicked);
@@ -74,10 +63,9 @@ namespace TrEnMemoryGame.UI
         {
             if (Data == null) return;
 
-            int progress = AchievementManager.GetProgress(Data);
             bool claimed = AchievementManager.IsClaimed(Data);
+            int progress = claimed ? Data.targetValue : AchievementManager.GetProgress(Data);
             bool ready = !claimed && progress >= Data.targetValue;
-            if (claimed) progress = Data.targetValue;
             float fraction = (float)progress / Mathf.Max(Data.targetValue, 1);
 
             if (progressText != null)
@@ -88,30 +76,42 @@ namespace TrEnMemoryGame.UI
                 progressBar.interactable = false;
                 progressBar.value = fraction;
             }
-            if (progressFill != null) progressFill.anchorMax = new Vector2(fraction, 1f);
+            if (progressFill != null)
+            {
+                progressFill.anchorMax = new Vector2(fraction, progressFill.anchorMax.y);
+                progressFill.gameObject.SetActive(fraction > 0f);
+            }
 
-            var stateColor = ready ? readyButtonColor : claimed ? claimedLabelColor : baseLabelColor;
-            if (cardBackground != null) cardBackground.color = ready ? availableCardColor : baseCardColor;
-            if (accent != null) accent.color = stateColor;
-            if (claimBackground != null)
+            bool showsStamp = claimed && claimedStamp != null;
+            if (pendingReward != null) pendingReward.SetActive(!ready && !showsStamp);
+            if (rewardText != null)
             {
-                claimBackground.color = ready ? readyButtonColor : baseButtonColor;
-                claimBackground.sprite = ready && readyButtonSprite != null ? readyButtonSprite : baseButtonSprite;
+                rewardText.text = claimed ? "ALINDI" : rewardAmount;
+                rewardText.gameObject.SetActive(!ready && !showsStamp);
             }
-            if (claimButton != null) claimButton.interactable = ready;
-            if (claimButtonText != null)
+
+            if (claimedStamp != null) claimedStamp.SetActive(showsStamp);
+            if (readyOutline != null) readyOutline.SetActive(ready);
+            if (claimButton != null)
             {
-                claimButtonText.color = ready && claimBackground != null ? readyLabelColor : stateColor;
-                claimButtonText.text = claimed ? "ALINDI" : ready ? "ÖDÜLÜ AL" : "DEVAM EDİYOR";
+                claimButton.interactable = ready;
+                claimButton.gameObject.SetActive(ready);
             }
+        }
+
+        private void RestoreRewardReferences()
+        {
+            if (pendingReward == null) pendingReward = transform.Find("Pending Reward")?.gameObject;
+            if (claimedStamp == null) claimedStamp = transform.Find("Claimed Stamp")?.gameObject;
+            if (readyOutline == null) readyOutline = transform.Find("Ready Gold Border")?.gameObject;
+            if (claimAmountText == null && claimButton != null)
+                claimAmountText = claimButton.transform.Find("Claim Amount")?.GetComponent<TextMeshProUGUI>();
         }
 
         private void OnClaimClicked()
         {
             if (Data == null || manager == null) return;
-
             manager.ClaimReward(Data);
-            UpdateUI();
         }
     }
 }

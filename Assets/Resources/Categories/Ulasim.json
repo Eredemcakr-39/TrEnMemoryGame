@@ -1,0 +1,404 @@
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Araba",
+      "englishWord": "car",
+      "level": "A1",
+      "frenchWord": "voiture",
+      "germanWord": "Auto",
+      "spanishWord": "coche"
+    },
+    {
+      "turkishWord": "Otobüs",
+      "englishWord": "bus",
+      "level": "A1",
+      "frenchWord": "bus",
+      "germanWord": "Bus",
+      "spanishWord": "autobús"
+    },
+    {
+      "turkishWord": "Tren",
+      "englishWord": "train",
+      "level": "A1",
+      "frenchWord": "train",
+      "germanWord": "Zug",
+      "spanishWord": "tren"
+    },
+    {
+      "turkishWord": "Bisiklet",
+      "englishWord": "bicycle",
+      "level": "A1",
+      "frenchWord": "vélo",
+      "germanWord": "Fahrrad",
+      "spanishWord": "bicicleta"
+    },
+    {
+      "turkishWord": "Uçak",
+      "englishWord": "plane",
+      "level": "A1",
+      "frenchWord": "avion",
+      "germanWord": "Flugzeug",
+      "spanishWord": "avión"
+    },
+    {
+      "turkishWord": "Gemi",
+      "englishWord": "ship",
+      "level": "A1",
+      "frenchWord": "navire",
+      "germanWord": "Schiff",
+      "spanishWord": "barco"
+    },
+    {
+      "turkishWord": "Taksi",
+      "englishWord": "taxi",
+      "level": "A1",
+      "frenchWord": "taxi",
+      "germanWord": "Taxi",
+      "spanishWord": "taxi"
+    },
+    {
+      "turkishWord": "Yol",
+      "englishWord": "road",
+      "level": "A1",
+      "frenchWord": "route",
+      "germanWord": "Straße",
+      "spanishWord": "carretera"
+    },
+    {
+      "turkishWord": "Bilet",
+      "englishWord": "ticket",
+      "level": "A1",
+      "frenchWord": "billet",
+      "germanWord": "Fahrkarte",
+      "spanishWord": "billete"
+    },
+    {
+      "turkishWord": "Harita",
+      "englishWord": "map",
+      "level": "A1",
+      "frenchWord": "carte",
+      "germanWord": "Karte",
+      "spanishWord": "mapa"
+    },
+    {
+      "turkishWord": "İstasyon",
+      "englishWord": "station",
+      "level": "A2",
+      "frenchWord": "gare",
+      "germanWord": "Bahnhof",
+      "spanishWord": "estación"
+    },
+    {
+      "turkishWord": "Havalimanı",
+      "englishWord": "airport",
+      "level": "A2",
+      "frenchWord": "aéroport",
+      "germanWord": "Flughafen",
+      "spanishWord": "aeropuerto"
+    },
+    {
+      "turkishWord": "Köprü",
+      "englishWord": "bridge",
+      "level": "A2",
+      "frenchWord": "pont",
+      "germanWord": "Brücke",
+      "spanishWord": "puente"
+    },
+    {
+      "turkishWord": "Tünel",
+      "englishWord": "tunnel",
+      "level": "A2",
+      "frenchWord": "tunnel",
+      "germanWord": "Tunnel",
+      "spanishWord": "túnel"
+    },
+    {
+      "turkishWord": "Motosiklet",
+      "englishWord": "motorcycle",
+      "level": "A2",
+      "frenchWord": "moto",
+      "germanWord": "Motorrad",
+      "spanishWord": "motocicleta"
+    },
+    {
+      "turkishWord": "Tramvay",
+      "englishWord": "tram",
+      "level": "A2",
+      "frenchWord": "tramway",
+      "germanWord": "Straßenbahn",
+      "spanishWord": "tranvía"
+    },
+    {
+      "turkishWord": "Durak",
+      "englishWord": "stop",
+      "level": "A2",
+      "frenchWord": "arrêt",
+      "germanWord": "Haltestelle",
+      "spanishWord": "parada"
+    },
+    {
+      "turkishWord": "Kaldırım",
+      "englishWord": "sidewalk",
+      "level": "A2",
+      "frenchWord": "trottoir",
+      "germanWord": "Gehweg",
+      "spanishWord": "acera"
+    },
+    {
+      "turkishWord": "Kavşak",
+      "englishWord": "intersection",
+      "level": "A2",
+      "frenchWord": "carrefour",
+      "germanWord": "Kreuzung",
+      "spanishWord": "cruce"
+    },
+    {
+      "turkishWord": "Valiz",
+      "englishWord": "suitcase",
+      "level": "A2",
+      "frenchWord": "valise",
+      "germanWord": "Koffer",
+      "spanishWord": "maleta"
+    },
+    {
+      "turkishWord": "Gecikme",
+      "englishWord": "delay",
+      "level": "B1",
+      "frenchWord": "retard",
+      "germanWord": "Verspätung",
+      "spanishWord": "retraso"
+    },
+    {
+      "turkishWord": "Bagaj",
+      "englishWord": "luggage",
+      "level": "B1",
+      "frenchWord": "bagages",
+      "germanWord": "Gepäck",
+      "spanishWord": "equipaje"
+    },
+    {
+      "turkishWord": "Emniyet kemeri",
+      "englishWord": "seat belt",
+      "level": "B1",
+      "frenchWord": "ceinture de sécurité",
+      "germanWord": "Sicherheitsgurt",
+      "spanishWord": "cinturón de seguridad"
+    },
+    {
+      "turkishWord": "Yakıt",
+      "englishWord": "fuel",
+      "level": "B1",
+      "frenchWord": "carburant",
+      "germanWord": "Kraftstoff",
+      "spanishWord": "combustible"
+    },
+    {
+      "turkishWord": "Otoyol",
+      "englishWord": "motorway",
+      "level": "B1",
+      "frenchWord": "autoroute",
+      "germanWord": "Autobahn",
+      "spanishWord": "autopista"
+    },
+    {
+      "turkishWord": "Trafik sıkışıklığı",
+      "englishWord": "traffic jam",
+      "level": "B1",
+      "frenchWord": "embouteillage",
+      "germanWord": "Stau",
+      "spanishWord": "atasco"
+    },
+    {
+      "turkishWord": "Yaya geçidi",
+      "englishWord": "pedestrian crossing",
+      "level": "B1",
+      "frenchWord": "passage piéton",
+      "germanWord": "Fußgängerüberweg",
+      "spanishWord": "paso de peatones"
+    },
+    {
+      "turkishWord": "Aktarma",
+      "englishWord": "transfer",
+      "level": "B1",
+      "frenchWord": "correspondance",
+      "germanWord": "Umstieg",
+      "spanishWord": "transbordo"
+    },
+    {
+      "turkishWord": "Çıkış kapısı",
+      "englishWord": "departure gate",
+      "level": "B1",
+      "frenchWord": "porte d’embarquement",
+      "germanWord": "Abfluggate",
+      "spanishWord": "puerta de embarque"
+    },
+    {
+      "turkishWord": "Sürücü belgesi",
+      "englishWord": "driving licence",
+      "level": "B1",
+      "frenchWord": "permis de conduire",
+      "germanWord": "Führerschein",
+      "spanishWord": "permiso de conducir"
+    },
+    {
+      "turkishWord": "Güzergâh",
+      "englishWord": "route plan",
+      "level": "B2",
+      "frenchWord": "itinéraire",
+      "germanWord": "Streckenverlauf",
+      "spanishWord": "itinerario"
+    },
+    {
+      "turkishWord": "Geçiş ücreti",
+      "englishWord": "toll",
+      "level": "B2",
+      "frenchWord": "péage",
+      "germanWord": "Maut",
+      "spanishWord": "peaje"
+    },
+    {
+      "turkishWord": "Sefer tarifesi",
+      "englishWord": "timetable",
+      "level": "B2",
+      "frenchWord": "horaire",
+      "germanWord": "Fahrplan",
+      "spanishWord": "horario"
+    },
+    {
+      "turkishWord": "Sollama",
+      "englishWord": "overtaking",
+      "level": "B2",
+      "frenchWord": "dépassement",
+      "germanWord": "Überholen",
+      "spanishWord": "adelantamiento"
+    },
+    {
+      "turkishWord": "Araç paylaşımı",
+      "englishWord": "carpooling",
+      "level": "B2",
+      "frenchWord": "covoiturage",
+      "germanWord": "Fahrgemeinschaft",
+      "spanishWord": "viaje compartido"
+    },
+    {
+      "turkishWord": "Hız sınırı",
+      "englishWord": "speed limit",
+      "level": "B2",
+      "frenchWord": "limitation de vitesse",
+      "germanWord": "Tempolimit",
+      "spanishWord": "límite de velocidad"
+    },
+    {
+      "turkishWord": "Servis aracı",
+      "englishWord": "shuttle",
+      "level": "B2",
+      "frenchWord": "navette",
+      "germanWord": "Shuttlebus",
+      "spanishWord": "lanzadera"
+    },
+    {
+      "turkishWord": "Demiryolu ağı",
+      "englishWord": "rail network",
+      "level": "B2",
+      "frenchWord": "réseau ferroviaire",
+      "germanWord": "Schienennetz",
+      "spanishWord": "red ferroviaria"
+    },
+    {
+      "turkishWord": "Yönlendirme levhası",
+      "englishWord": "direction sign",
+      "level": "B2",
+      "frenchWord": "panneau directionnel",
+      "germanWord": "Wegweiser",
+      "spanishWord": "señal direccional"
+    },
+    {
+      "turkishWord": "Yol ayrımı",
+      "englishWord": "fork in the road",
+      "level": "B2",
+      "frenchWord": "bifurcation",
+      "germanWord": "Weggabelung",
+      "spanishWord": "bifurcación"
+    },
+    {
+      "turkishWord": "Hava trafik kontrolü",
+      "englishWord": "air traffic control",
+      "level": "C1",
+      "frenchWord": "contrôle aérien",
+      "germanWord": "Flugsicherung",
+      "spanishWord": "control aéreo"
+    },
+    {
+      "turkishWord": "Hemzemin geçit",
+      "englishWord": "level crossing",
+      "level": "C1",
+      "frenchWord": "passage à niveau",
+      "germanWord": "Bahnübergang",
+      "spanishWord": "paso a nivel"
+    },
+    {
+      "turkishWord": "Çok modlu ulaşım",
+      "englishWord": "multimodal transport",
+      "level": "C1",
+      "frenchWord": "transport multimodal",
+      "germanWord": "multimodaler Verkehr",
+      "spanishWord": "transporte multimodal"
+    },
+    {
+      "turkishWord": "Yolcu kapasitesi",
+      "englishWord": "passenger capacity",
+      "level": "C1",
+      "frenchWord": "capacité de transport",
+      "germanWord": "Fahrgastkapazität",
+      "spanishWord": "capacidad de pasajeros"
+    },
+    {
+      "turkishWord": "İniş takımı",
+      "englishWord": "landing gear",
+      "level": "C1",
+      "frenchWord": "train d’atterrissage",
+      "germanWord": "Fahrwerk",
+      "spanishWord": "tren de aterrizaje"
+    },
+    {
+      "turkishWord": "Düşük emisyon bölgesi",
+      "englishWord": "low-emission zone",
+      "level": "C1",
+      "frenchWord": "zone à faibles émissions",
+      "germanWord": "Umweltzone",
+      "spanishWord": "zona de bajas emisiones"
+    },
+    {
+      "turkishWord": "Merkezi sinyalizasyon",
+      "englishWord": "central signalling",
+      "level": "C1",
+      "frenchWord": "signalisation centralisée",
+      "germanWord": "zentrale Signalsteuerung",
+      "spanishWord": "señalización centralizada"
+    },
+    {
+      "turkishWord": "Dingil yükü",
+      "englishWord": "axle load",
+      "level": "C1",
+      "frenchWord": "charge à l’essieu",
+      "germanWord": "Achslast",
+      "spanishWord": "carga por eje"
+    },
+    {
+      "turkishWord": "Manevra sahası",
+      "englishWord": "shunting yard",
+      "level": "C1",
+      "frenchWord": "gare de triage",
+      "germanWord": "Rangierbahnhof",
+      "spanishWord": "estación de clasificación"
+    },
+    {
+      "turkishWord": "Kabotaj",
+      "englishWord": "cabotage",
+      "level": "C1",
+      "frenchWord": "cabotage",
+      "germanWord": "Kabotage",
+      "spanishWord": "cabotaje"
+    }
+  ]
+}

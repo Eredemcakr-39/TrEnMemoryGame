@@ -3,327 +3,522 @@
     {
       "turkishWord": "Ağaç",
       "englishWord": "Tree",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "arbre",
+      "germanWord": "Baum",
+      "spanishWord": "árbol"
     },
     {
       "turkishWord": "Çiçek",
       "englishWord": "Flower",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "fleur",
+      "germanWord": "Blume",
+      "spanishWord": "flor"
     },
     {
       "turkishWord": "Çimen",
       "englishWord": "Grass",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "herbe",
+      "germanWord": "Gras",
+      "spanishWord": "hierba"
     },
     {
       "turkishWord": "Gül",
       "englishWord": "Rose",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "rose",
+      "germanWord": "Rose",
+      "spanishWord": "rosa"
     },
     {
       "turkishWord": "Papatya",
       "englishWord": "Daisy",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "marguerite",
+      "germanWord": "Gänseblümchen",
+      "spanishWord": "margarita"
     },
     {
       "turkishWord": "Yaprak",
       "englishWord": "Leaf",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "feuille",
+      "germanWord": "Blatt",
+      "spanishWord": "hoja"
     },
     {
       "turkishWord": "Orman",
       "englishWord": "Forest",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "forêt",
+      "germanWord": "Wald",
+      "spanishWord": "bosque"
     },
     {
       "turkishWord": "Tohum",
       "englishWord": "Seed",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "graine",
+      "germanWord": "Samen",
+      "spanishWord": "semilla"
     },
     {
       "turkishWord": "Meyve",
       "englishWord": "Fruit",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "fruit",
+      "germanWord": "Obst",
+      "spanishWord": "fruta"
     },
     {
       "turkishWord": "Sebze",
       "englishWord": "Vegetable",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "légume",
+      "germanWord": "Gemüse",
+      "spanishWord": "verdura"
     },
     {
       "turkishWord": "Çam",
       "englishWord": "Pine",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "violette",
+      "germanWord": "Veilchen",
+      "spanishWord": "violeta"
     },
     {
       "turkishWord": "Meşe",
       "englishWord": "Oak",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "palmier",
+      "germanWord": "Palme",
+      "spanishWord": "palmera"
     },
     {
       "turkishWord": "Lale",
       "englishWord": "Tulip",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "olivier",
+      "germanWord": "Olivenbaum",
+      "spanishWord": "olivo"
     },
     {
       "turkishWord": "Nane",
       "englishWord": "Mint",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "pin",
+      "germanWord": "Kiefer",
+      "spanishWord": "pino"
     },
     {
       "turkishWord": "Kaktüs",
       "englishWord": "Cactus",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "chêne",
+      "germanWord": "Eiche",
+      "spanishWord": "roble"
     },
     {
       "turkishWord": "Kök",
       "englishWord": "Root",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "tulipe",
+      "germanWord": "Tulpe",
+      "spanishWord": "tulipán"
     },
     {
       "turkishWord": "Dal",
       "englishWord": "Branch",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "menthe",
+      "germanWord": "Minze",
+      "spanishWord": "menta"
     },
     {
       "turkishWord": "Yosun",
       "englishWord": "Moss",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "cactus",
+      "germanWord": "Kaktus",
+      "spanishWord": "cactus"
     },
     {
       "turkishWord": "Buğday",
       "englishWord": "Wheat",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "racine",
+      "germanWord": "Wurzel",
+      "spanishWord": "raíz"
     },
     {
       "turkishWord": "Ayçiçeği",
       "englishWord": "Sunflower",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "branche",
+      "germanWord": "Ast",
+      "spanishWord": "rama"
     },
     {
       "turkishWord": "Tomurcuk",
       "englishWord": "Bud",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "mousse",
+      "germanWord": "Moos",
+      "spanishWord": "musgo"
     },
     {
       "turkishWord": "Polen",
       "englishWord": "Pollen",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "blé",
+      "germanWord": "Weizen",
+      "spanishWord": "trigo"
     },
     {
       "turkishWord": "Sarmaşık",
       "englishWord": "Ivy",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "tournesol",
+      "germanWord": "Sonnenblume",
+      "spanishWord": "girasol"
     },
     {
       "turkishWord": "Eğrelti otu",
       "englishWord": "Fern",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "châtaignier",
+      "germanWord": "Kastanienbaum",
+      "spanishWord": "castaño"
     },
     {
       "turkishWord": "Lavanta",
       "englishWord": "Lavender",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "saule",
+      "germanWord": "Weide",
+      "spanishWord": "sauce"
     },
     {
       "turkishWord": "Karanfil",
       "englishWord": "Carnation",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "mûre",
+      "germanWord": "Brombeere",
+      "spanishWord": "mora"
     },
     {
       "turkishWord": "Çalı",
       "englishWord": "Shrub",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "bourgeon",
+      "germanWord": "Knospe",
+      "spanishWord": "brote"
     },
     {
       "turkishWord": "Taç yaprak",
       "englishWord": "Petal",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "pollen",
+      "germanWord": "Pollen",
+      "spanishWord": "polen"
     },
     {
       "turkishWord": "Saksı",
       "englishWord": "Flowerpot",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "lierre",
+      "germanWord": "Efeu",
+      "spanishWord": "hiedra"
     },
     {
       "turkishWord": "Orkide",
       "englishWord": "Orchid",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "fougère",
+      "germanWord": "Farn",
+      "spanishWord": "helecho"
     },
     {
       "turkishWord": "Fidan",
       "englishWord": "Sapling",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "lavande",
+      "germanWord": "Lavendel",
+      "spanishWord": "lavanda"
     },
     {
       "turkishWord": "Yaprak döken",
       "englishWord": "Deciduous",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "œillet",
+      "germanWord": "Nelke",
+      "spanishWord": "clavel"
     },
     {
       "turkishWord": "Herdem yeşil",
       "englishWord": "Evergreen",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "arbuste",
+      "germanWord": "Strauch",
+      "spanishWord": "arbusto"
     },
     {
       "turkishWord": "Devedikeni",
       "englishWord": "Thistle",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "pétale",
+      "germanWord": "Blütenblatt",
+      "spanishWord": "pétalo"
     },
     {
       "turkishWord": "Isırgan otu",
       "englishWord": "Nettle",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "pot de fleurs",
+      "germanWord": "Blumentopf",
+      "spanishWord": "maceta"
     },
     {
       "turkishWord": "Mürdümük",
       "englishWord": "Vetch",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "orchidée",
+      "germanWord": "Orchidee",
+      "spanishWord": "orquídea"
     },
     {
       "turkishWord": "Çiçek salkımı",
       "englishWord": "Flower cluster",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "cèdre",
+      "germanWord": "Zeder",
+      "spanishWord": "cedro"
     },
     {
       "turkishWord": "Soğanlı bitki",
       "englishWord": "Bulbous plant",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "acacia",
+      "germanWord": "Akazie",
+      "spanishWord": "acacia"
     },
     {
       "turkishWord": "Kozalak",
       "englishWord": "Cone",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "lilas",
+      "germanWord": "Flieder",
+      "spanishWord": "lila"
     },
     {
       "turkishWord": "Bitki özsuyu",
       "englishWord": "Sap",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "jeune arbre",
+      "germanWord": "Setzling",
+      "spanishWord": "árbol joven"
     },
     {
       "turkishWord": "Çimlenme",
       "englishWord": "Germination",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "à feuilles caduques",
+      "germanWord": "laubabwerfend",
+      "spanishWord": "caducifolio"
     },
     {
       "turkishWord": "Tozlaşma",
       "englishWord": "Pollination",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "à feuilles persistantes",
+      "germanWord": "immergrün",
+      "spanishWord": "perennifolio"
     },
     {
       "turkishWord": "Liken",
       "englishWord": "Lichen",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "chardon",
+      "germanWord": "Distel",
+      "spanishWord": "cardo"
     },
     {
       "turkishWord": "Köksap",
       "englishWord": "Rhizome",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "ortie",
+      "germanWord": "Brennnessel",
+      "spanishWord": "ortiga"
     },
     {
       "turkishWord": "Çanak yaprak",
       "englishWord": "Sepal",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "vesce",
+      "germanWord": "Wicke",
+      "spanishWord": "veza"
     },
     {
       "turkishWord": "Nektar bezi",
       "englishWord": "Nectary",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "grappe de fleurs",
+      "germanWord": "Blütentraube",
+      "spanishWord": "racimo de flores"
     },
     {
       "turkishWord": "İğne yapraklı",
       "englishWord": "Conifer",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "plante à bulbe",
+      "germanWord": "Zwiebelpflanze",
+      "spanishWord": "planta bulbosa"
     },
     {
       "turkishWord": "Ebegümeci",
       "englishWord": "Mallow",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "cône",
+      "germanWord": "Zapfen",
+      "spanishWord": "cono"
     },
     {
       "turkishWord": "Dikenli çalı",
       "englishWord": "Bramble",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "sève",
+      "germanWord": "Pflanzensaft",
+      "spanishWord": "savia"
     },
     {
       "turkishWord": "Bitki örtüsü",
       "englishWord": "Vegetation",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "enveloppe",
+      "germanWord": "Hülle",
+      "spanishWord": "cáscara"
     },
     {
       "turkishWord": "Menekşe",
       "englishWord": "Violet",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "tige florale",
+      "germanWord": "Blütenstiel",
+      "spanishWord": "tallo floral"
     },
     {
       "turkishWord": "Palmiye",
       "englishWord": "Palm tree",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "plante couvre-sol",
+      "germanWord": "Bodendecker",
+      "spanishWord": "planta tapizante"
     },
     {
       "turkishWord": "Zeytin ağacı",
       "englishWord": "Olive tree",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "germination",
+      "germanWord": "Keimung",
+      "spanishWord": "germinación"
     },
     {
       "turkishWord": "Kestane ağacı",
       "englishWord": "Chestnut tree",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "pollinisation",
+      "germanWord": "Bestäubung",
+      "spanishWord": "polinización"
     },
     {
       "turkishWord": "Söğüt",
       "englishWord": "Willow",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "lichen",
+      "germanWord": "Flechte",
+      "spanishWord": "liquen"
     },
     {
       "turkishWord": "Böğürtlen",
       "englishWord": "Blackberry",
-      "level": "A2"
+      "level": "A2",
+      "frenchWord": "rhizome",
+      "germanWord": "Rhizom",
+      "spanishWord": "rizoma"
     },
     {
       "turkishWord": "Sedir",
       "englishWord": "Cedar",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "sépale",
+      "germanWord": "Kelchblatt",
+      "spanishWord": "sépalo"
     },
     {
       "turkishWord": "Akasya",
       "englishWord": "Acacia",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "nectaire",
+      "germanWord": "Nektarium",
+      "spanishWord": "nectario"
     },
     {
       "turkishWord": "Leylak",
       "englishWord": "Lilac",
-      "level": "B1"
+      "level": "B1",
+      "frenchWord": "conifère",
+      "germanWord": "Nadelbaum",
+      "spanishWord": "conífera"
     },
     {
       "turkishWord": "Dış kabuk",
       "englishWord": "Husk",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "mauve",
+      "germanWord": "Malve",
+      "spanishWord": "malva"
     },
     {
       "turkishWord": "Çiçek sapı",
       "englishWord": "Flower stalk",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "ronce",
+      "germanWord": "Brombeerstrauch",
+      "spanishWord": "zarza"
     },
     {
       "turkishWord": "Yer örtücü bitki",
       "englishWord": "Groundcover",
-      "level": "B2"
+      "level": "B2",
+      "frenchWord": "végétation",
+      "germanWord": "Vegetation",
+      "spanishWord": "vegetación"
     },
     {
       "turkishWord": "Kütikula",
       "englishWord": "Cuticle",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "cuticule",
+      "germanWord": "Kutikula",
+      "spanishWord": "cutícula"
     },
     {
       "turkishWord": "Yumru",
       "englishWord": "Tuber",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "tubercule",
+      "germanWord": "Knolle",
+      "spanishWord": "tubérculo"
     },
     {
       "turkishWord": "Yumurtalık",
       "englishWord": "Ovary",
-      "level": "C1"
+      "level": "C1",
+      "frenchWord": "ovaire",
+      "germanWord": "Fruchtknoten",
+      "spanishWord": "ovario"
     }
   ]
 }

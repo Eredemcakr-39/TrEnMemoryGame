@@ -3,52 +3,82 @@
     {
       "turkishWord": "Kedi",
       "englishWord": "Cat",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "chat",
+      "germanWord": "Katze",
+      "spanishWord": "gato"
     },
     {
       "turkishWord": "Ağaç",
       "englishWord": "Tree",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "arbre",
+      "germanWord": "Baum",
+      "spanishWord": "árbol"
     },
     {
       "turkishWord": "Ekmek",
       "englishWord": "Bread",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "pain",
+      "germanWord": "Brot",
+      "spanishWord": "pan"
     },
     {
       "turkishWord": "Araba",
       "englishWord": "Car",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "voiture",
+      "germanWord": "Auto",
+      "spanishWord": "coche"
     },
     {
       "turkishWord": "Ev",
       "englishWord": "House",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "maison",
+      "germanWord": "Haus",
+      "spanishWord": "casa"
     },
     {
       "turkishWord": "Güneş",
       "englishWord": "Sun",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "soleil",
+      "germanWord": "Sonne",
+      "spanishWord": "sol"
     },
     {
       "turkishWord": "Ay",
       "englishWord": "Moon",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "lune",
+      "germanWord": "Mond",
+      "spanishWord": "luna"
     },
     {
       "turkishWord": "Yıldız",
       "englishWord": "Star",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "étoile",
+      "germanWord": "Stern",
+      "spanishWord": "estrella"
     },
     {
       "turkishWord": "Su",
       "englishWord": "Water",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "eau",
+      "germanWord": "Wasser",
+      "spanishWord": "agua"
     },
     {
       "turkishWord": "Kitap",
       "englishWord": "Book",
-      "level": "A1"
+      "level": "A1",
+      "frenchWord": "livre",
+      "germanWord": "Buch",
+      "spanishWord": "libro"
     }
   ]
 }

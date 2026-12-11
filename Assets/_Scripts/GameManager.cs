@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     [Header("RekabetÃƒÂ§i Mod AyarlarÃ„Â±")]
     public TMPro.TextMeshProUGUI scoreText;
     private int currentScore = 0;
+    private int scoreInTransit;
+    private OctopusPairCollector pairCollector;
 
     [Header("Ayarlar")]
     public LevelData levelData;
@@ -39,8 +41,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] private IntroTutorialView introTutorial;
     [SerializeField] private GamePauseView pauseView;
     [SerializeField] private TextMeshProUGUI boosterStatusLabel;
+    [SerializeField] private ComboHudView comboHud;
+
+    private const float ComboWindow = 6f;
+    private const int MaxComboBonusSteps = 3;
+    private int _comboStreak;
+    private float _comboRemaining;
+    private int _comboGold;
+    private int _comboExperience;
 
     private bool _isTutorial;
+    private bool sceneTransitionInProgress;
     private bool _pauseOpen;
     private bool _ownsTimeScale;
     private float _resumeTimeScale;
@@ -49,6 +60,8 @@ public class GameManager : MonoBehaviour
     private BoosterKind _runBooster;
     private int _runMatches;
     private int _runMistakes;
+    private WordLanguagePair _wordLanguages;
+    private TMP_FontAsset _wordFont;
     private readonly List<LevelData.WordPair> _playedPairs = new List<LevelData.WordPair>();
 
     private Card _firstCard;
@@ -66,10 +79,13 @@ public class GameManager : MonoBehaviour
     private float _doubleScoreTimeLeft;
     private const float DoubleScoreDuration = 10f;
     private bool IsTimedMode => _currentMode == "TimeAttack" || _currentMode == "Competitive";
-    private bool CanAcceptInput => _isGameActive && !_pauseOpen && !_isDealingCards && !_isProcessing && !_isMemoryPreview;
+    private bool CanAcceptInput => _isGameActive && !_pauseOpen && !_isDealingCards && !_isFinishingBoard && !_isProcessing && !_isMemoryPreview;
+    private bool HoldsComboClock => _isProcessing && _firstCard != null && _secondCard != null &&
+        (_firstCard.GetID() == _secondCard.GetID() || (_runBooster == BoosterKind.TidalShield && _runMistakes == 0));
     private float _timeLeft = 60f;
     private bool _isGameActive = false;
     private bool _isDealingCards = false;
+    private bool _isFinishingBoard;
     private bool _skipPanelAnimation = false; // RekabetÃƒÂ§i modda tur geÃƒÂ§iÃ…Å¸lerinde paneller animasyon yapmaz
 
     [Header("Joker ArayÃƒÂ¼zÃƒÂ¼")]
@@ -81,6 +97,9 @@ public class GameManager : MonoBehaviour
     [Header("SeÃƒÂ§ili Jokerler (Alt Bar)")]
     public Transform selectedJokerBar; // Oyun sahnesinin altÃ„Â±nda 3 joker ikonu gÃƒÂ¶sterecek panel
     public Sprite[] jokerBarSprites;   // Inspector'dan atanacak joker gÃƒÂ¶rselleri (sÃ„Â±rayla: ExtraTime, Memory, Hint, AI, HalfOpen, DoubleScore, Risk)
+    [SerializeField] private TextMeshProUGUI jokerStockLabelPrefab;
+    private readonly List<(string inventoryKey, TextMeshProUGUI label)> selectedJokerCounts =
+        new List<(string inventoryKey, TextMeshProUGUI label)>();
     
     private static readonly string[] _jokerBarKeys = {
         "Joker_ExtraTime", "Joker_Memory", "Joker_Hint", "Joker_AI",
@@ -116,10 +135,17 @@ public class GameManager : MonoBehaviour
 
         var entry = IntroTutorialView.TakeEntry();
         bool introFlow = entry != IntroTutorialView.Entry.NormalGame;
-        _isTutorial = entry == IntroTutorialView.Entry.Demo;
+        _isTutorial = entry == IntroTutorialView.Entry.Demo || entry == IntroTutorialView.Entry.DemoReplay;
         _currentMode = introFlow ? "Classic" : PlayerPrefs.GetString("GameMode", "Classic");
         GameFeedback.UseGameMusic(_currentMode);
-        if (introFlow && selectedJokerBar != null) selectedJokerBar.gameObject.SetActive(false);
+        if (comboHud != null)
+        {
+            comboHud.gameObject.SetActive(!introFlow);
+            if (_currentMode == "Competitive" && scoreText != null)
+                comboHud.AlignWithScore(scoreText.rectTransform);
+        }
+        if (entry == IntroTutorialView.Entry.AccountChoice && selectedJokerBar != null)
+            selectedJokerBar.gameObject.SetActive(false);
 
         if (_currentMode == "TimeAttack")
         {
@@ -149,12 +175,16 @@ public class GameManager : MonoBehaviour
         }
         if (_isTutorial)
         {
-            introTutorial.Begin();
+            PrepareJokerBar();
+            var ai = CreateJokerButton("Tutorial AI", "Joker_AI", UseJoker_AI);
+            var memory = CreateJokerButton("Tutorial Memory", "Joker_Memory", UseJoker_Memory);
+            introTutorial.Begin(entry == IntroTutorialView.Entry.DemoReplay, ai, memory);
         }
         else
         {
             SetupSelectedJokerBar();
         }
+        pairCollector = OctopusPairCollector.Create(gridContainer, scoreText, _currentMode == "Competitive", _isTutorial);
         StartGame();
     }
 
@@ -176,16 +206,13 @@ public class GameManager : MonoBehaviour
 
     private void UpdateScoreText()
     {
-        if (scoreText != null) scoreText.text = "" + currentScore;
+        if (scoreText != null) scoreText.text = Mathf.Max(0, currentScore - scoreInTransit).ToString();
     }
 
     private void SetupSelectedJokerBar()
     {
         if (selectedJokerBar == null) return;
-
-        // Mevcut ÃƒÂ§ocuklarÃ„Â± temizle
-        for (int i = selectedJokerBar.childCount - 1; i >= 0; i--)
-            Destroy(selectedJokerBar.GetChild(i).gameObject);
+        PrepareJokerBar();
 
         var jokerMethods = new Dictionary<string, System.Action>
         {
@@ -199,83 +226,61 @@ public class GameManager : MonoBehaviour
             { "Joker_Koruma", UseJoker_Protection },
         };
 
-        // Sprite dictionary
-        var spriteMap = new Dictionary<string, Sprite>();
-        if (jokerBarSprites != null)
-        {
-            for (int j = 0; j < _jokerBarKeys.Length && j < jokerBarSprites.Length; j++)
-            {
-                if (jokerBarSprites[j] != null)
-                    spriteMap[_jokerBarKeys[j]] = jokerBarSprites[j];
-            }
-        }
-
-        // HorizontalLayoutGroup Ã¢â‚¬â€ bar'Ã„Â±n kendisine ekle
-        var hlg = selectedJokerBar.GetComponent<HorizontalLayoutGroup>();
-        if (hlg == null) hlg = selectedJokerBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing = 30;
-        hlg.childAlignment = TextAnchor.MiddleCenter;
-        hlg.childForceExpandWidth = false;
-        hlg.childForceExpandHeight = false;
-        hlg.childControlWidth = false;
-        hlg.childControlHeight = false;
-
         for (int i = 0; i < 3; i++)
         {
             string jokerKey = PlayerPrefs.GetString("SelectedJoker_" + i, "");
-            if (string.IsNullOrEmpty(jokerKey)) continue;
-            if (!IsJokerAllowedInMode(jokerKey, _currentMode)) continue;
+            if (string.IsNullOrEmpty(jokerKey) || !IsJokerAllowedInMode(jokerKey, _currentMode)) continue;
             if (!jokerMethods.TryGetValue(jokerKey, out var action)) continue;
 
-            int jokerCount = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(jokerKey), 0);
-
-            // === Ana buton: Joker gÃƒÂ¶rseli doÃ„Å¸rudan butonun Image'i olacak ===
-            GameObject btnObj = new GameObject("SelJoker_" + i, typeof(RectTransform), typeof(Image), typeof(Button));
-            btnObj.transform.SetParent(selectedJokerBar, false);
-
-            var btnRt = btnObj.GetComponent<RectTransform>();
-            btnRt.sizeDelta = new Vector2(170, 170);
-
-            var btnImg = btnObj.GetComponent<Image>();
-            // Joker sprite'Ã„Â± doÃ„Å¸rudan butonun gÃƒÂ¶rseli olsun
-            if (spriteMap.ContainsKey(jokerKey))
-            {
-                btnImg.sprite = spriteMap[jokerKey];
-                btnImg.preserveAspect = true;
-                btnImg.color = Color.white;
-            }
-
-            // Badge (kalan adet) Ã¢â‚¬â€ saÃ„Å¸ alt kÃƒÂ¶Ã…Å¸e
-            GameObject badgeObj = new GameObject("Badge", typeof(RectTransform), typeof(Image));
-            badgeObj.transform.SetParent(btnObj.transform, false);
-            var badgeRt = badgeObj.GetComponent<RectTransform>();
-            badgeRt.anchorMin = new Vector2(0.65f, 0f);
-            badgeRt.anchorMax = new Vector2(1f, 0.35f);
-            badgeRt.offsetMin = Vector2.zero;
-            badgeRt.offsetMax = Vector2.zero;
-            var badgeImg = badgeObj.GetComponent<Image>();
-            badgeImg.color = new Color(0.9f, 0.15f, 0.15f, 1f);
-
-            GameObject badgeTxtObj = new GameObject("BadgeText", typeof(RectTransform));
-            badgeTxtObj.transform.SetParent(badgeObj.transform, false);
-            var badgeTxtRt = badgeTxtObj.GetComponent<RectTransform>();
-            badgeTxtRt.anchorMin = Vector2.zero;
-            badgeTxtRt.anchorMax = Vector2.one;
-            badgeTxtRt.offsetMin = Vector2.zero;
-            badgeTxtRt.offsetMax = Vector2.zero;
-            var badgeTxt = badgeTxtObj.AddComponent<TextMeshProUGUI>();
-            badgeTxt.text = jokerCount.ToString();
-            badgeTxt.fontSize = 22;
-            badgeTxt.fontStyle = FontStyles.Bold;
-            badgeTxt.alignment = TextAlignmentOptions.Center;
-            badgeTxt.color = Color.white;
-
-            // Butona tÃ„Â±klama olayÃ„Â±
-            var btn = btnObj.GetComponent<Button>();
-            btn.targetGraphic = btnImg;
-            btn.onClick.AddListener(() => action());
-            UiButtonSound.Attach(btn);
+            var button = CreateJokerButton("SelJoker_" + i, jokerKey, action);
+            var label = button.GetComponentInChildren<TextMeshProUGUI>();
+            if (label != null) selectedJokerCounts.Add((jokerKey, label));
         }
+
+        RefreshSelectedJokerBadges();
+    }
+
+    private void PrepareJokerBar()
+    {
+        selectedJokerCounts.Clear();
+        for (int i = selectedJokerBar.childCount - 1; i >= 0; i--)
+            Destroy(selectedJokerBar.GetChild(i).gameObject);
+
+        var layout = selectedJokerBar.GetComponent<HorizontalLayoutGroup>();
+        if (layout == null) layout = selectedJokerBar.gameObject.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = 30;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+        layout.childControlWidth = false;
+        layout.childControlHeight = false;
+    }
+
+    private Button CreateJokerButton(string name, string jokerKey, System.Action action)
+    {
+        var obj = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        obj.transform.SetParent(selectedJokerBar, false);
+        obj.GetComponent<RectTransform>().sizeDelta = new Vector2(170, 170);
+
+        var image = obj.GetComponent<Image>();
+        int index = System.Array.IndexOf(_jokerBarKeys, jokerKey);
+        if (jokerBarSprites != null && index >= 0 && index < jokerBarSprites.Length)
+        {
+            image.sprite = jokerBarSprites[index];
+            image.preserveAspect = true;
+        }
+
+        if (jokerStockLabelPrefab != null)
+        {
+            var label = Instantiate(jokerStockLabelPrefab, obj.transform, false);
+            if (_isTutorial) label.text = StoreProductInfo.FormatQuantity(1);
+        }
+
+        var button = obj.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.onClick.AddListener(() => action());
+        UiButtonFeedback.Attach(button);
+        return button;
     }
 
     /// <summary>
@@ -283,25 +288,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void RefreshSelectedJokerBadges()
     {
-        if (selectedJokerBar == null) return;
-        for (int i = 0; i < selectedJokerBar.childCount; i++)
+        foreach (var badge in selectedJokerCounts)
         {
-            var child = selectedJokerBar.GetChild(i);
-            // SelJoker_0, SelJoker_1, SelJoker_2
-            if (!child.name.StartsWith("SelJoker_")) continue;
-            int idx;
-            if (!int.TryParse(child.name.Replace("SelJoker_", ""), out idx)) continue;
-
-            string jokerKey = PlayerPrefs.GetString("SelectedJoker_" + idx, "");
-            if (string.IsNullOrEmpty(jokerKey)) continue;
-
-            int count = PlayerPrefs.GetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(jokerKey), 0);
-            var badge = child.Find("Badge");
-            if (badge != null)
-            {
-                var txt = badge.GetComponentInChildren<TextMeshProUGUI>();
-                if (txt != null) txt.text = count.ToString();
-            }
+            string key = TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey(badge.inventoryKey);
+            badge.label.text = StoreProductInfo.FormatQuantity(PlayerPrefs.GetInt(key, 0));
         }
     }
 
@@ -313,7 +303,7 @@ public class GameManager : MonoBehaviour
             else PauseGame();
         }
 
-        if (Input.GetKeyDown(KeyCode.J))
+        if (!_isTutorial && Input.GetKeyDown(KeyCode.J))
         {
             PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("Joker_ExtraTime"), 5);
             PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("Joker_Memory"), 5);
@@ -324,11 +314,15 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt(TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey("Joker_Risk"), 5);
             PlayerPrefs.Save();
 
+            RefreshSelectedJokerBadges();
             if (_isJokerMenuOpen) UpdateJokerBadges();
             Debug.Log("HÃ„Â°LE AKTÃ„Â°F: TÃƒÂ¼m jokerlerden 5'er adet eklendi!");
         }
 
-        if (IsTimedMode && _isGameActive && !_isDealingCards && !_competitiveBackgroundSince.HasValue)
+        if (_isGameActive && !_isDealingCards && !_isFinishingBoard && !HoldsComboClock && !_competitiveBackgroundSince.HasValue)
+            AdvanceCombo(Time.deltaTime);
+
+        if (IsTimedMode && _isGameActive && !_isDealingCards && !_isFinishingBoard && !_competitiveBackgroundSince.HasValue)
         {
             if (_doubleScoreTimeLeft > 0f)
             {
@@ -394,7 +388,9 @@ public class GameManager : MonoBehaviour
         }
         else if (_competitiveBackgroundSince.HasValue)
         {
-            _timeLeft -= (float)(Time.realtimeSinceStartupAsDouble - _competitiveBackgroundSince.Value);
+            float elapsed = (float)(Time.realtimeSinceStartupAsDouble - _competitiveBackgroundSince.Value);
+            _timeLeft -= elapsed;
+            if (!_isDealingCards && !_isFinishingBoard) AdvanceCombo(elapsed);
             _competitiveBackgroundSince = null;
             if (_timeLeft <= 0f) GameOver(false);
         }
@@ -407,28 +403,33 @@ public class GameManager : MonoBehaviour
 
         _isGameActive = true;
         _isDealingCards = false;
+        _isFinishingBoard = false;
         _currentMatches = 0;
         _firstCard = null;
         _secondCard = null;
         _isProcessing = false;
         _isMemoryPreview = false;
         _hintedCard = null;
-        if (!_isTutorial) PlayerPrefs.SetInt("CurrentCombo", 0);
 
         _boardStartedAt = -1f;
         if (!isNewRound)
         {
+            ResetCombo();
+            _comboGold = 0;
+            _comboExperience = 0;
             _usedJoker = false;
             _runMatches = 0;
             _runMistakes = 0;
             _playedPairs.Clear();
+            _wordLanguages = _isTutorial ? WordLanguagePair.Default : GamePreferences.LanguagePair;
+            _wordFont = Resources.Load<TMP_FontAsset>("WordDeckText");
             _runBooster = _isTutorial ? BoosterKind.None : BoosterInventory.ActiveForGame(_currentMode);
             if (_runBooster == BoosterKind.OxygenTank) _timeLeft += 20f;
             if (!_isTutorial) PlayerPrefs.SetInt("CurrentMistakes", 0);
             _doubleScoreTimeLeft = 0f;
             scoreMultiplier = 1;
         }
-        _currentCategory = PlayerPrefs.GetString("SelectedCategory", "Karisik");
+        _currentCategory = WordDeckCatalog.NormalizeCategory(PlayerPrefs.GetString("SelectedCategory", WordDeckCatalog.MixedCategory));
         string selectedLevel = PlayerPrefs.GetString("SelectedLanguage", "A1");
         List<LevelData.WordPair> activePairs;
         if (_isTutorial)
@@ -438,13 +439,18 @@ public class GameManager : MonoBehaviour
                 new LevelData.WordPair { turkishWord = "Kedi", englishWord = "Cat" },
                 new LevelData.WordPair { turkishWord = "Elma", englishWord = "Apple" },
                 new LevelData.WordPair { turkishWord = "Kitap", englishWord = "Book" },
+                new LevelData.WordPair { turkishWord = "Balık", englishWord = "Fish" },
+                new LevelData.WordPair { turkishWord = "Güneş", englishWord = "Sun" },
+                new LevelData.WordPair { turkishWord = "Süt", englishWord = "Milk" },
             };
         }
         else
         {
-            activePairs = WordDeckCatalog.Load(_currentCategory, selectedLevel);
-            if (activePairs.Count == 0) activePairs = WordDeckCatalog.Load("Karisik", selectedLevel);
-            if (activePairs.Count == 0 && selectedLevel == "A1" && levelData != null && levelData.wordPairs != null)
+            activePairs = WordDeckCatalog.Load(_currentCategory, selectedLevel, _wordLanguages);
+            if (activePairs.Count == 0 && _currentCategory != WordDeckCatalog.MixedCategory)
+                activePairs = WordDeckCatalog.Load(WordDeckCatalog.MixedCategory, selectedLevel, _wordLanguages);
+            if (activePairs.Count == 0 && _wordLanguages.IsEnglishTurkish &&
+                selectedLevel == "A1" && levelData?.wordPairs != null)
                 activePairs = new List<LevelData.WordPair>(levelData.wordPairs);
 
             for (int i = 0; i < activePairs.Count; i++)
@@ -456,7 +462,7 @@ public class GameManager : MonoBehaviour
 
         if (!isNewRound)
         {
-            _runCardCount = _isTutorial ? 6 :
+            _runCardCount = _isTutorial ? IntroTutorialView.PairCount * 2 :
                 CompetitiveScores.NormalizeCardCount(PlayerPrefs.GetInt("SelectedCardCount", 12));
         }
         _totalPairs = Mathf.Min(_runCardCount / 2, activePairs.Count);
@@ -466,6 +472,13 @@ public class GameManager : MonoBehaviour
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
             if (resultText != null) resultText.text = "Kelime destesi yüklenemedi.";
             if (gameSummary != null) gameSummary.gameObject.SetActive(false);
+            return;
+        }
+
+        if (!isNewRound && _currentMode == "Competitive" && !PearlWallet.TrySpendCompetitiveEntry())
+        {
+            _isGameActive = false;
+            ReturnToPearlStore();
             return;
         }
 
@@ -497,13 +510,16 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < _totalPairs; i++)
         {
             var pair = activePairs[i];
+            string first = WordDeckCatalog.Translate(pair, _wordLanguages.First);
+            string second = WordDeckCatalog.Translate(pair, _wordLanguages.Second);
             if (!_isTutorial && !_playedPairs.Exists(played =>
-                played.turkishWord == pair.turkishWord && played.englishWord == pair.englishWord))
+                WordDeckCatalog.Translate(played, _wordLanguages.First) == first &&
+                WordDeckCatalog.Translate(played, _wordLanguages.Second) == second))
             {
                 _playedPairs.Add(pair);
             }
-            deck.Add(new CardData { id = deck.Count, word = pair.turkishWord, matchId = i });
-            deck.Add(new CardData { id = deck.Count, word = pair.englishWord, matchId = i });
+            deck.Add(new CardData { id = deck.Count, word = first, matchId = i });
+            deck.Add(new CardData { id = deck.Count, word = second, matchId = i });
         }
 
         for (int i = 0; i < deck.Count; i++)
@@ -520,8 +536,7 @@ public class GameManager : MonoBehaviour
         int columns;
         int rows;
 
-        if (_isTutorial)           { columns = 3; rows = 2; }
-        else if (totalCards == 20)      { columns = 5; rows = 4; }
+        if (totalCards == 20)      { columns = 5; rows = 4; }
         else if (totalCards == 16) { columns = 4; rows = 4; }
         else                       { columns = 4; rows = 3; } // 12 kart = 3x4
 
@@ -577,7 +592,8 @@ public class GameManager : MonoBehaviour
 
             GameObject newCardObj = Instantiate(cardPrefab, targetGrid);
             Card newCardScript = newCardObj.GetComponent<Card>();
-            newCardScript.Setup(deck[i].matchId, deck[i].word, this);
+            newCardScript.Setup(deck[i].matchId, deck[i].word, this, _wordFont,
+                preferWordFont: !_wordLanguages.IsEnglishTurkish);
             allCards.Add(newCardScript);
             
             CanvasGroup cg = newCardScript.GetComponent<CanvasGroup>();
@@ -684,50 +700,6 @@ public class GameManager : MonoBehaviour
             if (g != null) g.enabled = false;
         }
 
-        // 4. Sanal deste oluÃ…Å¸tur (kartlarÃ„Â±n ÃƒÂ§Ã„Â±kÃ„Â±Ã…Å¸ noktasÃ„Â±)
-        RectTransform gridRT = gridContainer.GetComponent<RectTransform>();
-        Vector3 deckLocalPos = new Vector3(0, gridRT.rect.height / 2f + 80f, 0f);
-
-        GameObject virtualDeck = new GameObject("VirtualDeck", typeof(RectTransform), typeof(Image));
-        virtualDeck.transform.SetParent(gridContainer, false);
-        virtualDeck.transform.SetAsFirstSibling();
-        
-        RectTransform deckRect = virtualDeck.GetComponent<RectTransform>();
-        deckRect.localPosition = deckLocalPos;
-
-        if (newCards.Count > 0 && newCards[0] != null)
-        {
-            RectTransform firstCardRT = newCards[0].GetComponent<RectTransform>();
-            deckRect.sizeDelta = firstCardRT.rect.size;
-            deckRect.pivot = firstCardRT.pivot;
-        }
-
-        Image deckImg = virtualDeck.GetComponent<Image>();
-        deckImg.raycastTarget = false;
-        if (cardPrefab != null)
-        {
-            Card cardComp = cardPrefab.GetComponent<Card>();
-            if (cardComp != null && cardComp.cardBack != null)
-            {
-                Image bgImg = cardComp.cardBack.GetComponent<Image>();
-                if (bgImg != null) 
-                {
-                    deckImg.sprite = bgImg.sprite;
-                    deckImg.color = bgImg.color;
-                    deckImg.type = bgImg.type;
-                }
-            }
-        }
-
-        // 5. KartlarÃ„Â± gridlerden ÃƒÂ§Ã„Â±karÃ„Â±p desteye koy (paneller boÃ…Å¸ gÃƒÂ¶rÃƒÂ¼nsÃƒÂ¼n)
-        for (int i = 0; i < newCards.Count; i++)
-        {
-            if (newCards[i] == null) continue;
-            newCards[i].transform.SetParent(gridContainer, true);
-            newCards[i].transform.position = virtualDeck.transform.position;
-            newCards[i].transform.SetAsLastSibling();
-        }
-
         var deal = DOTween.Sequence().SetLink(gameObject);
         if (!_skipPanelAnimation)
         {
@@ -741,31 +713,17 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        float cardsStart = _skipPanelAnimation ? 0f : panelEntrySpeed + 0.08f;
+        OctopusCardDeal dealer = null;
         if (newCards.Count > 0)
-            deal.InsertCallback(cardsStart, () => GameFeedback.Play(GameFeedback.Sound.CardDeal, volumeScale: .82f));
-
-        const float cardTravel = 0.9f;
-        // Launch the next card while the previous card is still in flight.
-        float cardStagger = _skipPanelAnimation ? 0.025f : 0.045f;
-        for (int i = 0; i < newCards.Count; i++)
         {
-            Card card = newCards[i];
-            float launchAt = cardsStart + i * cardStagger;
-            deal.InsertCallback(launchAt, () =>
-            {
-                card.transform.SetAsLastSibling();
-                if (card.TryGetComponent<CanvasGroup>(out var group)) group.alpha = 1f;
-            });
-            deal.Insert(launchAt, card.transform.DOMove(cardTargetWorldPositions[i], cardTravel)
-                .SetEase(Ease.OutCubic));
+            bool repeat = _skipPanelAnimation && !_isTutorial;
+            float entranceAt = _skipPanelAnimation ? 0f : Mathf.Max(0f, panelEntrySpeed - .32f);
+            dealer = OctopusCardDeal.Insert(deal, (RectTransform)gridContainer, newCards,
+                cardTargetWorldPositions, selectedJokerBar, entranceAt, repeat);
         }
 
         yield return deal.WaitForCompletion();
-
-        // 8. Temizlik: sanal desteyi kaldÃ„Â±r
-        virtualDeck.SetActive(false);
-        Destroy(virtualDeck);
+        if (dealer != null) Destroy(dealer.gameObject);
 
         // 9. KartlarÃ„Â± orijinal CardGridArea parent'larÃ„Â±na geri koy
         for (int i = 0; i < newCards.Count; i++)
@@ -786,7 +744,7 @@ public class GameManager : MonoBehaviour
 
         _isDealingCards = false;
         _boardStartedAt = Time.time;
-        if (_isTutorial) introTutorial.UpdateStep(0, allCards);
+        if (_isTutorial) introTutorial.BoardReady(allCards);
     }
 
     private void UpdateBoosterBadge()
@@ -832,60 +790,31 @@ public class GameManager : MonoBehaviour
 
         if (_firstCard.GetID() == _secondCard.GetID())
         {
-            _firstCard.Match();
-            _secondCard.Match();
-            GameFeedback.Play(GameFeedback.Sound.Match, vibrate: true);
-            _currentMatches++;
-            if (_isTutorial)
-            {
-                if (_currentMatches == _totalPairs) CompleteBoard();
-                else introTutorial.UpdateStep(_currentMatches, allCards);
-                _firstCard = null;
-                _secondCard = null;
-                _isProcessing = false;
-                yield break;
-            }
-
-            CountRewardMatch();
-            AchievementManager.AddProgress("Ach_CardMatches", 1);
-
-            if (_currentMode == "Competitive")
-            {
-                currentScore += (100 * scoreMultiplier); 
-                UpdateScoreText();
-            }
-
-            int currentCombo = PlayerPrefs.GetInt("CurrentCombo", 0) + 1;
-            PlayerPrefs.SetInt("CurrentCombo", currentCombo);
-            if (currentCombo == 5)
-            {
-                TrEnMemoryGame.UI.AchievementManager.AddProgress("Ach_x5Combos");
-            }
-
-            if (_currentMatches == _totalPairs) CompleteBoard();
+            Card first = _firstCard;
+            Card second = _secondCard;
+            _firstCard = null;
+            _secondCard = null;
+            _isProcessing = false;
+            ResolveMatch(first, second, automatic: false);
+            yield break;
         }
-        else
-        {
-            _firstCard.CloseCard();
-            _secondCard.CloseCard();
-            GameFeedback.Play(GameFeedback.Sound.Mismatch, volumeScale: 0.8f);
+        _firstCard.CloseCard();
+        _secondCard.CloseCard();
+        GameFeedback.Play(GameFeedback.Sound.Mismatch, volumeScale: 0.8f);
 
-            if (_currentMode == "Competitive")
-            {
-                if (_jokerProtectionActive)
-                    _jokerProtectionActive = false;
-                else
-                    currentScore = Mathf.Max(0, currentScore - 20);
-                UpdateScoreText();
-            }
-            
-            if (!_isTutorial)
-            {
-                _runMistakes++;
-                bool keepCombo = _runBooster == BoosterKind.TidalShield && _runMistakes == 1;
-                if (!keepCombo) PlayerPrefs.SetInt("CurrentCombo", 0);
-                PlayerPrefs.SetInt("CurrentMistakes", _runMistakes);
-            }
+        if (_currentMode == "Competitive")
+        {
+            if (_jokerProtectionActive)
+                _jokerProtectionActive = false;
+            else
+                currentScore = Mathf.Max(0, currentScore - 20);
+            UpdateScoreText();
+        }
+
+        if (!_isTutorial)
+        {
+            _runMistakes++;
+            PlayerPrefs.SetInt("CurrentMistakes", _runMistakes);
         }
 
         _firstCard = null;
@@ -899,36 +828,113 @@ public class GameManager : MonoBehaviour
         if (_runBooster == BoosterKind.CoralClock && _runMatches <= 6) _timeLeft += 2f;
     }
 
-    private void CompleteBoard()
+    private void ResetCombo()
+    {
+        _comboStreak = 0;
+        _comboRemaining = 0f;
+        comboHud?.Display(_comboStreak, _comboRemaining, ComboWindow);
+    }
+
+    private void AdvanceCombo(float elapsed)
+    {
+        if (_comboRemaining <= 0f || elapsed <= 0f) return;
+
+        _comboRemaining -= elapsed;
+        if (_comboRemaining <= 0f)
+            ResetCombo();
+        else
+            comboHud?.Display(_comboStreak, _comboRemaining, ComboWindow);
+    }
+
+    private int ContinueCombo(bool competitive)
+    {
+        _comboRemaining = ComboWindow;
+        _comboStreak++;
+        comboHud?.Display(_comboStreak, _comboRemaining, ComboWindow);
+        if (_comboStreak == 5) AchievementManager.AddProgress("Ach_x5Combos");
+
+        int steps = Mathf.Min(_comboStreak - 1, MaxComboBonusSteps);
+        if (!competitive)
+        {
+            _comboGold += steps;
+            _comboExperience += steps * 2;
+        }
+        return steps;
+    }
+
+    private void ResolveMatch(Card first, Card second, bool automatic)
+    {
+        first.Match();
+        second.Match();
+        int matches = ++_currentMatches;
+        bool lastPair = matches == _totalPairs;
+        if (_isTutorial && !lastPair) introTutorial.PairMatched(matches);
+        bool competitive = _currentMode == "Competitive";
+        bool nextRound = lastPair && competitive;
+        if (lastPair) _isFinishingBoard = true;
+
+        int comboSteps = 0;
+        if (!_isTutorial)
+        {
+            CountRewardMatch();
+            comboSteps = ContinueCombo(competitive);
+            if (!automatic) AchievementManager.AddProgress("Ach_CardMatches", 1);
+        }
+        GameFeedback.Play(comboSteps > 0 ? GameFeedback.Sound.Combo : GameFeedback.Sound.Match, vibrate: true);
+
+        int points = competitive ? (100 + 25 * comboSteps) * scoreMultiplier + (lastPair ? 250 : 0) : 0;
+        // Keep the earned score for timeout and leaderboard saves while the HUD waits for the cards.
+        currentScore += points;
+        scoreInTransit += points;
+        float seconds = _boardStartedAt >= 0f ? Time.time - _boardStartedAt : -1f;
+        System.Action begin = nextRound ? () => CompleteBoard(seconds) : (System.Action)null;
+        void Arrived()
+        {
+            if (points > 0)
+            {
+                scoreInTransit -= points;
+                UpdateScoreText();
+            }
+            if (lastPair && !nextRound) CompleteBoard(seconds);
+            else if (_isTutorial) introTutorial.PairCollected(matches);
+        }
+
+        if (pairCollector != null)
+        {
+            pairCollector.Collect(first, second, points, automatic, begin, Arrived);
+        }
+        else
+        {
+            begin?.Invoke();
+            Arrived();
+        }
+    }
+
+    private void CompleteBoard(float seconds)
     {
         if (!_isGameActive || _isDealingCards) return;
         if (_isTutorial)
         {
             _isGameActive = false;
-            GameFeedback.Play(GameFeedback.Sound.Win, vibrate: true);
+            if (pairCollector != null) pairCollector.gameObject.SetActive(false);
+            GameFeedback.Play(GameFeedback.Sound.GameWin, vibrate: true);
             introTutorial.FinishDemo();
             return;
         }
 
-        float seconds = _boardStartedAt >= 0f ? Time.time - _boardStartedAt : -1f;
         AchievementManager.RecordCompletedBoard(_currentMode, _totalPairs * 2, seconds);
-        if (_currentMode == "Competitive")
-        {
-            currentScore += 250;
-            UpdateScoreText();
-            GameFeedback.Play(GameFeedback.Sound.GoldReward, volumeScale: 0.85f);
-            StartGame(true);
-        }
-        else
-        {
-            GameOver(true);
-        }
+        if (_currentMode == "Competitive") StartGame(true);
+        else GameOver(true);
     }
 
     void GameOver(bool isWin)
     {
         if (!_isGameActive) return;
         _isGameActive = false;
+        if (pairCollector != null) pairCollector.gameObject.SetActive(false);
+        if (comboHud != null) comboHud.gameObject.SetActive(false);
+        scoreInTransit = 0;
+        UpdateScoreText();
         ResumeGame();
         _competitiveBackgroundSince = null;
         if (pauseView != null) pauseView.pauseButton.gameObject.SetActive(false);
@@ -941,7 +947,7 @@ public class GameManager : MonoBehaviour
         _runBooster = BoosterKind.None;
         UpdateBoosterBadge();
 
-        int expGained = (isWin ? 50 : 10) * (doubledExperience ? 2 : 1) + (masteryBonus ? 60 : 0);
+        int expGained = ((isWin ? 50 : 10) + _comboExperience) * (doubledExperience ? 2 : 1) + (masteryBonus ? 60 : 0);
         int currentExp = PlayerPrefs.GetInt("PlayerExp", 0);
         int currentLevel = PlayerPrefs.GetInt("PlayerLevel", 1);
         
@@ -967,17 +973,26 @@ public class GameManager : MonoBehaviour
         int bonusGold = 0;
         if (booster == BoosterKind.VictoryChest && isWin) bonusGold = 6;
         if (booster == BoosterKind.MatchPouch) bonusGold = Mathf.Min(_runMatches, 12);
-        int reward = GameGoldReward.Award(_runMatches, isWin, doubledGold, bonusGold);
-        GameFeedback.Play(isWin ? GameFeedback.Sound.Win : GameFeedback.Sound.Lose, vibrate: reward > 0);
+        int comboGold = _comboGold * (doubledGold ? 2 : 1);
+        int reward = GameGoldReward.Award(_runMatches, isWin, doubledGold, bonusGold + comboGold);
+        GameFeedback.Play(isWin ? GameFeedback.Sound.GameWin : GameFeedback.Sound.Lose, vibrate: reward > 0);
 
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
+            if (_currentMode == "Competitive")
+            {
+                var restart = gameOverPanel.transform.Find("PopupCard/RestartButton/Label")?.GetComponent<TextMeshProUGUI>();
+                if (restart != null) restart.text = PearlWallet.CanEnterCompetitive
+                    ? $"TEKRAR · {PearlWallet.CompetitiveEntryCost} İNCİ" : "İNCİ AL";
+            }
+
             if (gameSummary != null)
             {
                 gameSummary.gameObject.SetActive(true);
                 int? score = _currentMode == "Competitive" ? currentScore : (int?)null;
-                gameSummary.Show(_runMatches, expGained, reward, score, _playedPairs, doubledExperience, doubledGold, masteryBonus, bonusGold > 0);
+                gameSummary.Show(_runMatches, expGained, reward, score, _playedPairs, _wordLanguages, _wordFont, doubledExperience, doubledGold,
+                    masteryBonus, bonusGold > 0, comboExperience: _comboExperience > 0, comboGold: comboGold > 0);
             }
 
             if (resultText != null)
@@ -989,12 +1004,28 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        if (sceneTransitionInProgress) return;
+        if (_currentMode == "Competitive" && !PearlWallet.CanEnterCompetitive)
+        {
+            ReturnToPearlStore();
+            return;
+        }
+
+        sceneTransitionInProgress = true;
         ResumeGame();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    private void ReturnToPearlStore()
+    {
+        MainMenuUIManager.RequestPearlStore();
+        ReturnToMainMenu();
+    }
+
     public void ReturnToMainMenu()
     {
+        if (sceneTransitionInProgress) return;
+        sceneTransitionInProgress = true;
         ResumeGame();
         SceneManager.LoadScene("MenuScene");
     }
@@ -1047,7 +1078,6 @@ public class GameManager : MonoBehaviour
         _usedJoker = true;
         PlayerPrefs.Save();
         RefreshSelectedJokerBadges();
-        GameFeedback.Play(GameFeedback.Sound.Activate, volumeScale: 0.76f);
         return true;
     }
 
@@ -1065,8 +1095,9 @@ public class GameManager : MonoBehaviour
     {
         if (!CanAcceptInput) return;
         var hiddenCards = allCards.FindAll(IsClosedJokerTarget);
-        if (hiddenCards.Count > 0 && TryConsumeJoker("Joker_Memory"))
-            StartCoroutine(PreviewCards(hiddenCards, 2.5f));
+        if (hiddenCards.Count == 0) return;
+        bool accepted = _isTutorial ? introTutorial.TryUseMemoryJoker() : TryConsumeJoker("Joker_Memory");
+        if (accepted) StartCoroutine(PreviewCards(hiddenCards, 2.5f));
     }
 
     private IEnumerator PreviewCards(List<Card> hiddenCards, float duration)
@@ -1074,10 +1105,20 @@ public class GameManager : MonoBehaviour
         _isMemoryPreview = true;
         foreach (Card card in hiddenCards) card.OpenCard();
 
-        yield return new WaitForSeconds(duration);
-        foreach (Card card in hiddenCards) card.CloseCard();
+        if (_isTutorial)
+        {
+            yield return new WaitForSeconds(0.3f);
+            introTutorial.ExplainPreview();
+            yield return new WaitWhile(() => introTutorial.IsExaminingCards);
+        }
+        else
+        {
+            yield return new WaitForSeconds(duration);
+        }
 
+        foreach (Card card in hiddenCards) card.CloseCard();
         yield return new WaitForSeconds(0.3f);
+        if (_isTutorial) introTutorial.ShowFreePlay(_currentMatches);
         _isMemoryPreview = false;
     }
 
@@ -1103,9 +1144,9 @@ public class GameManager : MonoBehaviour
 
     public void UseJoker_AI()
     {
-        if (!CanAcceptInput) return;
-        if (TryFindAutomaticPair(out Card first, out Card second) && TryConsumeJoker("Joker_AI"))
-            ApplyAutomaticMatch(first, second);
+        if (!CanAcceptInput || !TryFindAutomaticPair(out Card first, out Card second)) return;
+        bool accepted = _isTutorial ? introTutorial.TryUseAiJoker() : TryConsumeJoker("Joker_AI");
+        if (accepted) ApplyAutomaticMatch(first, second);
     }
 
     private bool TryFindAutomaticPair(out Card first, out Card second, Card excludedPair = null)
@@ -1121,19 +1162,7 @@ public class GameManager : MonoBehaviour
     private void ApplyAutomaticMatch(Card first, Card second)
     {
         if (_firstCard == first || _firstCard == second) _firstCard = null;
-        first.Match();
-        second.Match();
-        GameFeedback.Play(GameFeedback.Sound.Match, vibrate: true);
-        _currentMatches++;
-        CountRewardMatch();
-
-        if (_currentMode == "Competitive")
-        {
-            currentScore += 100 * scoreMultiplier;
-            UpdateScoreText();
-        }
-
-        if (_currentMatches == _totalPairs) CompleteBoard();
+        ResolveMatch(first, second, automatic: true);
     }
 
     public void UseJoker_HalfOpen()

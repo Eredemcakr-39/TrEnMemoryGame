@@ -47,7 +47,7 @@ public static class BoosterInventory
         new Product("Ustalık Rozeti", 30, "Hatasız kazandığın her oyunda 60 ek XP verir. Klasik ve Zamana Karşı."),
         new Product("Oksijen Tüpü", 50, "Her Zamana Karşı oyununa 20 saniye ek süreyle başlatır."),
         new Product("Saat Mercanı", 40, "Zamana Karşı’da ilk 6 eşleşmenin her biri 2 saniye kazandırır."),
-        new Product("Akıntı Kalkanı", 35, "İlk yanlış eşleşme serini bozmaz. Klasik ve Zamana Karşı."),
+        new Product("Akıntı Kalkanı", 35, "İlk yanlış eşleşmede kartlar kapanana kadar kombo süresini durdurur. Klasik ve Zamana Karşı."),
         new Product("Ahtapot Mürekkebi", 35, "İlk iki yanlış eşleşmenin kartları 0,65 saniye daha açık kalır. Klasik ve Zamana Karşı.")
     };
 

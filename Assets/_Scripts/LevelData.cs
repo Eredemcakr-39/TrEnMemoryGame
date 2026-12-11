@@ -9,6 +9,9 @@ public class LevelData : ScriptableObject
     {
         public string turkishWord;
         public string englishWord;
+        public string frenchWord;
+        public string germanWord;
+        public string spanishWord;
         public string level;
     }
 

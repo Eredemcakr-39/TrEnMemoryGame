@@ -1,0 +1,404 @@
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Öğretmen",
+      "englishWord": "teacher",
+      "level": "A1",
+      "frenchWord": "professeur",
+      "germanWord": "Lehrer",
+      "spanishWord": "profesor"
+    },
+    {
+      "turkishWord": "Doktor",
+      "englishWord": "doctor",
+      "level": "A1",
+      "frenchWord": "médecin",
+      "germanWord": "Arzt",
+      "spanishWord": "médico"
+    },
+    {
+      "turkishWord": "Aşçı",
+      "englishWord": "cook",
+      "level": "A1",
+      "frenchWord": "cuisinier",
+      "germanWord": "Koch",
+      "spanishWord": "cocinero"
+    },
+    {
+      "turkishWord": "Çiftçi",
+      "englishWord": "farmer",
+      "level": "A1",
+      "frenchWord": "agriculteur",
+      "germanWord": "Landwirt",
+      "spanishWord": "agricultor"
+    },
+    {
+      "turkishWord": "Hemşire",
+      "englishWord": "nurse",
+      "level": "A1",
+      "frenchWord": "infirmier",
+      "germanWord": "Krankenpfleger",
+      "spanishWord": "enfermero"
+    },
+    {
+      "turkishWord": "Şoför",
+      "englishWord": "driver",
+      "level": "A1",
+      "frenchWord": "chauffeur",
+      "germanWord": "Fahrer",
+      "spanishWord": "conductor"
+    },
+    {
+      "turkishWord": "Polis",
+      "englishWord": "police officer",
+      "level": "A1",
+      "frenchWord": "policier",
+      "germanWord": "Polizist",
+      "spanishWord": "policía"
+    },
+    {
+      "turkishWord": "Garson",
+      "englishWord": "waiter",
+      "level": "A1",
+      "frenchWord": "serveur",
+      "germanWord": "Kellner",
+      "spanishWord": "camarero"
+    },
+    {
+      "turkishWord": "Fırıncı",
+      "englishWord": "baker",
+      "level": "A1",
+      "frenchWord": "boulanger",
+      "germanWord": "Bäcker",
+      "spanishWord": "panadero"
+    },
+    {
+      "turkishWord": "Müzisyen",
+      "englishWord": "musician",
+      "level": "A1",
+      "frenchWord": "musicien",
+      "germanWord": "Musiker",
+      "spanishWord": "músico"
+    },
+    {
+      "turkishWord": "Terzi",
+      "englishWord": "tailor",
+      "level": "A2",
+      "frenchWord": "tailleur",
+      "germanWord": "Schneider",
+      "spanishWord": "sastre"
+    },
+    {
+      "turkishWord": "Pilot",
+      "englishWord": "pilot",
+      "level": "A2",
+      "frenchWord": "pilote",
+      "germanWord": "Pilot",
+      "spanishWord": "piloto"
+    },
+    {
+      "turkishWord": "Diş hekimi",
+      "englishWord": "dentist",
+      "level": "A2",
+      "frenchWord": "dentiste",
+      "germanWord": "Zahnarzt",
+      "spanishWord": "dentista"
+    },
+    {
+      "turkishWord": "Berber",
+      "englishWord": "barber",
+      "level": "A2",
+      "frenchWord": "barbier",
+      "germanWord": "Barbier",
+      "spanishWord": "barbero"
+    },
+    {
+      "turkishWord": "Bahçıvan",
+      "englishWord": "gardener",
+      "level": "A2",
+      "frenchWord": "jardinier",
+      "germanWord": "Gärtner",
+      "spanishWord": "jardinero"
+    },
+    {
+      "turkishWord": "Fotoğrafçı",
+      "englishWord": "photographer",
+      "level": "A2",
+      "frenchWord": "photographe",
+      "germanWord": "Fotograf",
+      "spanishWord": "fotógrafo"
+    },
+    {
+      "turkishWord": "Mimar",
+      "englishWord": "architect",
+      "level": "A2",
+      "frenchWord": "architecte",
+      "germanWord": "Architekt",
+      "spanishWord": "arquitecto"
+    },
+    {
+      "turkishWord": "Eczacı",
+      "englishWord": "pharmacist",
+      "level": "A2",
+      "frenchWord": "pharmacien",
+      "germanWord": "Apotheker",
+      "spanishWord": "farmacéutico"
+    },
+    {
+      "turkishWord": "Balıkçı",
+      "englishWord": "fisherman",
+      "level": "A2",
+      "frenchWord": "pêcheur",
+      "germanWord": "Fischer",
+      "spanishWord": "pescador"
+    },
+    {
+      "turkishWord": "Marangoz",
+      "englishWord": "carpenter",
+      "level": "A2",
+      "frenchWord": "menuisier",
+      "germanWord": "Tischler",
+      "spanishWord": "carpintero"
+    },
+    {
+      "turkishWord": "Avukat",
+      "englishWord": "lawyer",
+      "level": "B1",
+      "frenchWord": "avocat",
+      "germanWord": "Rechtsanwalt",
+      "spanishWord": "abogado"
+    },
+    {
+      "turkishWord": "Gazeteci",
+      "englishWord": "journalist",
+      "level": "B1",
+      "frenchWord": "journaliste",
+      "germanWord": "Journalist",
+      "spanishWord": "periodista"
+    },
+    {
+      "turkishWord": "Muhasebeci",
+      "englishWord": "accountant",
+      "level": "B1",
+      "frenchWord": "comptable",
+      "germanWord": "Buchhalter",
+      "spanishWord": "contable"
+    },
+    {
+      "turkishWord": "Elektrikçi",
+      "englishWord": "electrician",
+      "level": "B1",
+      "frenchWord": "électricien",
+      "germanWord": "Elektriker",
+      "spanishWord": "electricista"
+    },
+    {
+      "turkishWord": "Tesisatçı",
+      "englishWord": "plumber",
+      "level": "B1",
+      "frenchWord": "plombier",
+      "germanWord": "Klempner",
+      "spanishWord": "fontanero"
+    },
+    {
+      "turkishWord": "Editör",
+      "englishWord": "editor",
+      "level": "B1",
+      "frenchWord": "rédacteur",
+      "germanWord": "Redakteur",
+      "spanishWord": "editor"
+    },
+    {
+      "turkishWord": "Çevirmen",
+      "englishWord": "translator",
+      "level": "B1",
+      "frenchWord": "traducteur",
+      "germanWord": "Übersetzer",
+      "spanishWord": "traductor"
+    },
+    {
+      "turkishWord": "Antrenör",
+      "englishWord": "coach",
+      "level": "B1",
+      "frenchWord": "entraîneur",
+      "germanWord": "Trainer",
+      "spanishWord": "entrenador"
+    },
+    {
+      "turkishWord": "Veteriner hekim",
+      "englishWord": "veterinarian",
+      "level": "B1",
+      "frenchWord": "vétérinaire",
+      "germanWord": "Tierarzt",
+      "spanishWord": "veterinario"
+    },
+    {
+      "turkishWord": "Yazılımcı",
+      "englishWord": "software developer",
+      "level": "B1",
+      "frenchWord": "développeur logiciel",
+      "germanWord": "Softwareentwickler",
+      "spanishWord": "desarrollador"
+    },
+    {
+      "turkishWord": "Fizyoterapist",
+      "englishWord": "physiotherapist",
+      "level": "B2",
+      "frenchWord": "kinésithérapeute",
+      "germanWord": "Physiotherapeut",
+      "spanishWord": "fisioterapeuta"
+    },
+    {
+      "turkishWord": "Diyetisyen",
+      "englishWord": "dietitian",
+      "level": "B2",
+      "frenchWord": "diététicien",
+      "germanWord": "Diätassistent",
+      "spanishWord": "dietista"
+    },
+    {
+      "turkishWord": "Arkeolog",
+      "englishWord": "archaeologist",
+      "level": "B2",
+      "frenchWord": "archéologue",
+      "germanWord": "Archäologe",
+      "spanishWord": "arqueólogo"
+    },
+    {
+      "turkishWord": "Lojistik uzmanı",
+      "englishWord": "logistics specialist",
+      "level": "B2",
+      "frenchWord": "logisticien",
+      "germanWord": "Logistiker",
+      "spanishWord": "especialista en logística"
+    },
+    {
+      "turkishWord": "Veri analisti",
+      "englishWord": "data analyst",
+      "level": "B2",
+      "frenchWord": "analyste de données",
+      "germanWord": "Datenanalyst",
+      "spanishWord": "analista de datos"
+    },
+    {
+      "turkishWord": "Yönetmen",
+      "englishWord": "film director",
+      "level": "B2",
+      "frenchWord": "réalisateur",
+      "germanWord": "Filmregisseur",
+      "spanishWord": "director de cine"
+    },
+    {
+      "turkishWord": "İç mimar",
+      "englishWord": "interior architect",
+      "level": "B2",
+      "frenchWord": "architecte d’intérieur",
+      "germanWord": "Innenarchitekt",
+      "spanishWord": "arquitecto de interiores"
+    },
+    {
+      "turkishWord": "İş güvenliği uzmanı",
+      "englishWord": "safety specialist",
+      "level": "B2",
+      "frenchWord": "spécialiste en sécurité au travail",
+      "germanWord": "Sicherheitsfachkraft",
+      "spanishWord": "especialista en seguridad laboral"
+    },
+    {
+      "turkishWord": "Sözlü çevirmen",
+      "englishWord": "interpreter",
+      "level": "B2",
+      "frenchWord": "interprète",
+      "germanWord": "Dolmetscher",
+      "spanishWord": "intérprete"
+    },
+    {
+      "turkishWord": "Laboratuvar teknisyeni",
+      "englishWord": "laboratory technician",
+      "level": "B2",
+      "frenchWord": "technicien de laboratoire",
+      "germanWord": "Labortechniker",
+      "spanishWord": "técnico de laboratorio"
+    },
+    {
+      "turkishWord": "Adli tıp uzmanı",
+      "englishWord": "forensic pathologist",
+      "level": "C1",
+      "frenchWord": "médecin légiste",
+      "germanWord": "Rechtsmediziner",
+      "spanishWord": "médico forense"
+    },
+    {
+      "turkishWord": "Hava trafik kontrolörü",
+      "englishWord": "air traffic controller",
+      "level": "C1",
+      "frenchWord": "contrôleur aérien",
+      "germanWord": "Fluglotse",
+      "spanishWord": "controlador aéreo"
+    },
+    {
+      "turkishWord": "Dilbilimci",
+      "englishWord": "linguist",
+      "level": "C1",
+      "frenchWord": "linguiste",
+      "germanWord": "Linguist",
+      "spanishWord": "lingüista"
+    },
+    {
+      "turkishWord": "Restoratör",
+      "englishWord": "art restorer",
+      "level": "C1",
+      "frenchWord": "restaurateur d’œuvres d’art",
+      "germanWord": "Restaurator",
+      "spanishWord": "restaurador de arte"
+    },
+    {
+      "turkishWord": "Aktüer",
+      "englishWord": "actuary",
+      "level": "C1",
+      "frenchWord": "actuaire",
+      "germanWord": "Aktuar",
+      "spanishWord": "actuario"
+    },
+    {
+      "turkishWord": "Harita mühendisi",
+      "englishWord": "surveying engineer",
+      "level": "C1",
+      "frenchWord": "géomètre",
+      "germanWord": "Vermessungsingenieur",
+      "spanishWord": "ingeniero topógrafo"
+    },
+    {
+      "turkishWord": "Sismolog",
+      "englishWord": "seismologist",
+      "level": "C1",
+      "frenchWord": "sismologue",
+      "germanWord": "Seismologe",
+      "spanishWord": "sismólogo"
+    },
+    {
+      "turkishWord": "Vergi denetçisi",
+      "englishWord": "tax auditor",
+      "level": "C1",
+      "frenchWord": "inspecteur des impôts",
+      "germanWord": "Steuerprüfer",
+      "spanishWord": "inspector fiscal"
+    },
+    {
+      "turkishWord": "Ergonomi uzmanı",
+      "englishWord": "ergonomist",
+      "level": "C1",
+      "frenchWord": "ergonome",
+      "germanWord": "Ergonom",
+      "spanishWord": "ergónomo"
+    },
+    {
+      "turkishWord": "Arşiv uzmanı",
+      "englishWord": "archivist",
+      "level": "C1",
+      "frenchWord": "archiviste",
+      "germanWord": "Archivar",
+      "spanishWord": "archivero"
+    }
+  ]
+}

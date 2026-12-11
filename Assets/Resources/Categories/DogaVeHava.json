@@ -1,0 +1,404 @@
+{
+  "wordPairs": [
+    {
+      "turkishWord": "Güneş",
+      "englishWord": "sun",
+      "level": "A1",
+      "frenchWord": "soleil",
+      "germanWord": "Sonne",
+      "spanishWord": "sol"
+    },
+    {
+      "turkishWord": "Ay",
+      "englishWord": "moon",
+      "level": "A1",
+      "frenchWord": "lune",
+      "germanWord": "Mond",
+      "spanishWord": "luna"
+    },
+    {
+      "turkishWord": "Yıldız",
+      "englishWord": "star",
+      "level": "A1",
+      "frenchWord": "étoile",
+      "germanWord": "Stern",
+      "spanishWord": "estrella"
+    },
+    {
+      "turkishWord": "Bulut",
+      "englishWord": "cloud",
+      "level": "A1",
+      "frenchWord": "nuage",
+      "germanWord": "Wolke",
+      "spanishWord": "nube"
+    },
+    {
+      "turkishWord": "Yağmur",
+      "englishWord": "rain",
+      "level": "A1",
+      "frenchWord": "pluie",
+      "germanWord": "Regen",
+      "spanishWord": "lluvia"
+    },
+    {
+      "turkishWord": "Kar",
+      "englishWord": "snow",
+      "level": "A1",
+      "frenchWord": "neige",
+      "germanWord": "Schnee",
+      "spanishWord": "nieve"
+    },
+    {
+      "turkishWord": "Rüzgâr",
+      "englishWord": "wind",
+      "level": "A1",
+      "frenchWord": "vent",
+      "germanWord": "Wind",
+      "spanishWord": "viento"
+    },
+    {
+      "turkishWord": "Deniz",
+      "englishWord": "sea",
+      "level": "A1",
+      "frenchWord": "mer",
+      "germanWord": "Meer",
+      "spanishWord": "mar"
+    },
+    {
+      "turkishWord": "Dağ",
+      "englishWord": "mountain",
+      "level": "A1",
+      "frenchWord": "montagne",
+      "germanWord": "Berg",
+      "spanishWord": "montaña"
+    },
+    {
+      "turkishWord": "Göl",
+      "englishWord": "lake",
+      "level": "A1",
+      "frenchWord": "lac",
+      "germanWord": "See",
+      "spanishWord": "lago"
+    },
+    {
+      "turkishWord": "Nehir",
+      "englishWord": "river",
+      "level": "A2",
+      "frenchWord": "rivière",
+      "germanWord": "Fluss",
+      "spanishWord": "río"
+    },
+    {
+      "turkishWord": "Ada",
+      "englishWord": "island",
+      "level": "A2",
+      "frenchWord": "île",
+      "germanWord": "Insel",
+      "spanishWord": "isla"
+    },
+    {
+      "turkishWord": "Kumsal",
+      "englishWord": "sandy beach",
+      "level": "A2",
+      "frenchWord": "plage de sable",
+      "germanWord": "Sandstrand",
+      "spanishWord": "playa de arena"
+    },
+    {
+      "turkishWord": "Sis",
+      "englishWord": "fog",
+      "level": "A2",
+      "frenchWord": "brouillard",
+      "germanWord": "Nebel",
+      "spanishWord": "niebla"
+    },
+    {
+      "turkishWord": "Fırtına",
+      "englishWord": "storm",
+      "level": "A2",
+      "frenchWord": "tempête",
+      "germanWord": "Sturm",
+      "spanishWord": "tormenta"
+    },
+    {
+      "turkishWord": "Şimşek",
+      "englishWord": "lightning",
+      "level": "A2",
+      "frenchWord": "éclair",
+      "germanWord": "Blitz",
+      "spanishWord": "relámpago"
+    },
+    {
+      "turkishWord": "Gökkuşağı",
+      "englishWord": "rainbow",
+      "level": "A2",
+      "frenchWord": "arc-en-ciel",
+      "germanWord": "Regenbogen",
+      "spanishWord": "arcoíris"
+    },
+    {
+      "turkishWord": "Vadi",
+      "englishWord": "valley",
+      "level": "A2",
+      "frenchWord": "vallée",
+      "germanWord": "Tal",
+      "spanishWord": "valle"
+    },
+    {
+      "turkishWord": "Mağara",
+      "englishWord": "cave",
+      "level": "A2",
+      "frenchWord": "grotte",
+      "germanWord": "Höhle",
+      "spanishWord": "cueva"
+    },
+    {
+      "turkishWord": "Şelale",
+      "englishWord": "waterfall",
+      "level": "A2",
+      "frenchWord": "cascade",
+      "germanWord": "Wasserfall",
+      "spanishWord": "cascada"
+    },
+    {
+      "turkishWord": "Kuraklık",
+      "englishWord": "drought",
+      "level": "B1",
+      "frenchWord": "sécheresse",
+      "germanWord": "Dürre",
+      "spanishWord": "sequía"
+    },
+    {
+      "turkishWord": "Sel",
+      "englishWord": "flood",
+      "level": "B1",
+      "frenchWord": "inondation",
+      "germanWord": "Überschwemmung",
+      "spanishWord": "inundación"
+    },
+    {
+      "turkishWord": "Çığ",
+      "englishWord": "avalanche",
+      "level": "B1",
+      "frenchWord": "avalanche",
+      "germanWord": "Lawine",
+      "spanishWord": "avalancha"
+    },
+    {
+      "turkishWord": "Dolu",
+      "englishWord": "hail",
+      "level": "B1",
+      "frenchWord": "grêle",
+      "germanWord": "Hagel",
+      "spanishWord": "granizo"
+    },
+    {
+      "turkishWord": "Nem",
+      "englishWord": "humidity",
+      "level": "B1",
+      "frenchWord": "humidité",
+      "germanWord": "Luftfeuchtigkeit",
+      "spanishWord": "humedad"
+    },
+    {
+      "turkishWord": "Gelgit",
+      "englishWord": "tides",
+      "level": "B1",
+      "frenchWord": "marées",
+      "germanWord": "Gezeiten",
+      "spanishWord": "mareas"
+    },
+    {
+      "turkishWord": "Ufuk",
+      "englishWord": "horizon",
+      "level": "B1",
+      "frenchWord": "horizon",
+      "germanWord": "Horizont",
+      "spanishWord": "horizonte"
+    },
+    {
+      "turkishWord": "Buzul",
+      "englishWord": "glacier",
+      "level": "B1",
+      "frenchWord": "glacier",
+      "germanWord": "Gletscher",
+      "spanishWord": "glaciar"
+    },
+    {
+      "turkishWord": "Volkan",
+      "englishWord": "volcano",
+      "level": "B1",
+      "frenchWord": "volcan",
+      "germanWord": "Vulkan",
+      "spanishWord": "volcán"
+    },
+    {
+      "turkishWord": "Çöl",
+      "englishWord": "desert",
+      "level": "B1",
+      "frenchWord": "désert",
+      "germanWord": "Wüste",
+      "spanishWord": "desierto"
+    },
+    {
+      "turkishWord": "Erozyon",
+      "englishWord": "erosion",
+      "level": "B2",
+      "frenchWord": "érosion",
+      "germanWord": "Erosion",
+      "spanishWord": "erosión"
+    },
+    {
+      "turkishWord": "Heyelan",
+      "englishWord": "landslide",
+      "level": "B2",
+      "frenchWord": "glissement de terrain",
+      "germanWord": "Erdrutsch",
+      "spanishWord": "deslizamiento de tierra"
+    },
+    {
+      "turkishWord": "Hava basıncı",
+      "englishWord": "air pressure",
+      "level": "B2",
+      "frenchWord": "pression atmosphérique",
+      "germanWord": "Luftdruck",
+      "spanishWord": "presión atmosférica"
+    },
+    {
+      "turkishWord": "Su havzası",
+      "englishWord": "drainage basin",
+      "level": "B2",
+      "frenchWord": "bassin versant",
+      "germanWord": "Einzugsgebiet",
+      "spanishWord": "cuenca hidrográfica"
+    },
+    {
+      "turkishWord": "Mercek bulutu",
+      "englishWord": "lenticular cloud",
+      "level": "B2",
+      "frenchWord": "nuage lenticulaire",
+      "germanWord": "Linsenwolke",
+      "spanishWord": "nube lenticular"
+    },
+    {
+      "turkishWord": "Kıyı şeridi",
+      "englishWord": "coastline",
+      "level": "B2",
+      "frenchWord": "littoral",
+      "germanWord": "Küstenlinie",
+      "spanishWord": "litoral"
+    },
+    {
+      "turkishWord": "Tuzlu su",
+      "englishWord": "salt water",
+      "level": "B2",
+      "frenchWord": "eau salée",
+      "germanWord": "Salzwasser",
+      "spanishWord": "agua salada"
+    },
+    {
+      "turkishWord": "Yeraltı suyu",
+      "englishWord": "groundwater",
+      "level": "B2",
+      "frenchWord": "eau souterraine",
+      "germanWord": "Grundwasser",
+      "spanishWord": "agua subterránea"
+    },
+    {
+      "turkishWord": "Yağış miktarı",
+      "englishWord": "rainfall amount",
+      "level": "B2",
+      "frenchWord": "quantité de précipitations",
+      "germanWord": "Niederschlagsmenge",
+      "spanishWord": "cantidad de precipitación"
+    },
+    {
+      "turkishWord": "Akıntı",
+      "englishWord": "current",
+      "level": "B2",
+      "frenchWord": "courant",
+      "germanWord": "Strömung",
+      "spanishWord": "corriente"
+    },
+    {
+      "turkishWord": "Sıcaklık terselmesi",
+      "englishWord": "temperature inversion",
+      "level": "C1",
+      "frenchWord": "inversion thermique",
+      "germanWord": "Temperaturinversion",
+      "spanishWord": "inversión térmica"
+    },
+    {
+      "turkishWord": "Toprak tuzlanması",
+      "englishWord": "soil salinization",
+      "level": "C1",
+      "frenchWord": "salinisation du sol",
+      "germanWord": "Bodenversalzung",
+      "spanishWord": "salinización del suelo"
+    },
+    {
+      "turkishWord": "Donmuş toprak",
+      "englishWord": "permafrost",
+      "level": "C1",
+      "frenchWord": "pergélisol",
+      "germanWord": "Permafrost",
+      "spanishWord": "permafrost"
+    },
+    {
+      "turkishWord": "Çölleşme",
+      "englishWord": "desertification",
+      "level": "C1",
+      "frenchWord": "désertification",
+      "germanWord": "Desertifikation",
+      "spanishWord": "desertificación"
+    },
+    {
+      "turkishWord": "Atmosferik cephe",
+      "englishWord": "weather front",
+      "level": "C1",
+      "frenchWord": "front atmosphérique",
+      "germanWord": "Wetterfront",
+      "spanishWord": "frente atmosférico"
+    },
+    {
+      "turkishWord": "Kıyı gerilemesi",
+      "englishWord": "coastal retreat",
+      "level": "C1",
+      "frenchWord": "recul du trait de côte",
+      "germanWord": "Küstenrückgang",
+      "spanishWord": "retroceso costero"
+    },
+    {
+      "turkishWord": "Mikroiklim",
+      "englishWord": "microclimate",
+      "level": "C1",
+      "frenchWord": "microclimat",
+      "germanWord": "Mikroklima",
+      "spanishWord": "microclima"
+    },
+    {
+      "turkishWord": "Su bütçesi",
+      "englishWord": "water balance",
+      "level": "C1",
+      "frenchWord": "bilan hydrique",
+      "germanWord": "Wasserbilanz",
+      "spanishWord": "balance hídrico"
+    },
+    {
+      "turkishWord": "Buz çekirdeği",
+      "englishWord": "ice core",
+      "level": "C1",
+      "frenchWord": "carotte de glace",
+      "germanWord": "Eisbohrkern",
+      "spanishWord": "testigo de hielo"
+    },
+    {
+      "turkishWord": "Kar örtüsü",
+      "englishWord": "snow cover",
+      "level": "C1",
+      "frenchWord": "couverture neigeuse",
+      "germanWord": "Schneedecke",
+      "spanishWord": "cubierta de nieve"
+    }
+  ]
+}
