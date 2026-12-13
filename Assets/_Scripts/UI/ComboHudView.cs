@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,14 +12,68 @@ namespace TrEnMemoryGame.UI
 
         private static readonly Color32 Water = new Color32(58, 214, 222, 255);
         private static readonly Color32 Pearl = new Color32(255, 218, 128, 255);
+        [SerializeField] private TMP_Text notice;
+        private Tween noticeTimeout;
         private int visibleStreak = -1;
+
+        private RectTransform plate;
+        private RectTransform viewport;
+        private RectTransform scoreTarget;
+        private float referenceHeight;
+
+        private void Awake()
+        {
+            plate = (RectTransform)transform;
+            viewport = plate.parent as RectTransform;
+            var scaler = viewport != null ? viewport.GetComponent<CanvasScaler>() : null;
+            referenceHeight = scaler != null ? scaler.referenceResolution.y : 1920f;
+        }
 
         internal void AlignWithScore(RectTransform score)
         {
-            var rect = (RectTransform)transform;
-            rect.anchorMin = score.anchorMin;
-            rect.anchorMax = score.anchorMax;
-            rect.anchoredPosition = score.anchoredPosition - Vector2.up * 64f;
+            scoreTarget = score;
+            Position();
+        }
+
+        private void LateUpdate() => Position();
+
+        private void Position()
+        {
+            if (viewport == null) return;
+
+            Vector3 position = plate.localPosition;
+            if (scoreTarget != null)
+            {
+                Vector3 scoreCenter = scoreTarget.TransformPoint(scoreTarget.rect.center);
+                position = viewport.InverseTransformPoint(scoreCenter) - Vector3.up * 64f;
+            }
+            else
+            {
+                Rect bounds = viewport.rect;
+                position.y = bounds.yMax - 280f;
+            }
+
+            if ((position - plate.localPosition).sqrMagnitude > .001f) plate.localPosition = position;
+        }
+
+        internal void ShowGain(int bonus)
+        {
+            if (bonus > 0) ShowNotice("+" + bonus);
+        }
+
+        internal void ShowNotice(string text)
+        {
+            if (notice == null) return;
+            noticeTimeout?.Kill();
+            notice.text = text;
+            noticeTimeout = DOVirtual.DelayedCall(1.18f, () => notice.text = "", ignoreTimeScale: false)
+                .SetLink(gameObject);
+        }
+
+        private void OnDisable()
+        {
+            noticeTimeout?.Kill();
+            if (notice != null) notice.text = "";
         }
 
         internal void Display(int streak, float seconds, float duration)

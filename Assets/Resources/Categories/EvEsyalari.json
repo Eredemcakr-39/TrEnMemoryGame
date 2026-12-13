@@ -399,6 +399,126 @@
       "frenchWord": "disjoncteur",
       "germanWord": "LS-Schalter",
       "spanishWord": "interruptor automático"
+    },
+    {
+      "turkishWord": "Askı",
+      "englishWord": "hanger",
+      "frenchWord": "cintre",
+      "germanWord": "Kleiderbügel",
+      "spanishWord": "percha",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Kapı paspası",
+      "englishWord": "doormat",
+      "frenchWord": "paillasson",
+      "germanWord": "Fußmatte",
+      "spanishWord": "felpudo",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Duvar saati",
+      "englishWord": "wall clock",
+      "frenchWord": "horloge murale",
+      "germanWord": "Wanduhr",
+      "spanishWord": "reloj de pared",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çamaşır sepeti",
+      "englishWord": "laundry basket",
+      "frenchWord": "panier à linge",
+      "germanWord": "Wäschekorb",
+      "spanishWord": "cesto de ropa",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "El feneri",
+      "englishWord": "flashlight",
+      "frenchWord": "lampe de poche",
+      "germanWord": "Taschenlampe",
+      "spanishWord": "linterna",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Mantar pano",
+      "englishWord": "corkboard",
+      "frenchWord": "tableau en liège",
+      "germanWord": "Korktafel",
+      "spanishWord": "tablón de corcho",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Baharat rafı",
+      "englishWord": "spice rack",
+      "frenchWord": "étagère à épices",
+      "germanWord": "Gewürzregal",
+      "spanishWord": "especiero",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kitap desteği",
+      "englishWord": "bookend",
+      "frenchWord": "serre-livres",
+      "germanWord": "Buchstütze",
+      "spanishWord": "sujetalibros",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Ayakkabı çekeceği",
+      "englishWord": "shoehorn",
+      "frenchWord": "chausse-pied",
+      "germanWord": "Schuhlöffel",
+      "spanishWord": "calzador",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Oklava",
+      "englishWord": "rolling pin",
+      "frenchWord": "rouleau à pâtisserie",
+      "germanWord": "Nudelholz",
+      "spanishWord": "rodillo de cocina",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Şamdan",
+      "englishWord": "candlestick",
+      "frenchWord": "chandelier",
+      "germanWord": "Kerzenständer",
+      "spanishWord": "candelabro",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Bulaşık kurutmalığı",
+      "englishWord": "dish rack",
+      "frenchWord": "égouttoir à vaisselle",
+      "germanWord": "Geschirrständer",
+      "spanishWord": "escurridor de platos",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Isı yansıtıcı perde",
+      "englishWord": "thermal curtain",
+      "frenchWord": "rideau thermique",
+      "germanWord": "Thermovorhang",
+      "spanishWord": "cortina térmica",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Duvar dübeli",
+      "englishWord": "wall plug",
+      "frenchWord": "cheville murale",
+      "germanWord": "Wanddübel",
+      "spanishWord": "taco de pared",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Gerilim koruyucu priz",
+      "englishWord": "surge protector",
+      "frenchWord": "parasurtenseur",
+      "germanWord": "Überspannungsschutz",
+      "spanishWord": "protector contra sobretensiones",
+      "level": "C1"
     }
   ]
 }

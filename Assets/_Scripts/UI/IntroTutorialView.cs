@@ -32,6 +32,9 @@ namespace TrEnMemoryGame.UI
 
         private Button _aiButton;
         private Button _memoryButton;
+        private Button connectPlayGames;
+        private TrEnMemoryGame.Auth.PlayGamesServices.Choice saveChoice;
+        private bool connecting;
         private Step _step;
         private bool _replay;
 
@@ -63,6 +66,13 @@ namespace TrEnMemoryGame.UI
             accountOffer.SetActive(false);
             resumeButton.onClick.AddListener(AcknowledgePreview);
             continueButton.onClick.AddListener(ContinueToMenu);
+            if (googleButton != null)
+            {
+                googleButton.SetActive(false);
+                connectPlayGames = googleButton.GetComponent<Button>();
+                if (connectPlayGames != null) connectPlayGames.onClick.AddListener(ConnectPlayGames);
+            }
+            if (googleAvailability != null) googleAvailability.SetActive(false);
         }
 
         internal static void RequestAccountOffer() => LoadIntro(HasCompletedDemo ? Entry.AccountChoice : Entry.Demo);
@@ -176,7 +186,8 @@ namespace TrEnMemoryGame.UI
             exitButton.SetActive(false);
             instructions.SetActive(false);
             resumeButton.gameObject.SetActive(false);
-            accountOfferTitle.text = demoJustFinished ? "DEMO TAMAMLANDI" : "HESAP SEÇİMİ";
+            accountOfferTitle.text = demoJustFinished ? "DEMO TAMAMLANDI" : "OYUNA DEVAM ET";
+            accountOfferMessage.text = "Misafir ilerlemesi bu cihazda saklanır.";
             if (_replay)
             {
                 accountOfferMessage.text = "Altı çifti tamamladın!";
@@ -184,12 +195,92 @@ namespace TrEnMemoryGame.UI
                 googleButton.SetActive(false);
                 googleAvailability.SetActive(false);
             }
+            if (!_replay && connectPlayGames != null && TrEnMemoryGame.Auth.PlayGamesServices.Available)
+            {
+                googleButton.SetActive(true);
+                SetChoiceButton(connectPlayGames, "GOOGLE PLAY GAMES’E BAĞLA");
+                SetChoiceButton(continueButton, "MİSAFİR OLARAK DEVAM ET");
+                PlaceChoice((RectTransform)googleButton.transform, .43f, .59f);
+                PlaceChoice((RectTransform)continueButton.transform, .15f, .32f);
+                RectTransform explanation = accountOfferMessage.rectTransform;
+                explanation.anchorMin = new Vector2(.09f, .60f);
+                explanation.anchorMax = new Vector2(.91f, .775f);
+            }
             accountOffer.SetActive(true);
             accountOffer.transform.SetAsLastSibling();
         }
 
+        private static void PlaceChoice(RectTransform rect, float bottom, float top)
+        {
+            rect.anchorMin = new Vector2(.13f, bottom);
+            rect.anchorMax = new Vector2(.87f, top);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
+        private static void SetChoiceButton(Button button, string label)
+        {
+            var text = button.GetComponentInChildren<TMP_Text>(true);
+            if (text != null) text.text = label;
+        }
+
+        private void ConnectPlayGames()
+        {
+            if (connecting) return;
+            if (saveChoice != null)
+            {
+                var decision = saveChoice;
+                saveChoice = null;
+                decision.UseCloud();
+                return;
+            }
+
+            connecting = true;
+            accountOfferMessage.text = "Play Games ve bulut kaydı kontrol ediliyor…";
+            TrEnMemoryGame.Auth.PlayGamesServices.Sync(
+                () => this != null && accountOffer.activeInHierarchy,
+                message =>
+                {
+                    connecting = false;
+                    accountOfferMessage.text = message;
+                    SetChoiceButton(connectPlayGames, "GOOGLE PLAY GAMES’E BAĞLA");
+                    SetChoiceButton(continueButton, "MİSAFİR OLARAK DEVAM ET");
+                },
+                choice =>
+                {
+                    connecting = false;
+                    saveChoice = choice;
+                    accountOfferMessage.text = choice.Description;
+                    var card = (RectTransform)accountOfferMessage.transform.parent;
+                    card.anchorMin = new Vector2(card.anchorMin.x, .235f);
+                    card.anchorMax = new Vector2(card.anchorMax.x, .765f);
+                    PlaceChoice((RectTransform)googleButton.transform, .215f, .345f);
+                    PlaceChoice((RectTransform)continueButton.transform, .055f, .185f);
+                    RectTransform explanation = accountOfferMessage.rectTransform;
+                    explanation.anchorMin = new Vector2(.105f, .387f);
+                    explanation.anchorMax = new Vector2(.895f, .765f);
+                    explanation.offsetMin = explanation.offsetMax = Vector2.zero;
+                    accountOfferMessage.enableAutoSizing = true;
+                    accountOfferMessage.fontSizeMin = 19;
+                    SetChoiceButton(connectPlayGames, "BULUT KAYDINI KULLAN");
+                    SetChoiceButton(continueButton, "CİHAZ KAYDINI KULLAN");
+                },
+                () =>
+                {
+                    SaveCompletion();
+                    SceneManager.LoadScene("MenuScene");
+                });
+        }
+
         private void ContinueToMenu()
         {
+            if (saveChoice != null)
+            {
+                var decision = saveChoice;
+                saveChoice = null;
+                connecting = true;
+                decision.KeepDevice();
+                return;
+            }
             if (!_replay && string.IsNullOrEmpty(AuthManager.Instance.LoggedInEmail))
                 AuthManager.Instance.LoginAsGuest();
             continueButton.interactable = false;

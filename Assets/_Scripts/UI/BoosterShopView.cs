@@ -105,7 +105,7 @@ namespace TrEnMemoryGame.UI
             {
                 offer.stockLabel.text = StoreProductInfo.FormatQuantity(BoosterInventory.GetStock(offer.kind));
                 bool active = offer.kind == displayedActive;
-                offer.priceLabel.text = active ? remaining : BoosterInventory.GetProduct(offer.kind).Price + " ALTIN";
+                offer.priceLabel.text = active ? remaining : BoosterInventory.GetProduct(offer.kind).Price.ToString();
                 offer.priceLabel.color = active ? new Color32(220, 255, 130, 255) : Color.white;
             }
 

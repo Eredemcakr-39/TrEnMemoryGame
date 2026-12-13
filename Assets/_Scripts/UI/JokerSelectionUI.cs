@@ -42,18 +42,29 @@ namespace TrEnMemoryGame.UI
 
         private void OnEnable()
         {
-            ResetSelections();
+            RestoreSelections();
         }
 
         public void SetGameMode(string mode)
         {
             _gameMode = mode;
-            if (isActiveAndEnabled) ResetSelections();
+            if (isActiveAndEnabled) RestoreSelections();
         }
 
-        private void ResetSelections()
+        private string SlotKey(int slot) =>
+            TrEnMemoryGame.Auth.AuthManager.GetAccountPrefKey($"Jokers_{_gameMode}_{slot}");
+
+        private void RestoreSelections()
         {
             for (int i = 0; i < _selectedJokerIndices.Length; i++) _selectedJokerIndices[i] = -1;
+            for (int slot = 0; slot < _selectedJokerIndices.Length; slot++)
+            {
+                string key = PlayerPrefs.GetString(SlotKey(slot), "");
+                if (string.IsNullOrEmpty(key)) continue;
+                int candidate = allJokers.FindIndex(joker => joker.key == key);
+                if (GetAvailableJokersForSlot(slot).Contains(candidate))
+                    _selectedJokerIndices[slot] = candidate;
+            }
             RefreshAllSlots();
         }
 
@@ -70,7 +81,7 @@ namespace TrEnMemoryGame.UI
 
         private List<int> GetAvailableJokersForSlot(int slotIndex)
         {
-            List<int> available = new List<int>();
+            List<int> available = new List<int> { -1 };
             for (int i = 0; i < allJokers.Count; i++)
             {
                 if (!CanSelect(allJokers[i])) continue;
@@ -119,12 +130,12 @@ namespace TrEnMemoryGame.UI
                 var image = slotImages != null && s < slotImages.Length ? slotImages[s] : null;
                 var nameLabel = slotLabels != null && s < slotLabels.Length ? slotLabels[s] : null;
                 var stockLabel = slotStockLabels != null && s < slotStockLabels.Length ? slotStockLabels[s] : null;
-                bool hasJoker = available.Count > 0;
+                bool hasJoker = _selectedJokerIndices[s] >= 0;
                 if (image != null) image.enabled = hasJoker;
                 if (stockLabel != null) stockLabel.gameObject.SetActive(hasJoker);
                 if (!hasJoker)
                 {
-                    if (nameLabel != null) nameLabel.text = "Joker yok";
+                    if (nameLabel != null) nameLabel.text = available.Count > 1 ? "BOŞ SLOT" : "STOK YOK";
                     continue;
                 }
 
@@ -159,6 +170,7 @@ namespace TrEnMemoryGame.UI
             for (int i = 0; i < 3; i++)
             {
                 PlayerPrefs.SetString("SelectedJoker_" + i, keys[i]);
+                PlayerPrefs.SetString(SlotKey(i), keys[i]);
             }
             PlayerPrefs.Save();
         }

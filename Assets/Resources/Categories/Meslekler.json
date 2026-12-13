@@ -399,6 +399,110 @@
       "frenchWord": "archiviste",
       "germanWord": "Archivar",
       "spanishWord": "archivero"
+    },
+    {
+      "turkishWord": "Kütüphaneci",
+      "englishWord": "librarian",
+      "frenchWord": "bibliothécaire",
+      "germanWord": "Bibliothekar",
+      "spanishWord": "bibliotecario",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çiçekçi",
+      "englishWord": "florist",
+      "frenchWord": "fleuriste",
+      "germanWord": "Florist",
+      "spanishWord": "florista",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Tercüman",
+      "englishWord": "interpreter",
+      "frenchWord": "interprète",
+      "germanWord": "Dolmetscher",
+      "spanishWord": "intérprete",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Bilet görevlisi",
+      "englishWord": "ticket clerk",
+      "frenchWord": "guichetier",
+      "germanWord": "Fahrkartenverkäufer",
+      "spanishWord": "taquillero",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Mobilya ustası",
+      "englishWord": "cabinetmaker",
+      "frenchWord": "ébéniste",
+      "germanWord": "Tischler",
+      "spanishWord": "ebanista",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "İş güvenliği uzmanı",
+      "englishWord": "safety officer",
+      "frenchWord": "responsable sécurité",
+      "germanWord": "Sicherheitsfachkraft",
+      "spanishWord": "técnico de seguridad laboral",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Diyetisyen",
+      "englishWord": "dietitian",
+      "frenchWord": "diététicien",
+      "germanWord": "Diätassistent",
+      "spanishWord": "dietista",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Depo sorumlusu",
+      "englishWord": "warehouse manager",
+      "frenchWord": "responsable d’entrepôt",
+      "germanWord": "Lagerleiter",
+      "spanishWord": "jefe de almacén",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Delil inceleme uzmanı",
+      "englishWord": "forensic examiner",
+      "frenchWord": "expert criminalistique",
+      "germanWord": "Kriminaltechniker",
+      "spanishWord": "perito forense",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Harita mühendisi",
+      "englishWord": "surveying engineer",
+      "frenchWord": "ingénieur géomètre",
+      "germanWord": "Vermessungsingenieur",
+      "spanishWord": "ingeniero topógrafo",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Sahne teknisyeni",
+      "englishWord": "stage technician",
+      "frenchWord": "technicien de scène",
+      "germanWord": "Bühnentechniker",
+      "spanishWord": "técnico de escenario",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Arabulucu",
+      "englishWord": "mediator",
+      "frenchWord": "médiateur",
+      "germanWord": "Mediator",
+      "spanishWord": "mediador",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Hasar eksperi",
+      "englishWord": "loss adjuster",
+      "frenchWord": "expert en sinistres",
+      "germanWord": "Schadensgutachter",
+      "spanishWord": "perito de seguros",
+      "level": "C1"
     }
   ]
 }

@@ -18,11 +18,17 @@ namespace TrEnMemoryGame.UI
             public TextMeshProUGUI leftValue;
             public TextMeshProUGUI rightValue;
 
-            public void Bind(UnityAction changeLeft, UnityAction swap, UnityAction changeRight)
+            public Button leftPreviousButton;
+            public Button rightPreviousButton;
+
+            public void Bind(UnityAction nextLeft, UnityAction previousLeft, UnityAction swap,
+                UnityAction nextRight, UnityAction previousRight)
             {
-                leftButton.onClick.AddListener(changeLeft);
-                swapButton.onClick.AddListener(swap);
-                rightButton.onClick.AddListener(changeRight);
+                if (leftButton != null) leftButton.onClick.AddListener(nextLeft);
+                if (leftPreviousButton != null) leftPreviousButton.onClick.AddListener(previousLeft);
+                if (swapButton != null) swapButton.onClick.AddListener(swap);
+                if (rightButton != null) rightButton.onClick.AddListener(nextRight);
+                if (rightPreviousButton != null) rightPreviousButton.onClick.AddListener(previousRight);
             }
         }
 
@@ -30,37 +36,31 @@ namespace TrEnMemoryGame.UI
         {
             WordLanguage.Turkish, WordLanguage.English, WordLanguage.French, WordLanguage.German, WordLanguage.Spanish
         };
-        private static readonly string[] FormatOptions = { "KELİME", "SES", "GÖRSEL" };
 
         [SerializeField] private Button openButton;
         [SerializeField] private GameObject overlay;
         [SerializeField] private RectTransform frame;
-        [SerializeField] private Button closeButton;
+        [SerializeField] private Button dismissButton;
         [SerializeField] private Button saveButton;
         [SerializeField] private PairSelector languages;
-        [SerializeField] private PairSelector formats;
         [SerializeField] private TextMeshProUGUI languageBadge;
-        [SerializeField] private TextMeshProUGUI availability;
         private WordLanguage left;
         private WordLanguage right;
-        private int leftFormat;
-        private int rightFormat;
-
-        private bool CanSave => leftFormat == 0 && rightFormat == 0;
 
         private void Awake()
         {
-            openButton.onClick.AddListener(Open);
-            closeButton.onClick.AddListener(Close);
-            saveButton.onClick.AddListener(Save);
-            languages.Bind(
-                () => { left = NextLanguage(left, right); RefreshOptions(); },
-                () => { (left, right) = (right, left); RefreshOptions(); },
-                () => { right = NextLanguage(right, left); RefreshOptions(); });
-            formats.Bind(
-                () => { leftFormat = (leftFormat + 1) % FormatOptions.Length; RefreshOptions(); },
-                () => { (leftFormat, rightFormat) = (rightFormat, leftFormat); RefreshOptions(); },
-                () => { rightFormat = (rightFormat + 1) % FormatOptions.Length; RefreshOptions(); });
+            if (openButton != null) openButton.onClick.AddListener(Open);
+            if (dismissButton != null) dismissButton.onClick.AddListener(Close);
+            if (saveButton != null) saveButton.onClick.AddListener(Save);
+            if (languages != null)
+            {
+                languages.Bind(
+                    () => ChangeLanguage(true, 1),
+                    () => ChangeLanguage(true, -1),
+                    () => { (left, right) = (right, left); RefreshOptions(); },
+                    () => ChangeLanguage(false, 1),
+                    () => ChangeLanguage(false, -1));
+            }
             Close();
             RefreshBadge();
         }
@@ -70,34 +70,40 @@ namespace TrEnMemoryGame.UI
             var pair = GamePreferences.LanguagePair;
             left = pair.First;
             right = pair.Second;
-            leftFormat = rightFormat = 0;
             RefreshOptions();
-            frame.DOKill();
-            frame.localScale = Vector3.one * .94f;
-            overlay.SetActive(true);
-            frame.DOScale(1f, .2f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(overlay);
+            if (frame != null)
+            {
+                frame.DOKill();
+                frame.localScale = Vector3.one * .94f;
+            }
+            if (overlay != null) overlay.SetActive(true);
+            if (frame != null && overlay != null)
+                frame.DOScale(1f, .2f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(overlay);
         }
 
-        private static WordLanguage NextLanguage(WordLanguage current, WordLanguage other)
+        private void ChangeLanguage(bool changeLeft, int direction)
         {
-            int index = (Array.IndexOf(LanguageOptions, current) + 1) % LanguageOptions.Length;
-            if (LanguageOptions[index] == other) index = (index + 1) % LanguageOptions.Length;
+            if (changeLeft) left = NextLanguage(left, right, direction);
+            else right = NextLanguage(right, left, direction);
+            RefreshOptions();
+        }
+
+        private static WordLanguage NextLanguage(WordLanguage current, WordLanguage other, int direction)
+        {
+            int count = LanguageOptions.Length;
+            int index = (Array.IndexOf(LanguageOptions, current) + direction + count) % count;
+            if (LanguageOptions[index] == other) index = (index + direction + count) % count;
             return LanguageOptions[index];
         }
 
         private void RefreshOptions()
         {
-            languages.leftValue.text = GamePreferences.Name(left);
-            languages.rightValue.text = GamePreferences.Name(right);
-            formats.leftValue.text = FormatOptions[leftFormat];
-            formats.rightValue.text = FormatOptions[rightFormat];
-            saveButton.interactable = CanSave;
-            availability.gameObject.SetActive(!CanSave);
+            if (languages?.leftValue != null) languages.leftValue.text = GamePreferences.Name(left);
+            if (languages?.rightValue != null) languages.rightValue.text = GamePreferences.Name(right);
         }
 
         private void Save()
         {
-            if (!CanSave) return;
             GamePreferences.SaveLanguages(new WordLanguagePair(left, right));
             RefreshBadge();
             Close();
@@ -105,10 +111,13 @@ namespace TrEnMemoryGame.UI
 
         internal void Close()
         {
-            frame.DOKill();
-            overlay.SetActive(false);
+            if (frame != null) frame.DOKill();
+            if (overlay != null) overlay.SetActive(false);
         }
 
-        private void RefreshBadge() => languageBadge.text = GamePreferences.LanguagePair.Caption;
+        private void RefreshBadge()
+        {
+            if (languageBadge != null) languageBadge.text = GamePreferences.LanguagePair.Caption;
+        }
     }
 }

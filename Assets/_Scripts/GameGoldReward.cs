@@ -19,6 +19,7 @@ internal static class GameGoldReward
         if (!pendingGoldStarts.ContainsKey(key)) pendingGoldStarts.Add(key, previousBalance);
 
         PlayerPrefs.SetInt(key, previousBalance + reward);
+        TrEnMemoryGame.UI.AchievementManager.RecordGoldBalance(previousBalance + reward);
         PlayerPrefs.Save();
         return reward;
     }

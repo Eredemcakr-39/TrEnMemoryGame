@@ -399,6 +399,118 @@
       "frenchWord": "règle de départage",
       "germanWord": "Entscheidungsregel",
       "spanishWord": "criterio de desempate"
+    },
+    {
+      "turkishWord": "Tenis filesi",
+      "englishWord": "tennis net",
+      "frenchWord": "filet de tennis",
+      "germanWord": "Tennisnetz",
+      "spanishWord": "red de tenis",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Paten",
+      "englishWord": "skate",
+      "frenchWord": "patin",
+      "germanWord": "Rollschuh",
+      "spanishWord": "patín",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Yüzme gözlüğü",
+      "englishWord": "swimming goggles",
+      "frenchWord": "lunettes de natation",
+      "germanWord": "Schwimmbrille",
+      "spanishWord": "gafas de natación",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Koşu pisti",
+      "englishWord": "running track",
+      "frenchWord": "piste d’athlétisme",
+      "germanWord": "Laufbahn",
+      "spanishWord": "pista de atletismo",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Soyunma odası",
+      "englishWord": "changing room",
+      "frenchWord": "vestiaire",
+      "germanWord": "Umkleidekabine",
+      "spanishWord": "vestuario",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Maç devresi",
+      "englishWord": "half",
+      "frenchWord": "mi-temps",
+      "germanWord": "Halbzeit",
+      "spanishWord": "tiempo del partido",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Yedek kulübesi",
+      "englishWord": "substitutes’ bench",
+      "frenchWord": "banc des remplaçants",
+      "germanWord": "Ersatzbank",
+      "spanishWord": "banquillo",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Isınma hareketi",
+      "englishWord": "warm-up exercise",
+      "frenchWord": "exercice d’échauffement",
+      "germanWord": "Aufwärmübung",
+      "spanishWord": "ejercicio de calentamiento",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Tırmanış duvarı",
+      "englishWord": "climbing wall",
+      "frenchWord": "mur d’escalade",
+      "germanWord": "Kletterwand",
+      "spanishWord": "rocódromo",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Oyun kurucu",
+      "englishWord": "playmaker",
+      "frenchWord": "meneur de jeu",
+      "germanWord": "Spielmacher",
+      "spanishWord": "organizador de juego",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Zaman cezası",
+      "englishWord": "time penalty",
+      "frenchWord": "pénalité de temps",
+      "germanWord": "Zeitstrafe",
+      "spanishWord": "penalización de tiempo",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yüklenme eşiği",
+      "englishWord": "training threshold",
+      "frenchWord": "seuil d’effort",
+      "germanWord": "Belastungsschwelle",
+      "spanishWord": "umbral de esfuerzo",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Ön alan baskısı",
+      "englishWord": "high press",
+      "frenchWord": "pressing haut",
+      "germanWord": "hohes Pressing",
+      "spanishWord": "presión alta",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Güç aktarımı",
+      "englishWord": "power transfer",
+      "frenchWord": "transfert de puissance",
+      "germanWord": "Kraftübertragung",
+      "spanishWord": "transferencia de potencia",
+      "level": "C1"
     }
   ]
 }

@@ -399,6 +399,110 @@
       "frenchWord": "couverture neigeuse",
       "germanWord": "Schneedecke",
       "spanishWord": "cubierta de nieve"
+    },
+    {
+      "turkishWord": "Şelale",
+      "englishWord": "waterfall",
+      "frenchWord": "cascade",
+      "germanWord": "Wasserfall",
+      "spanishWord": "cascada",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Gölge",
+      "englishWord": "shade",
+      "frenchWord": "ombre",
+      "germanWord": "Schatten",
+      "spanishWord": "sombra",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çakıl taşı",
+      "englishWord": "pebble",
+      "frenchWord": "galet",
+      "germanWord": "Kieselstein",
+      "spanishWord": "guijarro",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Çiy",
+      "englishWord": "dew",
+      "frenchWord": "rosée",
+      "germanWord": "Tau",
+      "spanishWord": "rocío",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Nehrin kıyısı",
+      "englishWord": "riverbank",
+      "frenchWord": "rive",
+      "germanWord": "Flussufer",
+      "spanishWord": "orilla del río",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Ay ışığı",
+      "englishWord": "moonlight",
+      "frenchWord": "clair de lune",
+      "germanWord": "Mondlicht",
+      "spanishWord": "luz de luna",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kar sağanağı",
+      "englishWord": "snow shower",
+      "frenchWord": "averse de neige",
+      "germanWord": "Schneeschauer",
+      "spanishWord": "chubasco de nieve",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Kıyı akıntısı",
+      "englishWord": "coastal current",
+      "frenchWord": "courant côtier",
+      "germanWord": "Küstenströmung",
+      "spanishWord": "corriente costera",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Yağış açığı",
+      "englishWord": "rainfall deficit",
+      "frenchWord": "déficit pluviométrique",
+      "germanWord": "Niederschlagsdefizit",
+      "spanishWord": "déficit de precipitaciones",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Sıcak hava dalgası",
+      "englishWord": "heatwave",
+      "frenchWord": "vague de chaleur",
+      "germanWord": "Hitzewelle",
+      "spanishWord": "ola de calor",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Su toplama havzası",
+      "englishWord": "catchment area",
+      "frenchWord": "bassin versant",
+      "germanWord": "Einzugsgebiet",
+      "spanishWord": "cuenca hidrográfica",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Yeraltı su seviyesi",
+      "englishWord": "groundwater level",
+      "frenchWord": "niveau de la nappe phréatique",
+      "germanWord": "Grundwasserstand",
+      "spanishWord": "nivel freático",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Rüzgâr kayması",
+      "englishWord": "wind shear",
+      "frenchWord": "cisaillement du vent",
+      "germanWord": "Windscherung",
+      "spanishWord": "cizalladura del viento",
+      "level": "C1"
     }
   ]
 }

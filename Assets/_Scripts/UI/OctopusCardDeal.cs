@@ -63,7 +63,7 @@ namespace TrEnMemoryGame.UI
             dealer.SetUp(board, cards, destinations, jokerBar);
 
             float duration = dealer.exitStartsAt + ExitTime;
-            float pace = repeat ? .88f : 1f;
+            float pace = repeat ? .72f : 1f;
             timeline.InsertCallback(startsAt, () => GameFeedback.Play(GameFeedback.Sound.OctopusRise, volumeScale: .82f));
             timeline.Insert(startsAt, DOVirtual.Float(0f, duration, duration * pace, dealer.UpdateFrame).SetEase(Ease.Linear));
             timeline.InsertCallback(startsAt + RiseTime * pace, () => GameFeedback.Play(GameFeedback.Sound.CardDeal, volumeScale: .68f));

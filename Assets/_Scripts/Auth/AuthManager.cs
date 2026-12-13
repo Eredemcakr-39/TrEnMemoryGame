@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -6,11 +6,7 @@ using UnityEngine;
 namespace TrEnMemoryGame.Auth
 {
     /// <summary>
-    /// Moduler kimlik dogrulama yoneticisi.
-    /// Su an icin yerel JSON dosyasini kullanir.
-    /// Ileride gercek bir backend API ye baglanmak icin sadece
-    /// IAuthProvider arayuzunu implement eden yeni bir sinif yazip
-    /// AuthManager a enjekte etmek yeterlidir.
+    /// Restores the local player identity and scopes saved progress to that profile.
     /// </summary>
     public class AuthManager : MonoBehaviour
     {
@@ -25,9 +21,12 @@ namespace TrEnMemoryGame.Auth
         [Serializable]
         private class UserData
         {
+            public string email = null;
+            #if UNITY_EDITOR
             public string username;
-            public string email;
             public string passwordHash; // Base64 ile encode edilmis
+            #endif
+
         }
 
         [Serializable]
@@ -62,6 +61,7 @@ namespace TrEnMemoryGame.Auth
 
         // ---- Public API ----
 
+        #if UNITY_EDITOR
         /// <summary>Yeni kullanici kaydi olusturur.</summary>
         public AuthResult Register(string username, string email, string password, string passwordConfirm)
         {
@@ -138,6 +138,7 @@ namespace TrEnMemoryGame.Auth
             Debug.Log($"[AuthManager] Giris basarili: {user.username} ({user.email})");
             return AuthResult.Success("Giris basarili!");
         }
+        #endif
 
         /// <summary>Misafir olarak giris yapar.</summary>
         public AuthResult LoginAsGuest()
@@ -147,6 +148,13 @@ namespace TrEnMemoryGame.Auth
             PlayerPrefs.Save();
             Debug.Log("[AuthManager] Misafir girisi yapildi.");
             return AuthResult.Success("Misafir olarak giris yapildi!");
+        }
+
+        internal void ActivatePlayGamesProfile(string account)
+        {
+            LoggedInEmail = account;
+            PlayerPrefs.SetString("LoggedInEmail", account);
+            PlayerPrefs.Save();
         }
 
         /// <summary>Oturumu kapatir.</summary>
@@ -197,6 +205,7 @@ namespace TrEnMemoryGame.Auth
             }
         }
 
+        #if UNITY_EDITOR
         private void SaveDatabase(UserDatabase db)
         {
             try
@@ -229,6 +238,7 @@ namespace TrEnMemoryGame.Auth
             }
             catch { return false; }
         }
+        #endif
 
         public static string GetAccountPrefKeyFromEmail(string email, string key)
         {

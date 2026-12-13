@@ -34,6 +34,8 @@ namespace TrEnMemoryGame.UI
 
         private int currentActiveIndex = -1;
         private Dictionary<int, float> originalYPositions = new Dictionary<int, float>();
+        private float lastBarWidth = -1f;
+        private HorizontalLayoutGroup layoutGroup;
 
         private void Start()
         {
@@ -70,6 +72,28 @@ namespace TrEnMemoryGame.UI
 
             ResetAllTabsInstant();
             OnTabClicked(startingTabIndex);
+            UpdateHorizontalPadding();
+        }
+
+        private void LateUpdate() => UpdateHorizontalPadding();
+
+        private void UpdateHorizontalPadding()
+        {
+            if (!(transform is RectTransform rt)) return;
+            float width = rt.rect.width;
+            if (width <= 0f || Mathf.Approximately(width, lastBarWidth)) return;
+
+            lastBarWidth = width;
+            if (layoutGroup == null) layoutGroup = GetComponent<HorizontalLayoutGroup>();
+            if (layoutGroup == null) return;
+
+            int pad = Mathf.RoundToInt(Mathf.Max(0f, (width - 1080f) * 0.5f));
+            if (layoutGroup.padding.left != pad || layoutGroup.padding.right != pad)
+            {
+                layoutGroup.padding.left = pad;
+                layoutGroup.padding.right = pad;
+                LayoutRebuilder.MarkLayoutForRebuild(rt);
+            }
         }
 
         public void OnTabClicked(int index)

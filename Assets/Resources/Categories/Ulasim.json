@@ -399,6 +399,126 @@
       "frenchWord": "cabotage",
       "germanWord": "Kabotage",
       "spanishWord": "cabotaje"
+    },
+    {
+      "turkishWord": "Taksi durağı",
+      "englishWord": "taxi rank",
+      "frenchWord": "station de taxis",
+      "germanWord": "Taxistand",
+      "spanishWord": "parada de taxis",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "El bagajı",
+      "englishWord": "hand luggage",
+      "frenchWord": "bagage à main",
+      "germanWord": "Handgepäck",
+      "spanishWord": "equipaje de mano",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Otobüs durağı",
+      "englishWord": "bus stop",
+      "frenchWord": "arrêt de bus",
+      "germanWord": "Bushaltestelle",
+      "spanishWord": "parada de autobús",
+      "level": "A1"
+    },
+    {
+      "turkishWord": "Bagaj rafı",
+      "englishWord": "luggage rack",
+      "frenchWord": "porte-bagages",
+      "germanWord": "Gepäckablage",
+      "spanishWord": "portaequipajes",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Kalkış peronu",
+      "englishWord": "departure platform",
+      "frenchWord": "quai de départ",
+      "germanWord": "Abfahrtsbahnsteig",
+      "spanishWord": "andén de salida",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Yolcu vapuru",
+      "englishWord": "passenger ferry",
+      "frenchWord": "ferry de passagers",
+      "germanWord": "Personenfähre",
+      "spanishWord": "ferri de pasajeros",
+      "level": "A2"
+    },
+    {
+      "turkishWord": "Alt geçit",
+      "englishWord": "underpass",
+      "frenchWord": "passage souterrain",
+      "germanWord": "Unterführung",
+      "spanishWord": "paso inferior",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Emniyet şeridi",
+      "englishWord": "hard shoulder",
+      "frenchWord": "bande d’arrêt d’urgence",
+      "germanWord": "Standstreifen",
+      "spanishWord": "arcén",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Yolcu aktarması",
+      "englishWord": "passenger transfer",
+      "frenchWord": "correspondance voyageurs",
+      "germanWord": "Fahrgastumstieg",
+      "spanishWord": "transbordo de pasajeros",
+      "level": "B1"
+    },
+    {
+      "turkishWord": "Tek yönlü sokak",
+      "englishWord": "one-way street",
+      "frenchWord": "rue à sens unique",
+      "germanWord": "Einbahnstraße",
+      "spanishWord": "calle de sentido único",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Otoyol bağlantı rampası",
+      "englishWord": "slip road",
+      "frenchWord": "bretelle d’accès",
+      "germanWord": "Auffahrtsrampe",
+      "spanishWord": "ramal de acceso",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Aktarmalı sefer",
+      "englishWord": "connecting service",
+      "frenchWord": "service en correspondance",
+      "germanWord": "Anschlussverbindung",
+      "spanishWord": "servicio de conexión",
+      "level": "B2"
+    },
+    {
+      "turkishWord": "Rölanti",
+      "englishWord": "idling",
+      "frenchWord": "ralenti",
+      "germanWord": "Leerlauf",
+      "spanishWord": "ralentí",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Lastik yuvarlanma direnci",
+      "englishWord": "tyre rolling resistance",
+      "frenchWord": "résistance au roulement des pneus",
+      "germanWord": "Reifenrollwiderstand",
+      "spanishWord": "resistencia a la rodadura de los neumáticos",
+      "level": "C1"
+    },
+    {
+      "turkishWord": "Hat açıklığı",
+      "englishWord": "track gauge",
+      "frenchWord": "écartement des voies",
+      "germanWord": "Spurweite",
+      "spanishWord": "ancho de vía",
+      "level": "C1"
     }
   ]
 }

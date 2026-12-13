@@ -17,7 +17,6 @@ namespace TrEnMemoryGame.UI
 
         [SerializeField] private string achievementId;
         [SerializeField] private RectTransform progressFill;
-        [SerializeField] private TextMeshProUGUI categoryText;
         [SerializeField] private TextMeshProUGUI claimAmountText;
         [SerializeField] private GameObject pendingReward;
         [SerializeField] private GameObject claimedStamp;
@@ -34,11 +33,10 @@ namespace TrEnMemoryGame.UI
             Data = data;
             manager = owner;
             RestoreRewardReferences();
-            rewardAmount = AchievementPanelView.GoldAmount(data.rewardGold);
+            rewardAmount = data.rewardGold.ToString("N0", AchievementPanelView.Turkish);
 
             if (titleText != null) titleText.text = data.title;
             if (descriptionText != null) descriptionText.text = data.description;
-            if (categoryText != null) categoryText.text = AchievementPanelView.CategoryName(data.category);
             if (iconImage != null)
             {
                 var sprite = data.icon != null ? data.icon : iconImage.sprite;

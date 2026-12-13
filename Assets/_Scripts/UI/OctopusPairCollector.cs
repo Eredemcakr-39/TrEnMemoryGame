@@ -44,6 +44,7 @@ namespace TrEnMemoryGame.UI
         private float sparkle = 1f;
         private float nextIdleUpdate;
         private bool tutorial;
+        private float referenceHeight;
 
         internal static OctopusPairCollector Create(Transform grid, TMP_Text scoreLabel, bool competitive, bool demo)
         {
@@ -66,6 +67,8 @@ namespace TrEnMemoryGame.UI
             view.rectTransform.offsetMin = view.rectTransform.offsetMax = Vector2.zero;
             view.raycastTarget = false;
             view.tutorial = demo;
+            var scaler = canvas.rootCanvas.GetComponent<CanvasScaler>();
+            view.referenceHeight = scaler != null ? scaler.referenceResolution.y : 1920f;
             view.score = competitive ? scoreLabel : null;
             if (view.score != null)
             {
@@ -185,7 +188,7 @@ namespace TrEnMemoryGame.UI
 
             Rect canvas = rectTransform.rect;
             size = Mathf.Min(canvas.width * (tutorial ? .146f : .211f), canvas.height * .127f);
-            float floatOffset = Mathf.Sin(Time.time * 3.4f) * size * .022f;
+            float floatOffset = GameFeedback.ReducedMotion ? 0f : Mathf.Sin(Time.time * 3.4f) * size * .022f;
             if (scoreboard != null)
             {
                 Vector2 corner = ScoreboardPoint(1f, 1f);
@@ -195,15 +198,17 @@ namespace TrEnMemoryGame.UI
             }
             else
             {
+                float height = Mathf.Min(canvas.height, referenceHeight);
                 body = new Vector2(Mathf.Lerp(canvas.xMin, canvas.xMax, tutorial ? .87f : .50f),
-                    Mathf.Lerp(canvas.yMin, canvas.yMax, tutorial ? .819f : .921f));
+                    canvas.center.y + height * (tutorial ? .319f : .421f));
                 deposit = body - Vector2.up * size * .45f;
             }
 
             body.y += floatOffset;
             portrait.localPosition = body;
             portrait.sizeDelta = Vector2.one * size;
-            portrait.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 3.2f) * 2.5f);
+            portrait.localRotation = Quaternion.Euler(0f, 0f,
+                GameFeedback.ReducedMotion ? 0f : Mathf.Sin(Time.time * 3.2f) * 2.5f);
 
             var leftRest = body + new Vector2(-.264f, -.386f) * size;
             var rightRest = body + new Vector2(.264f, -.386f) * size;

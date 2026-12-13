@@ -94,18 +94,6 @@ namespace TrEnMemoryGame.UI
             var offset = scroll.content.anchoredPosition;
             scroll.content.anchoredPosition = new Vector2(offset.x, 0f);
         }
-
-        internal static string GoldAmount(int gold) => string.Format(Turkish, "{0:N0} ALTIN", gold);
-
-        internal static string CategoryName(AchievementCategory category)
-        {
-            switch (category)
-            {
-                case AchievementCategory.Mastery: return "USTALIK";
-                case AchievementCategory.Collection: return "KOLEKSİYON";
-                default: return "OYNANIŞ";
-            }
-        }
     }
 }
 

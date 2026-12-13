@@ -54,6 +54,7 @@ namespace TrEnMemoryGame.UI
         [SerializeField] private TextMeshProUGUI playedGames;
         [SerializeField] private TextMeshProUGUI matches;
         [SerializeField] private TextMeshProUGUI competitiveBest;
+        [SerializeField] private TMP_Text dailyStreakBest;
         [SerializeField] private ScrollRect avatarScroll;
         [SerializeField] private AvatarOption[] avatars;
 
@@ -100,7 +101,8 @@ namespace TrEnMemoryGame.UI
 
             page.SetActive(true);
             string account = PlayerPrefs.GetString("LoggedInEmail", string.Empty);
-            string fallback = string.IsNullOrEmpty(account) ? "Misafir" : account.Split('@')[0];
+            string fallback = string.IsNullOrEmpty(account) ? "Misafir" :
+                PlayGamesServices.IsPlayGamesAccount(account) ? "Oyuncu" : account.Split('@')[0];
             string savedName = PlayerPrefs.GetString(AuthManager.GetAccountPrefKey(NameKey));
             displayName.text = string.IsNullOrWhiteSpace(savedName) ? fallback : savedName;
 
@@ -114,6 +116,18 @@ namespace TrEnMemoryGame.UI
             int best = Mathf.Max(CompetitiveScores.ReadBest(account, 12), CompetitiveScores.ReadBest(account, 16));
             best = Mathf.Max(best, CompetitiveScores.ReadBest(account, 20));
             competitiveBest.text = FormatStat(Mathf.Max(best, CompetitiveScores.ReadLegacyBest()));
+            if (dailyStreakBest != null)
+                dailyStreakBest.text = $"En uzun su serisi  ·  {DailyStreak.Read().Best} gün";
+
+            var achievements = GetComponentInChildren<AchievementManager>(true);
+            if (achievements == null) achievements = FindObjectOfType<AchievementManager>(true);
+            if (achievements != null)
+            {
+                int completed = 0;
+                foreach (var achievement in achievements.achievements)
+                    if (AchievementManager.GetProgress(achievement) >= achievement.targetValue) completed++;
+                profileRemaining.text += $"\nBaşarımlar: {completed} / {achievements.achievements.Count}";
+            }
 
             UpdateAvatarSelection();
             EndNameEdit();
@@ -178,10 +192,20 @@ namespace TrEnMemoryGame.UI
             UpdateAvatarSelection();
         }
 
+        internal Sprite DefaultAvatar => avatars[0].portrait.sprite;
+
+        internal Sprite GetAvatarForAccount(string account) =>
+            FindAvatar(AuthManager.GetAccountPrefKeyFromEmail(account, AvatarKey)).portrait.sprite;
+
+        private AvatarOption FindAvatar(string key)
+        {
+            string savedAvatar = PlayerPrefs.GetString(key);
+            return Array.Find(avatars, option => option.portrait.sprite.name == savedAvatar) ?? avatars[0];
+        }
+
         private void UpdateAvatarSelection()
         {
-            string savedAvatar = PlayerPrefs.GetString(AuthManager.GetAccountPrefKey(AvatarKey));
-            var selected = Array.Find(avatars, option => option.portrait.sprite.name == savedAvatar) ?? avatars[0];
+            var selected = FindAvatar(AuthManager.GetAccountPrefKey(AvatarKey));
 
             menuAvatar.sprite = selected.portrait.sprite;
             profileAvatar.sprite = selected.portrait.sprite;
@@ -192,9 +216,9 @@ namespace TrEnMemoryGame.UI
 
         internal static (int Level, int Experience, int Required, int Remaining, float Ratio) ReadProgress()
         {
-            int level = Mathf.Max(1, PlayerPrefs.GetInt("PlayerLevel", 1));
-            int required = level * 100;
-            int experience = Mathf.Clamp(PlayerPrefs.GetInt("PlayerExp", 0), 0, required);
+            int level = PlayerProgress.Level;
+            int required = PlayerProgress.RequiredFor(level);
+            int experience = Mathf.Clamp(PlayerProgress.Experience, 0, required);
             return (level, experience, required, required - experience, (float)experience / required);
         }
 

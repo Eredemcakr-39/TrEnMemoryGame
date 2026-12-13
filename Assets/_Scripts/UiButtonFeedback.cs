@@ -1,12 +1,25 @@
+using DG.Tweening;
+using TrEnMemoryGame.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Button))]
-public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, ISubmitHandler
+public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, ISubmitHandler
 {
+    private const float PressScaleFactor = 0.955f;
+    private const float PressAlphaFactor = 0.89f;
+    private const float PressDuration = 0.075f;
+    private const float ReleaseDuration = 0.115f;
+
     private Button button;
+    private CanvasGroup canvasGroup;
+    private Vector3 restScale = Vector3.one;
+    private float restAlpha = 1f;
+    private bool managesOwnScale;
+    private bool isBackdropCatcher;
+    private bool isPressed;
 
     internal static void Attach(Button target)
     {
@@ -17,38 +30,114 @@ public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, ISubm
     private void Awake()
     {
         button = GetComponent<Button>();
-        if (button.targetGraphic == null) return;
+        managesOwnScale = GetComponentInParent<BottomNavigationBar>(true) != null;
 
-        var colors = button.colors;
-        if (button.transition == Selectable.Transition.None)
-        {
-            colors.normalColor = Color.white;
-            colors.highlightedColor = Color.white;
-            colors.selectedColor = Color.white;
-            colors.disabledColor = Color.white;
-            colors.colorMultiplier = 1f;
-            colors.fadeDuration = .06f;
-            button.transition = Selectable.Transition.ColorTint;
-        }
+        var rt = transform as RectTransform;
+        isBackdropCatcher = gameObject.name == "Dismiss Area" ||
+            (rt != null && rt.anchorMin == Vector2.zero && rt.anchorMax == Vector2.one && transform.childCount == 0);
 
-        if (button.transition == Selectable.Transition.ColorTint)
+        restScale = transform.localScale;
+        if (isBackdropCatcher) return;
+
+        canvasGroup = GetComponent<CanvasGroup>();
+        if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        restAlpha = canvasGroup.alpha;
+
+        if (button.targetGraphic != null && button.transition == Selectable.Transition.ColorTint)
         {
-            var normal = colors.normalColor;
-            colors.pressedColor = new Color(normal.r * .89f, normal.g * .94f, normal.b * .97f, normal.a);
+            var colors = button.colors;
+            colors.pressedColor = colors.normalColor;
             button.colors = colors;
         }
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left) Pulse();
+        if (eventData.button != PointerEventData.InputButton.Left || button == null || !button.IsInteractable())
+            return;
+
+        Press();
     }
 
-    public void OnSubmit(BaseEventData eventData) => Pulse();
-
-    private void Pulse()
+    public void OnPointerUp(PointerEventData eventData)
     {
-        if (button.IsInteractable()) GameFeedback.ButtonHaptic();
+        if (eventData.button == PointerEventData.InputButton.Left) Release();
+    }
+
+    public void OnPointerExit(PointerEventData eventData) => Release();
+
+    public void OnSubmit(BaseEventData eventData)
+    {
+        if (button == null || !button.IsInteractable()) return;
+
+        GameFeedback.Play(GameFeedback.Sound.ButtonTap);
+        GameFeedback.Haptic(GameFeedback.HapticType.LightTap);
+        if (isBackdropCatcher) return;
+
+        CaptureRestState();
+        DOTween.Kill(this);
+        var seq = DOTween.Sequence().SetUpdate(true).SetId(this).SetLink(gameObject);
+        if (!managesOwnScale && !GameFeedback.ReducedMotion)
+        {
+            seq.Join(transform.DOScale(restScale * PressScaleFactor, 0.06f).SetEase(Ease.OutQuad));
+            seq.Append(transform.DOScale(restScale, 0.10f).SetEase(Ease.OutBack));
+        }
+        if (canvasGroup != null)
+        {
+            seq.Insert(0f, canvasGroup.DOFade(restAlpha * PressAlphaFactor, 0.06f).SetEase(Ease.OutQuad));
+            seq.Insert(0.06f, canvasGroup.DOFade(restAlpha, 0.10f).SetEase(Ease.OutQuad));
+        }
+    }
+
+    private void OnDisable()
+    {
+        DOTween.Kill(this);
+        if (!isPressed) return;
+        isPressed = false;
+        if (!managesOwnScale && !isBackdropCatcher) transform.localScale = restScale;
+        if (canvasGroup != null && !isBackdropCatcher) canvasGroup.alpha = restAlpha;
+    }
+
+    private void CaptureRestState()
+    {
+        if (!managesOwnScale) restScale = transform.localScale;
+        if (canvasGroup != null) restAlpha = canvasGroup.alpha;
+    }
+
+    private void Press()
+    {
+        if (!isPressed)
+        {
+            CaptureRestState();
+            isPressed = true;
+        }
+
+        DOTween.Kill(this);
+        if (!isBackdropCatcher)
+        {
+            if (!managesOwnScale && !GameFeedback.ReducedMotion)
+                transform.DOScale(restScale * PressScaleFactor, PressDuration).SetEase(Ease.OutQuad).SetUpdate(true).SetId(this).SetLink(gameObject);
+
+            if (canvasGroup != null)
+                canvasGroup.DOFade(restAlpha * PressAlphaFactor, PressDuration).SetEase(Ease.OutQuad).SetUpdate(true).SetId(this).SetLink(gameObject);
+        }
+
+        GameFeedback.Play(GameFeedback.Sound.ButtonTap);
+        GameFeedback.Haptic(GameFeedback.HapticType.LightTap);
+    }
+
+    private void Release()
+    {
+        if (!isPressed) return;
+        isPressed = false;
+
+        DOTween.Kill(this);
+        if (isBackdropCatcher) return;
+
+        if (!managesOwnScale && !GameFeedback.ReducedMotion)
+            transform.DOScale(restScale, ReleaseDuration).SetEase(Ease.OutBack).SetUpdate(true).SetId(this).SetLink(gameObject);
+
+        if (canvasGroup != null)
+            canvasGroup.DOFade(restAlpha, ReleaseDuration).SetEase(Ease.OutQuad).SetUpdate(true).SetId(this).SetLink(gameObject);
     }
 }
-

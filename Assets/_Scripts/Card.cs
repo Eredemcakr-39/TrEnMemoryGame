@@ -82,6 +82,14 @@ public class Card : MonoBehaviour
         }
     }
 
+    internal void FlashMismatch()
+    {
+        if (GameFeedback.ReducedMotion || !TryGetComponent(out Image face)) return;
+        Color original = face.color;
+        face.color = new Color32(255, 160, 156, 255);
+        face.DOColor(original, .32f).SetLink(gameObject);
+    }
+
     public void SetHalfOpen()
     {
         cardBack.SetActive(false);

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+#if UNITY_EDITOR
+using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -248,3 +249,4 @@ namespace TrEnMemoryGame.UI
         }
     }
 }
+#endif

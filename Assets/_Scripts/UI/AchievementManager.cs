@@ -107,6 +107,10 @@ namespace TrEnMemoryGame.UI
         internal static int GetProgress(AchievementData data)
         {
             int progress = PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey(data.prefsKey), data.prefsKey == "TotalGold" ? 100 : 0);
+            if (data.prefsKey == "TotalGold")
+                progress = RecordGoldBalance(progress);
+            if (data.prefsKey == "CompetitiveScore")
+                progress = Mathf.Max(progress, CompetitiveScores.ReadBestOverall());
             if (data.id == "Ach_15")
                 progress = Mathf.Max(progress, PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey("Ach_HighScores"), 0));
             return Mathf.Clamp(progress, 0, data.targetValue);
@@ -123,6 +127,7 @@ namespace TrEnMemoryGame.UI
                 case "Ach_15": legacyKey = "Ach_HighScores"; break;
                 case "Ach_2": case "Ach_13": case "Ach_14":
                 case "Ach_16": case "Ach_17": case "Ach_18": case "Ach_19": case "Ach_20":
+                case "Ach_21": case "Ach_22": case "Ach_23":
                     return false;
             }
 
@@ -135,12 +140,27 @@ namespace TrEnMemoryGame.UI
 
             PlayerPrefs.SetInt(AuthManager.GetAccountPrefKey(data.id + "_Claimed"), 1);
             string goldKey = AuthManager.GetAccountPrefKey("TotalGold");
-            PlayerPrefs.SetInt(goldKey, PlayerPrefs.GetInt(goldKey, 100) + data.rewardGold);
+            int newBalance = PlayerPrefs.GetInt(goldKey, 100) + data.rewardGold;
+            PlayerPrefs.SetInt(goldKey, newBalance);
+            RecordGoldBalance(newBalance);
             PlayerPrefs.Save();
 
             var menu = GetComponentInParent<MainMenuUIManager>();
             if (menu != null) menu.ShowAchievementRewardFeedback();
             if (view != null) UpdateVisibleItems();
+        }
+
+        /// <summary>
+        /// Altın bakiyesinin ulaştığı en yüksek değeri saklar; böylece altın harcamak
+        /// altın başarımının ilerlemesini geri düşürmez. Kaydedilen zirveyi döndürür.
+        /// </summary>
+        internal static int RecordGoldBalance(int balance)
+        {
+            string key = AuthManager.GetAccountPrefKey("Ach_GoldPeak");
+            int peak = PlayerPrefs.GetInt(key, 0);
+            if (balance <= peak) return peak;
+            PlayerPrefs.SetInt(key, balance);
+            return balance;
         }
 
         public static void AddProgress(string prefsKey, int amount = 1)

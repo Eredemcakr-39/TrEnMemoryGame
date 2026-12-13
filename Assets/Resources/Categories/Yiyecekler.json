@@ -84,417 +84,417 @@
       "turkishWord": "Pirinç",
       "englishWord": "Rice",
       "level": "A2",
-      "frenchWord": "banane",
-      "germanWord": "Banane",
-      "spanishWord": "plátano"
-    },
-    {
-      "turkishWord": "Makarna",
-      "englishWord": "Pasta",
-      "level": "A2",
-      "frenchWord": "citron",
-      "germanWord": "Zitrone",
-      "spanishWord": "limón"
-    },
-    {
-      "turkishWord": "Havuç",
-      "englishWord": "Carrot",
-      "level": "A2",
-      "frenchWord": "tomate",
-      "germanWord": "Tomate",
-      "spanishWord": "tomate"
-    },
-    {
-      "turkishWord": "Soğan",
-      "englishWord": "Onion",
-      "level": "A2",
       "frenchWord": "riz",
       "germanWord": "Reis",
       "spanishWord": "arroz"
     },
     {
-      "turkishWord": "Fasulye",
-      "englishWord": "Bean",
+      "turkishWord": "Makarna",
+      "englishWord": "Pasta",
       "level": "A2",
       "frenchWord": "pâtes",
       "germanWord": "Nudeln",
       "spanishWord": "pasta"
     },
     {
-      "turkishWord": "Patates",
-      "englishWord": "Potato",
+      "turkishWord": "Havuç",
+      "englishWord": "Carrot",
       "level": "A2",
       "frenchWord": "carotte",
       "germanWord": "Karotte",
       "spanishWord": "zanahoria"
     },
     {
-      "turkishWord": "Yoğurt",
-      "englishWord": "Yogurt",
+      "turkishWord": "Soğan",
+      "englishWord": "Onion",
       "level": "A2",
       "frenchWord": "oignon",
       "germanWord": "Zwiebel",
       "spanishWord": "cebolla"
     },
     {
-      "turkishWord": "Tereyağı",
-      "englishWord": "Butter",
+      "turkishWord": "Fasulye",
+      "englishWord": "Bean",
       "level": "A2",
       "frenchWord": "haricot",
       "germanWord": "Bohne",
       "spanishWord": "judía"
     },
     {
-      "turkishWord": "Bal",
-      "englishWord": "Honey",
+      "turkishWord": "Patates",
+      "englishWord": "Potato",
       "level": "A2",
       "frenchWord": "pomme de terre",
       "germanWord": "Kartoffel",
       "spanishWord": "patata"
     },
     {
-      "turkishWord": "Üzüm",
-      "englishWord": "Grape",
+      "turkishWord": "Yoğurt",
+      "englishWord": "Yogurt",
       "level": "A2",
       "frenchWord": "yaourt",
       "germanWord": "Joghurt",
       "spanishWord": "yogur"
     },
     {
-      "turkishWord": "Mercimek",
-      "englishWord": "Lentil",
-      "level": "B1",
+      "turkishWord": "Tereyağı",
+      "englishWord": "Butter",
+      "level": "A2",
       "frenchWord": "beurre",
       "germanWord": "Butter",
       "spanishWord": "mantequilla"
     },
     {
-      "turkishWord": "Nohut",
-      "englishWord": "Chickpea",
-      "level": "B1",
+      "turkishWord": "Bal",
+      "englishWord": "Honey",
+      "level": "A2",
       "frenchWord": "miel",
       "germanWord": "Honig",
       "spanishWord": "miel"
     },
     {
-      "turkishWord": "Rezene",
-      "englishWord": "Fennel",
-      "level": "B1",
+      "turkishWord": "Üzüm",
+      "englishWord": "Grape",
+      "level": "A2",
       "frenchWord": "raisin",
       "germanWord": "Weintraube",
       "spanishWord": "uva"
     },
     {
-      "turkishWord": "Yulaf",
-      "englishWord": "Oats",
-      "level": "B1",
-      "frenchWord": "maïs",
-      "germanWord": "Mais",
-      "spanishWord": "maíz"
-    },
-    {
-      "turkishWord": "Maydanoz",
-      "englishWord": "Parsley",
-      "level": "B1",
-      "frenchWord": "champignon",
-      "germanWord": "Pilz",
-      "spanishWord": "hongo"
-    },
-    {
-      "turkishWord": "Sirke",
-      "englishWord": "Vinegar",
-      "level": "B1",
-      "frenchWord": "fraise",
-      "germanWord": "Erdbeere",
-      "spanishWord": "fresa"
-    },
-    {
-      "turkishWord": "Hamur",
-      "englishWord": "Dough",
+      "turkishWord": "Mercimek",
+      "englishWord": "Lentil",
       "level": "B1",
       "frenchWord": "lentille",
       "germanWord": "Linse",
       "spanishWord": "lenteja"
     },
     {
-      "turkishWord": "Reçel",
-      "englishWord": "Jam",
+      "turkishWord": "Nohut",
+      "englishWord": "Chickpea",
       "level": "B1",
       "frenchWord": "pois chiche",
       "germanWord": "Kichererbse",
       "spanishWord": "garbanzo"
     },
     {
-      "turkishWord": "Turşu",
-      "englishWord": "Pickle",
+      "turkishWord": "Rezene",
+      "englishWord": "Fennel",
       "level": "B1",
       "frenchWord": "fenouil",
       "germanWord": "Fenchel",
       "spanishWord": "hinojo"
     },
     {
-      "turkishWord": "Kıyma",
-      "englishWord": "Minced meat",
+      "turkishWord": "Yulaf",
+      "englishWord": "Oats",
       "level": "B1",
       "frenchWord": "avoine",
       "germanWord": "Hafer",
       "spanishWord": "avena"
     },
     {
-      "turkishWord": "Kimyon",
-      "englishWord": "Cumin",
-      "level": "B2",
+      "turkishWord": "Maydanoz",
+      "englishWord": "Parsley",
+      "level": "B1",
       "frenchWord": "persil",
       "germanWord": "Petersilie",
       "spanishWord": "perejil"
     },
     {
-      "turkishWord": "Safran",
-      "englishWord": "Saffron",
-      "level": "B2",
+      "turkishWord": "Sirke",
+      "englishWord": "Vinegar",
+      "level": "B1",
       "frenchWord": "vinaigre",
       "germanWord": "Essig",
       "spanishWord": "vinagre"
     },
     {
-      "turkishWord": "Kapari",
-      "englishWord": "Caper",
-      "level": "B2",
+      "turkishWord": "Hamur",
+      "englishWord": "Dough",
+      "level": "B1",
       "frenchWord": "pâte",
       "germanWord": "Teig",
       "spanishWord": "masa"
     },
     {
-      "turkishWord": "Peynir altı suyu",
-      "englishWord": "Whey",
-      "level": "B2",
+      "turkishWord": "Reçel",
+      "englishWord": "Jam",
+      "level": "B1",
       "frenchWord": "confiture",
       "germanWord": "Marmelade",
       "spanishWord": "mermelada"
     },
     {
-      "turkishWord": "Füme somon",
-      "englishWord": "Smoked salmon",
-      "level": "B2",
+      "turkishWord": "Turşu",
+      "englishWord": "Pickle",
+      "level": "B1",
       "frenchWord": "cornichon",
       "germanWord": "Gewürzgurke",
       "spanishWord": "pepinillo"
     },
     {
-      "turkishWord": "Mayalı ekmek",
-      "englishWord": "Leavened bread",
-      "level": "B2",
+      "turkishWord": "Kıyma",
+      "englishWord": "Minced meat",
+      "level": "B1",
       "frenchWord": "viande hachée",
       "germanWord": "Hackfleisch",
       "spanishWord": "carne picada"
     },
     {
-      "turkishWord": "Yenibahar",
-      "englishWord": "Allspice",
-      "level": "B2",
-      "frenchWord": "céleri",
-      "germanWord": "Sellerie",
-      "spanishWord": "apio"
-    },
-    {
-      "turkishWord": "Pancar",
-      "englishWord": "Beetroot",
-      "level": "B2",
-      "frenchWord": "courge",
-      "germanWord": "Kürbis",
-      "spanishWord": "calabaza"
-    },
-    {
-      "turkishWord": "Et suyu",
-      "englishWord": "Stock",
-      "level": "B2",
-      "frenchWord": "gingembre",
-      "germanWord": "Ingwer",
-      "spanishWord": "jengibre"
-    },
-    {
-      "turkishWord": "Arpacık soğanı",
-      "englishWord": "Shallot",
+      "turkishWord": "Kimyon",
+      "englishWord": "Cumin",
       "level": "B2",
       "frenchWord": "cumin",
       "germanWord": "Kreuzkümmel",
       "spanishWord": "comino"
     },
     {
-      "turkishWord": "Ekmek mayası",
-      "englishWord": "Baker’s yeast",
-      "level": "C1",
+      "turkishWord": "Safran",
+      "englishWord": "Saffron",
+      "level": "B2",
       "frenchWord": "safran",
       "germanWord": "Safran",
       "spanishWord": "azafrán"
     },
     {
-      "turkishWord": "Hamur işi yağı",
-      "englishWord": "Shortening",
-      "level": "C1",
+      "turkishWord": "Kapari",
+      "englishWord": "Caper",
+      "level": "B2",
       "frenchWord": "câpre",
       "germanWord": "Kaper",
       "spanishWord": "alcaparra"
     },
     {
-      "turkishWord": "Sıvı hamur",
-      "englishWord": "Batter",
-      "level": "C1",
+      "turkishWord": "Peynir altı suyu",
+      "englishWord": "Whey",
+      "level": "B2",
       "frenchWord": "petit-lait",
       "germanWord": "Molke",
       "spanishWord": "suero de leche"
     },
     {
-      "turkishWord": "Maya başlangıcı",
-      "englishWord": "Sourdough starter",
-      "level": "C1",
+      "turkishWord": "Füme somon",
+      "englishWord": "Smoked salmon",
+      "level": "B2",
       "frenchWord": "saumon fumé",
       "germanWord": "Räucherlachs",
       "spanishWord": "salmón ahumado"
     },
     {
-      "turkishWord": "Sade yağ",
-      "englishWord": "Clarified butter",
-      "level": "C1",
+      "turkishWord": "Mayalı ekmek",
+      "englishWord": "Leavened bread",
+      "level": "B2",
       "frenchWord": "pain levé",
       "germanWord": "Hefebrot",
       "spanishWord": "pan fermentado"
     },
     {
-      "turkishWord": "Mayalanma",
-      "englishWord": "Fermentation",
-      "level": "C1",
+      "turkishWord": "Yenibahar",
+      "englishWord": "Allspice",
+      "level": "B2",
       "frenchWord": "piment de la Jamaïque",
       "germanWord": "Piment",
       "spanishWord": "pimienta de Jamaica"
     },
     {
-      "turkishWord": "Şekerleme meyve kabuğu",
-      "englishWord": "Candied peel",
-      "level": "C1",
+      "turkishWord": "Pancar",
+      "englishWord": "Beetroot",
+      "level": "B2",
       "frenchWord": "betterave",
       "germanWord": "Rote Bete",
       "spanishWord": "remolacha"
     },
     {
-      "turkishWord": "Dana incik",
-      "englishWord": "Veal shank",
-      "level": "C1",
+      "turkishWord": "Et suyu",
+      "englishWord": "Stock",
+      "level": "B2",
       "frenchWord": "fond de viande",
       "germanWord": "Fleischfond",
       "spanishWord": "caldo de carne"
     },
     {
-      "turkishWord": "Melas",
-      "englishWord": "Molasses",
-      "level": "C1",
+      "turkishWord": "Arpacık soğanı",
+      "englishWord": "Shallot",
+      "level": "B2",
       "frenchWord": "échalote",
       "germanWord": "Schalotte",
       "spanishWord": "chalota"
     },
     {
-      "turkishWord": "Kurutulmuş et",
-      "englishWord": "Jerky",
+      "turkishWord": "Ekmek mayası",
+      "englishWord": "Baker’s yeast",
       "level": "C1",
-      "frenchWord": "lait de coco",
-      "germanWord": "Kokosmilch",
-      "spanishWord": "leche de coco"
-    },
-    {
-      "turkishWord": "Muz",
-      "englishWord": "Banana",
-      "level": "A1",
-      "frenchWord": "son",
-      "germanWord": "Kleie",
-      "spanishWord": "salvado"
-    },
-    {
-      "turkishWord": "Limon",
-      "englishWord": "Lemon",
-      "level": "A1",
-      "frenchWord": "chapelure",
-      "germanWord": "Paniermehl",
-      "spanishWord": "pan rallado"
-    },
-    {
-      "turkishWord": "Domates",
-      "englishWord": "Tomato",
-      "level": "A1",
       "frenchWord": "levure de boulanger",
       "germanWord": "Backhefe",
       "spanishWord": "levadura de panadero"
     },
     {
-      "turkishWord": "Mısır",
-      "englishWord": "Corn",
-      "level": "A2",
+      "turkishWord": "Hamur işi yağı",
+      "englishWord": "Shortening",
+      "level": "C1",
       "frenchWord": "graisse végétale",
       "germanWord": "Pflanzenfett",
       "spanishWord": "grasa vegetal"
     },
     {
-      "turkishWord": "Mantar",
-      "englishWord": "Mushroom",
-      "level": "A2",
+      "turkishWord": "Sıvı hamur",
+      "englishWord": "Batter",
+      "level": "C1",
       "frenchWord": "pâte liquide",
       "germanWord": "flüssiger Teig",
       "spanishWord": "masa líquida"
     },
     {
-      "turkishWord": "Çilek",
-      "englishWord": "Strawberry",
-      "level": "A2",
+      "turkishWord": "Maya başlangıcı",
+      "englishWord": "Sourdough starter",
+      "level": "C1",
       "frenchWord": "levain",
       "germanWord": "Sauerteigstarter",
       "spanishWord": "masa madre"
     },
     {
-      "turkishWord": "Kereviz",
-      "englishWord": "Celery",
-      "level": "B1",
+      "turkishWord": "Sade yağ",
+      "englishWord": "Clarified butter",
+      "level": "C1",
       "frenchWord": "beurre clarifié",
       "germanWord": "Butterschmalz",
       "spanishWord": "mantequilla clarificada"
     },
     {
-      "turkishWord": "Kabak",
-      "englishWord": "Squash",
-      "level": "B1",
+      "turkishWord": "Mayalanma",
+      "englishWord": "Fermentation",
+      "level": "C1",
       "frenchWord": "fermentation",
       "germanWord": "Gärung",
       "spanishWord": "fermentación"
     },
     {
-      "turkishWord": "Zencefil",
-      "englishWord": "Ginger",
-      "level": "B1",
+      "turkishWord": "Şekerleme meyve kabuğu",
+      "englishWord": "Candied peel",
+      "level": "C1",
       "frenchWord": "écorce confite",
       "germanWord": "kandierte Schale",
       "spanishWord": "cáscara confitada"
     },
     {
-      "turkishWord": "Hindistan cevizi sütü",
-      "englishWord": "Coconut milk",
-      "level": "B2",
+      "turkishWord": "Dana incik",
+      "englishWord": "Veal shank",
+      "level": "C1",
       "frenchWord": "jarret de veau",
       "germanWord": "Kalbshaxe",
       "spanishWord": "jarrete de ternera"
     },
     {
-      "turkishWord": "Kepek",
-      "englishWord": "Bran",
-      "level": "B2",
+      "turkishWord": "Melas",
+      "englishWord": "Molasses",
+      "level": "C1",
       "frenchWord": "mélasse",
       "germanWord": "Melasse",
       "spanishWord": "melaza"
     },
     {
-      "turkishWord": "Galeta unu",
-      "englishWord": "Breadcrumbs",
-      "level": "B2",
+      "turkishWord": "Kurutulmuş et",
+      "englishWord": "Jerky",
+      "level": "C1",
       "frenchWord": "viande séchée",
       "germanWord": "Trockenfleisch",
       "spanishWord": "carne seca"
+    },
+    {
+      "turkishWord": "Muz",
+      "englishWord": "Banana",
+      "level": "A1",
+      "frenchWord": "banane",
+      "germanWord": "Banane",
+      "spanishWord": "plátano"
+    },
+    {
+      "turkishWord": "Limon",
+      "englishWord": "Lemon",
+      "level": "A1",
+      "frenchWord": "citron",
+      "germanWord": "Zitrone",
+      "spanishWord": "limón"
+    },
+    {
+      "turkishWord": "Domates",
+      "englishWord": "Tomato",
+      "level": "A1",
+      "frenchWord": "tomate",
+      "germanWord": "Tomate",
+      "spanishWord": "tomate"
+    },
+    {
+      "turkishWord": "Mısır",
+      "englishWord": "Corn",
+      "level": "A2",
+      "frenchWord": "maïs",
+      "germanWord": "Mais",
+      "spanishWord": "maíz"
+    },
+    {
+      "turkishWord": "Mantar",
+      "englishWord": "Mushroom",
+      "level": "A2",
+      "frenchWord": "champignon",
+      "germanWord": "Pilz",
+      "spanishWord": "hongo"
+    },
+    {
+      "turkishWord": "Çilek",
+      "englishWord": "Strawberry",
+      "level": "A2",
+      "frenchWord": "fraise",
+      "germanWord": "Erdbeere",
+      "spanishWord": "fresa"
+    },
+    {
+      "turkishWord": "Kereviz",
+      "englishWord": "Celery",
+      "level": "B1",
+      "frenchWord": "céleri",
+      "germanWord": "Sellerie",
+      "spanishWord": "apio"
+    },
+    {
+      "turkishWord": "Kabak",
+      "englishWord": "Squash",
+      "level": "B1",
+      "frenchWord": "courge",
+      "germanWord": "Kürbis",
+      "spanishWord": "calabaza"
+    },
+    {
+      "turkishWord": "Zencefil",
+      "englishWord": "Ginger",
+      "level": "B1",
+      "frenchWord": "gingembre",
+      "germanWord": "Ingwer",
+      "spanishWord": "jengibre"
+    },
+    {
+      "turkishWord": "Hindistan cevizi sütü",
+      "englishWord": "Coconut milk",
+      "level": "B2",
+      "frenchWord": "lait de coco",
+      "germanWord": "Kokosmilch",
+      "spanishWord": "leche de coco"
+    },
+    {
+      "turkishWord": "Kepek",
+      "englishWord": "Bran",
+      "level": "B2",
+      "frenchWord": "son",
+      "germanWord": "Kleie",
+      "spanishWord": "salvado"
+    },
+    {
+      "turkishWord": "Galeta unu",
+      "englishWord": "Breadcrumbs",
+      "level": "B2",
+      "frenchWord": "chapelure",
+      "germanWord": "Paniermehl",
+      "spanishWord": "pan rallado"
     },
     {
       "turkishWord": "Keraviye",

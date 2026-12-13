@@ -38,6 +38,7 @@ public static class ChestInventory
 
         // The animation is presentation only. Closing it cannot discard or grant the prize twice.
         PlayerPrefs.SetInt(goldKey, AddClamped(balanceAfterCharge, outcome.Gold));
+        TrEnMemoryGame.UI.AchievementManager.RecordGoldBalance(PlayerPrefs.GetInt(goldKey));
         foreach (var item in outcome.Items)
         {
             string key = AuthManager.GetAccountPrefKey(item.StockKey);

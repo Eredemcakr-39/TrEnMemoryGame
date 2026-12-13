@@ -33,6 +33,7 @@ namespace TrEnMemoryGame.UI
         private TextMeshProUGUI subtitle;
         private TextMeshProUGUI status;
         private TextMeshProUGUI actionLabel;
+        private GameObject costIcon;
         private TextMeshProUGUI rarityLabel;
         private Image rarityGlass;
         private Image[] oddsRows;
@@ -63,11 +64,12 @@ namespace TrEnMemoryGame.UI
 
                 var art = tile.transform.Find("Icon").GetComponent<Button>();
                 var price = tile.transform.Find("Price").GetComponent<Button>();
-                var offer = new Offer { chest = chest, closed = art.image.sprite, opened = tile.OpenedArtwork };
+                Sprite popupClosed = tile.ClosedArtwork != null ? tile.ClosedArtwork : art.image.sprite;
+                var offer = new Offer { chest = chest, closed = popupClosed, opened = tile.OpenedArtwork };
                 offers.Add(chest.Id, offer);
                 var nameLabel = tile.transform.Find("Name")?.GetComponent<TextMeshProUGUI>();
                 if (nameLabel != null) nameLabel.text = chest.Name;
-                price.GetComponentInChildren<TextMeshProUGUI>(true).text = $"{chest.Price} ALTIN";
+                price.GetComponentInChildren<TextMeshProUGUI>(true).text = chest.Price.ToString();
                 art.onClick.AddListener(() => ShowDetails(offer));
                 price.onClick.AddListener(() => ShowDetails(offer));
             }
@@ -125,10 +127,12 @@ namespace TrEnMemoryGame.UI
             close = paper.Find("Close").GetComponent<Button>();
             action = paper.Find("Action").GetComponent<Button>();
             actionLabel = action.GetComponentInChildren<TextMeshProUGUI>(true);
-            last = transform.Find("Last Reward").GetComponent<Button>();
+            costIcon = action.transform.Find("Gold Cost Icon")?.gameObject;
+            Transform lastTr = transform.Find("Last Reward");
+            last = lastTr != null ? lastTr.GetComponent<Button>() : null;
             action.onClick.AddListener(Confirm);
             close.onClick.AddListener(Close);
-            last.onClick.AddListener(ShowLast);
+            if (last != null) last.onClick.AddListener(ShowLast);
             popup.SetActive(false);
         }
 
@@ -145,7 +149,10 @@ namespace TrEnMemoryGame.UI
             if (popup != null) Close();
         }
 
-        private void SetLastAvailable() => last.gameObject.SetActive(ChestInventory.ReadLastReceipt() != null);
+        private void SetLastAvailable()
+        {
+            if (last != null) last.gameObject.SetActive(ChestInventory.ReadLastReceipt() != null);
+        }
 
         private void ShowDetails(Offer offer)
         {
@@ -154,8 +161,9 @@ namespace TrEnMemoryGame.UI
             SetArtwork(offer);
             title.text = offer.chest.Name;
             subtitle.text = offer.chest.Theme;
-            actionLabel.text = $"{offer.chest.Price} ALTINLA AÇ";
-            status.text = "Her açılışta dört paketten biri çıkar.";
+            actionLabel.text = offer.chest.Price.ToString();
+            costIcon?.SetActive(true);
+            status.text = "";
             close.interactable = true;
             action.interactable = true;
             popup.SetActive(true);
@@ -192,7 +200,7 @@ namespace TrEnMemoryGame.UI
 
             if (!ChestInventory.TryOpen(selected.chest, out var receipt, out int afterCharge))
             {
-                status.text = $"{selected.chest.Price - ChestInventory.Balance} altın daha gerekli.";
+                status.text = $"Eksik tutar: {selected.chest.Price - ChestInventory.Balance}";
                 GameFeedback.Play(GameFeedback.Sound.Denied);
                 return;
             }
@@ -226,6 +234,13 @@ namespace TrEnMemoryGame.UI
         {
             var chest = offer.chest;
             Color accent = ChestCatalog.RarityColors[receipt.rarity];
+            if (GameFeedback.ReducedMotion)
+            {
+                openedChest.color = Color.white;
+                closedChest.color = WithAlpha(Color.white, 0f);
+                CompleteOpening(receipt, false);
+                return;
+            }
             Vector3 tilt = new Vector3(0, 0, chest.Rock);
             opening = DOTween.Sequence().SetUpdate(true).SetLink(popup);
             opening.Append(hero.DOScale(.90f, .18f).SetEase(Ease.InSine));
@@ -250,13 +265,21 @@ namespace TrEnMemoryGame.UI
             opening.Append(hero.DOAnchorPosY(0f, .29f).SetEase(Ease.OutCubic));
             opening.Join(hero.DOScale(1.09f, .29f));
             opening.Join(glow.DOFade(.52f, .29f));
-            opening.OnComplete(() =>
+            if (receipt.rarity == 3)
             {
-                opening = null;
-                menu.ShowChestReward();
-                GameFeedback.Play(receipt.rarity == 3 ? GameFeedback.Sound.Win : GameFeedback.Sound.GoldReward, vibrate: true);
-                PresentReceipt(receipt, animate: true);
-            });
+                opening.InsertCallback(.58f, () => GameFeedback.Play(GameFeedback.Sound.GameWin, volumeScale: .78f));
+                opening.Insert(.53f, glow.DOFade(1f, .105f));
+            }
+            opening.OnComplete(() => CompleteOpening(receipt, true));
+        }
+
+        private void CompleteOpening(ChestInventory.Receipt receipt, bool animate)
+        {
+            opening = null;
+            menu.ShowChestReward();
+            GameFeedback.Play(receipt.rarity == 3 && !animate ? GameFeedback.Sound.GameWin :
+                GameFeedback.Sound.GoldReward, vibrate: true);
+            PresentReceipt(receipt, animate);
         }
 
         private void AddSparks(Sequence sequence, ChestCatalog.Definition chest, int rarity)
@@ -294,8 +317,9 @@ namespace TrEnMemoryGame.UI
             glow.color = WithAlpha(accent, .52f);
             glow.rectTransform.localScale = Vector3.one * (1.36f + receipt.rarity * .13f);
             subtitle.text = "Açılış ödülleri";
-            status.text = "Ödüller hesabına eklendi.";
+            status.text = "";
             actionLabel.text = "TAMAM";
+            costIcon?.SetActive(false);
             close.interactable = true;
             action.interactable = true;
             rarityLabel.text = $"{ChestCatalog.RarityNames[receipt.rarity]} PAKET  ·  %{receipt.chance}";
@@ -320,9 +344,13 @@ namespace TrEnMemoryGame.UI
                 if (!hasReward) continue;
 
                 row.color = surface;
-                rewardSparks[i].color = sparkColor;
+                rewardSparks[i].color = i == 0 ? Color.white : sparkColor;
                 wonLabels[i].color = DeepWater;
-                wonLabels[i].text = receipt.rewards[i];
+                string amount = receipt.rewards[i] ?? "";
+                const string legacyGoldSuffix = " Altın";
+                wonLabels[i].text = i == 0 && amount.EndsWith(legacyGoldSuffix, System.StringComparison.OrdinalIgnoreCase)
+                    ? amount.Substring(0, amount.Length - legacyGoldSuffix.Length)
+                    : amount;
 
                 if (animate)
                 {

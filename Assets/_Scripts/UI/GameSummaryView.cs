@@ -61,20 +61,27 @@ namespace TrEnMemoryGame.UI
 
         internal void Show(int matches, int experience, int gold, int? score, IReadOnlyList<LevelData.WordPair> playedPairs,
             WordLanguagePair languages, TMP_FontAsset wordFont, bool doubledExperience = false, bool doubledGold = false, bool masteryBonus = false, bool bonusGold = false,
-            bool comboExperience = false, bool comboGold = false)
+            bool comboExperience = false, bool comboGold = false, int boards = 0, bool newRecord = false, int streakGold = 0)
         {
             Bind();
             pairCount.text = matches.ToString();
             experienceValue.text = $"+{experience}";
             experienceLabel.text = RewardLabel("XP", doubledExperience, masteryBonus, comboExperience);
-            goldValue.text = $"+{gold}";
-            goldLabel.text = RewardLabel("ALTIN", doubledGold, bonusGold, comboGold);
+            goldValue.text = gold.ToString();
+            goldLabel.text = streakGold > 0 ? $"SERİ +{streakGold}" : doubledGold ? "2×" : comboGold ? "KOMBO" : bonusGold ? "BONUS" : "";
             scoreBar.SetActive(score.HasValue);
             wordsPanel.anchorMax = new Vector2(1f, score.HasValue ? .661f : .749f);
-            if (score.HasValue) scoreValue.text = score.Value.ToString();
+            if (score.HasValue)
+            {
+                scoreValue.text = score.Value.ToString("N0", AchievementPanelView.Turkish);
+                var caption = scoreBar.transform.Find("Label")?.GetComponent<TMP_Text>();
+                if (caption != null) caption.text = newRecord ? "YENİ REKOR" : "SKOR";
+            }
 
             int count = playedPairs?.Count ?? 0;
-            reviewTitle.text = $"OYUNDAKİ KELİMELER  ·  {count}";
+            reviewTitle.text = score.HasValue
+                ? $"{boards} TAHTA  ·  {count} KELİME ÇİFTİ"
+                : $"OYUNDAKİ KELİMELER  ·  {count}";
             firstHeading.text = GamePreferences.Name(languages.First);
             secondHeading.text = GamePreferences.Name(languages.Second);
             emptyReview.SetActive(count == 0);

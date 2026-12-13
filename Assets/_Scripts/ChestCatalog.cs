@@ -36,7 +36,7 @@ public static class ChestCatalog
         public string[] Describe()
         {
             var lines = new string[Items.Count + 1];
-            lines[0] = $"{Gold} Altın";
+            lines[0] = Gold.ToString();
             for (int i = 0; i < Items.Count; i++) lines[i + 1] = Items[i].Description;
             return lines;
         }
