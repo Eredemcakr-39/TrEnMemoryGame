@@ -8,6 +8,23 @@ internal static class PlayerProgress
     private const string ExperienceKey = "PlayerExp";
     private const string LegacyMigratedKey = "PlayerProgressLegacyMigrated";
 
+    // Only the visual transition is transient. XP is saved before leaving the game.
+    private static string pendingAccount;
+    private static int previousLevel;
+    private static int previousXp;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearAnimation() => pendingAccount = null;
+
+    internal static bool TakeAnimationStart(out int level, out int xp)
+    {
+        level = previousLevel;
+        xp = previousXp;
+        bool samePlayer = pendingAccount == AuthManager.GetAccountPrefKey(ExperienceKey);
+        pendingAccount = null;
+        return samePlayer;
+    }
+
     internal static int Level
     {
         get { MigrateLegacy(); return Mathf.Max(1, PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey(LevelKey), 1)); }
@@ -24,7 +41,11 @@ internal static class PlayerProgress
     internal static void AddExperience(int amount)
     {
         int level = Level;
-        int experience = Experience + Mathf.Max(0, amount);
+        int experience = Experience;
+        pendingAccount = AuthManager.GetAccountPrefKey(ExperienceKey);
+        previousLevel = level;
+        previousXp = experience;
+        experience += Mathf.Max(0, amount);
         int needed = RequiredFor(level);
         while (experience >= needed)
         {

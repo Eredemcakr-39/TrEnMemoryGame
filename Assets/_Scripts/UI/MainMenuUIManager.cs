@@ -39,6 +39,8 @@ namespace TrEnMemoryGame.UI
         [Header("Loading Screen")]
         public GameObject loadingScreenPanel;
         public UnityEngine.UI.Image loadingProgressBar;
+        [SerializeField] private CanvasGroup studioIntro;
+        [SerializeField] private TMPro.TMP_Text loadingPercent;
 
         [Header("Popup Elements")]
         public GameObject modesPopupOverlay;
@@ -128,6 +130,7 @@ namespace TrEnMemoryGame.UI
 
         private void Start()
         {
+            if (profileView == null) profileView = GetComponent<PlayerProfileView>();
             TrEnMemoryGame.Auth.PlayGamesServices.AuthenticateExisting();
             Transform online = leaderboardPanel != null ? leaderboardPanel.transform.Find("Online Leaderboard") : null;
             if (online != null) online.gameObject.SetActive(TrEnMemoryGame.Auth.PlayGamesServices.Available);
@@ -142,7 +145,7 @@ namespace TrEnMemoryGame.UI
             ShowPanel(mainMenuPanel);
 
             if (loadingScreenPanel != null) loadingScreenPanel.SetActive(showLoading);
-            if (showLoading) BeginLoadingScreen();
+            if (showLoading) StartCoroutine(BeginLoadingScreen());
 
             // Button Listeners
             if (mainPlayButton != null)
@@ -231,27 +234,57 @@ namespace TrEnMemoryGame.UI
             return true;
         }
 
-        private void BeginLoadingScreen()
+        private System.Collections.IEnumerator BeginLoadingScreen()
         {
-            const float LoadingDuration = 3.8f;
+            const float LoadingDuration = 5f;
+            const float LogoHold = 1.2f;
+            const float LogoFade = .3f;
             _showLoadingScreen = false;
             loadingScreenPanel.transform.SetAsLastSibling();
             if (userBar != null) userBar.SetActive(false);
             transform.Find("Panels/GoldPanel")?.gameObject.SetActive(false);
             transform.Find("Panels/AvatarPanel")?.gameObject.SetActive(false);
 
-            var fill = loadingProgressBar.rectTransform;
-            fill.anchorMax = new Vector2(0f, 1f);
+            loadingProgressBar.type = Image.Type.Filled;
+            loadingProgressBar.fillMethod = Image.FillMethod.Horizontal;
+            loadingProgressBar.fillOrigin = (int)Image.OriginHorizontal.Left;
+            loadingProgressBar.fillAmount = 0f;
+            if (loadingPercent != null) loadingPercent.SetText("0%");
+            if (studioIntro != null)
+            {
+                studioIntro.alpha = 1f;
+                studioIntro.gameObject.SetActive(true);
+                // Start the timer only once the first frame of our own splash can be seen.
+                yield return null;
+                yield return new WaitForSecondsRealtime(LogoHold);
+                float fadeStart = Time.unscaledTime;
+                while (Time.unscaledTime - fadeStart < LogoFade)
+                {
+                    studioIntro.alpha = 1f - Mathf.SmoothStep(0f, 1f, (Time.unscaledTime - fadeStart) / LogoFade);
+                    yield return null;
+                }
+                studioIntro.gameObject.SetActive(false);
+            }
+
             GameFeedback.DuckMusicForLoading(LoadingDuration);
             GameFeedback.Play(GameFeedback.Sound.LoadingWater);
-            DOTween.To(() => fill.anchorMax, value => fill.anchorMax = value, new Vector2(1f, 1f), LoadingDuration)
-                .SetEase(Ease.InOutCubic).SetUpdate(true).SetLink(loadingProgressBar.gameObject).OnComplete(() =>
-                {
-                    loadingScreenPanel.SetActive(false);
-                    if (RedirectToIntro()) return;
-                    ShowPanel(mainMenuPanel);
-                    OpenRequestedPearlStore();
-                });
+            float started = Time.unscaledTime;
+            int percent = 0;
+            while (loadingProgressBar.fillAmount < 1f)
+            {
+                yield return null;
+                float progress = Mathf.Clamp01((Time.unscaledTime - started) / LoadingDuration);
+                loadingProgressBar.fillAmount = progress;
+                int next = Mathf.FloorToInt(progress * 100f);
+                if (loadingPercent != null && next != percent)
+                    loadingPercent.SetText("{0}%", next);
+                percent = next;
+            }
+            yield return null;
+            loadingScreenPanel.SetActive(false);
+            if (RedirectToIntro()) yield break;
+            ShowPanel(mainMenuPanel);
+            OpenRequestedPearlStore();
         }
 
         private void SetupStoreButtons()
@@ -415,6 +448,16 @@ namespace TrEnMemoryGame.UI
         {
             GameFeedback.Play(GameFeedback.Sound.GoldReward, vibrate: true);
             AnimateGoldBalance(increasing: true);
+        }
+
+        internal void ShowLevelRewardFeedback(bool includesPearls)
+        {
+            ShowAchievementRewardFeedback();
+            RefreshStoreJokerCounts();
+            if (!includesPearls) return;
+            pearlCountdown?.Kill();
+            pearlCountdown = DOTween.To(() => displayedPearls, SetDisplayedPearls, PearlWallet.Balance, .52f)
+                .SetEase(Ease.OutQuad).SetUpdate(true).OnKill(() => pearlCountdown = null);
         }
 
         internal void ShowChestCharge(int afterCharge) => AnimateGoldTo(afterCharge, increasing: false);
@@ -936,6 +979,7 @@ namespace TrEnMemoryGame.UI
         private void ShowPanel(GameObject panelToShow)
         {
             gamePreferences?.Close();
+            profileView?.CloseLevelProgress();
             currentPanel = panelToShow;
             bool showProfile = profileView != null && panelToShow == profileView.Page;
             bool showSettings = panelToShow == settingsPanel;

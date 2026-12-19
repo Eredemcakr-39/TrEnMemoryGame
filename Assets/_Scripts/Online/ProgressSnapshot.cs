@@ -35,7 +35,7 @@ namespace TrEnMemoryGame.Auth
         {
             var keys = new List<string>
             {
-                "TotalGold", "TotalPearls", "PlayerLevel", "PlayerExp", "CompetitiveScore", "CompetitiveScore_12",
+                "TotalGold", "TotalPearls", "PlayerLevel", "PlayerExp", PlayerLevelRewards.ClaimedKey, "CompetitiveScore", "CompetitiveScore_12",
                 "CompetitiveScore_16", "CompetitiveScore_20", "ActiveBooster", "PreparedBooster",
                 "Joker_ExtraTime", "Joker_Memory", "Joker_Hint", "Joker_AI", "Joker_HalfOpen", "Joker_DoubleScore",
                 "Joker_Risk", "Joker_Koruma", "Joker_Protect", "Joker_Protection", "Joker_Radar",
@@ -102,7 +102,7 @@ namespace TrEnMemoryGame.Auth
                         if (entry.text == null || entry.text.Length > 8192) return false;
                     }
                     else if (!NumberKeys.Contains(entry.key) || entry.number < 0 ||
-                        entry.key == "PlayerLevel" && entry.number > 100000 ||
+                        (entry.key == "PlayerLevel" || entry.key == PlayerLevelRewards.ClaimedKey) && entry.number > 100000 ||
                         entry.key == "PlayerExp" && entry.number > 100000000)
                         return false;
                 }

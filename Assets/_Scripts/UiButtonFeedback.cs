@@ -20,6 +20,7 @@ public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, IPoin
     private bool managesOwnScale;
     private bool isBackdropCatcher;
     private bool isPressed;
+    private bool feedbackActive;
 
     internal static void Attach(Button target)
     {
@@ -74,7 +75,7 @@ public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, IPoin
         GameFeedback.Haptic(GameFeedback.HapticType.LightTap);
         if (isBackdropCatcher) return;
 
-        CaptureRestState();
+        BeginFeedback();
         DOTween.Kill(this);
         var seq = DOTween.Sequence().SetUpdate(true).SetId(this).SetLink(gameObject);
         if (!managesOwnScale && !GameFeedback.ReducedMotion)
@@ -87,28 +88,37 @@ public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, IPoin
             seq.Insert(0f, canvasGroup.DOFade(restAlpha * PressAlphaFactor, 0.06f).SetEase(Ease.OutQuad));
             seq.Insert(0.06f, canvasGroup.DOFade(restAlpha, 0.10f).SetEase(Ease.OutQuad));
         }
+        seq.OnComplete(RestoreRestState);
     }
 
     private void OnDisable()
     {
         DOTween.Kill(this);
-        if (!isPressed) return;
         isPressed = false;
-        if (!managesOwnScale && !isBackdropCatcher) transform.localScale = restScale;
-        if (canvasGroup != null && !isBackdropCatcher) canvasGroup.alpha = restAlpha;
+        RestoreRestState();
     }
 
-    private void CaptureRestState()
+    private void BeginFeedback()
     {
+        if (feedbackActive || isBackdropCatcher) return;
         if (!managesOwnScale) restScale = transform.localScale;
         if (canvasGroup != null) restAlpha = canvasGroup.alpha;
+        feedbackActive = true;
+    }
+
+    private void RestoreRestState()
+    {
+        if (!feedbackActive) return;
+        if (!managesOwnScale) transform.localScale = restScale;
+        if (canvasGroup != null) canvasGroup.alpha = restAlpha;
+        feedbackActive = false;
     }
 
     private void Press()
     {
         if (!isPressed)
         {
-            CaptureRestState();
+            BeginFeedback();
             isPressed = true;
         }
 
@@ -134,10 +144,12 @@ public sealed class UiButtonFeedback : MonoBehaviour, IPointerDownHandler, IPoin
         DOTween.Kill(this);
         if (isBackdropCatcher) return;
 
+        var release = DOTween.Sequence().SetUpdate(true).SetId(this).SetLink(gameObject);
         if (!managesOwnScale && !GameFeedback.ReducedMotion)
-            transform.DOScale(restScale, ReleaseDuration).SetEase(Ease.OutBack).SetUpdate(true).SetId(this).SetLink(gameObject);
+            release.Join(transform.DOScale(restScale, ReleaseDuration).SetEase(Ease.OutBack));
 
         if (canvasGroup != null)
-            canvasGroup.DOFade(restAlpha, ReleaseDuration).SetEase(Ease.OutQuad).SetUpdate(true).SetId(this).SetLink(gameObject);
+            release.Join(canvasGroup.DOFade(restAlpha, ReleaseDuration).SetEase(Ease.OutQuad));
+        release.OnComplete(RestoreRestState);
     }
 }

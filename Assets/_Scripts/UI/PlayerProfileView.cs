@@ -25,9 +25,7 @@ namespace TrEnMemoryGame.UI
         [SerializeField] private Button openButton;
         [SerializeField] private Image menuAvatar;
         [SerializeField] private GameObject menuProgress;
-        [SerializeField] private TextMeshProUGUI menuLevel;
-        [SerializeField] private TextMeshProUGUI menuRemaining;
-        [SerializeField] private RectTransform menuFill;
+        [SerializeField] private LevelProgressView levelProgress;
 
         [Header("Profile")]
         [SerializeField] private GameObject page;
@@ -48,9 +46,7 @@ namespace TrEnMemoryGame.UI
         [SerializeField] private GameObject statisticsTabIndicator;
         [SerializeField] private GameObject avatarPage;
         [SerializeField] private GameObject statisticsPage;
-        [SerializeField] private TextMeshProUGUI profileExperience;
         [SerializeField] private TextMeshProUGUI profileRemaining;
-        [SerializeField] private RectTransform profileFill;
         [SerializeField] private TextMeshProUGUI playedGames;
         [SerializeField] private TextMeshProUGUI matches;
         [SerializeField] private TextMeshProUGUI competitiveBest;
@@ -62,6 +58,7 @@ namespace TrEnMemoryGame.UI
 
         private void Awake()
         {
+            if (levelProgress == null) levelProgress = GetComponent<LevelProgressView>();
             var menu = GetComponent<MainMenuUIManager>();
             openButton.onClick.AddListener(menu.ShowProfile);
             backButton.onClick.AddListener(menu.ReturnFromProfile);
@@ -83,10 +80,7 @@ namespace TrEnMemoryGame.UI
 
         internal void RefreshMenu()
         {
-            var progress = ReadProgress();
-            menuLevel.text = $"SEVİYE {progress.Level}";
-            menuRemaining.text = $"{progress.Remaining} XP kaldı";
-            SetFill(menuFill, progress.Ratio);
+            levelProgress?.Refresh();
             UpdateAvatarSelection();
         }
 
@@ -108,9 +102,8 @@ namespace TrEnMemoryGame.UI
 
             var progress = ReadProgress();
             profileLevel.text = $"SEVİYE {progress.Level}";
-            profileExperience.text = $"{progress.Experience} / {progress.Required} XP";
-            profileRemaining.text = $"Seviye {progress.Level + 1} için {progress.Remaining} XP kaldı";
-            SetFill(profileFill, progress.Ratio);
+            levelProgress?.Refresh();
+            profileRemaining.text = string.Empty;
             playedGames.text = FormatStat(PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey("Ach_GamesPlayed")));
             matches.text = FormatStat(PlayerPrefs.GetInt(AuthManager.GetAccountPrefKey("Ach_CardMatches")));
             int best = Mathf.Max(CompetitiveScores.ReadBest(account, 12), CompetitiveScores.ReadBest(account, 16));
@@ -126,7 +119,7 @@ namespace TrEnMemoryGame.UI
                 int completed = 0;
                 foreach (var achievement in achievements.achievements)
                     if (AchievementManager.GetProgress(achievement) >= achievement.targetValue) completed++;
-                profileRemaining.text += $"\nBaşarımlar: {completed} / {achievements.achievements.Count}";
+                profileRemaining.text = $"Başarımlar: {completed} / {achievements.achievements.Count}";
             }
 
             UpdateAvatarSelection();
@@ -222,8 +215,7 @@ namespace TrEnMemoryGame.UI
             return (level, experience, required, required - experience, (float)experience / required);
         }
 
-        private static void SetFill(RectTransform fill, float ratio) =>
-            fill.anchorMax = new Vector2(ratio, 1);
+        internal void CloseLevelProgress() => levelProgress?.Close();
 
         private static string FormatStat(int value) => value.ToString("N0", CultureInfo.GetCultureInfo("tr-TR"));
     }
